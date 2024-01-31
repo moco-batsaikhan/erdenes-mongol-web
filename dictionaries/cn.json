@@ -1,0 +1,16 @@
+{
+    "navigation": {
+      "home": "家",
+      "about": "关于"
+    },
+    "page": {
+      "home": {
+        "title": "欢迎来到 NextJs i18n",
+        "description": "NextJs 13 应用程序路由器中的国际化"
+      },
+      "about": {
+        "title": "关于我们",
+        "description": "这是关于页面"
+      }
+    }
+  }
