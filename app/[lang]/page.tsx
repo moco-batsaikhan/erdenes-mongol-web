@@ -1,6 +1,9 @@
+
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import Map from "./map/page";
+import MnMap from "./components/map/map";
+import 'bootstrap/dist/css/bootstrap.css';
+import Currency from "./components/currency/currency";
 
 export default async function Home({
   params: { lang },
@@ -16,8 +19,9 @@ export default async function Home({
         <p className="text-gray-500">{page.home.description}</p>
       </div>
 
+<div> <Currency/></div>
       <div>
-        <Map />
+        <MnMap />
       </div>
     </section>
   );

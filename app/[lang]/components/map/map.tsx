@@ -1,3 +1,4 @@
+"use client";
 import React, { useEffect} from 'react';
 import * as am4core from "@amcharts/amcharts4/core";
 import * as am4maps from "@amcharts/amcharts4/maps";
@@ -74,27 +75,37 @@ const MnMap = () => {
           {
             name: 'Ulaanbaatar',
             information: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+            type: 'COPPER',
             latitude: 47.9212,
             longitude: 106.9186,
           },
           {
             name: 'Umnugovi aimg',
             information: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+            type: 'GOLD',
             latitude: 43.495696,
             longitude: 103.843960,
           },
         ];
 
         const pinTooltip = pin.tooltip = new am4core.Tooltip();
-        pinTooltip.background.fill = am4core.color('#F9F9FB'); 
-        pinTooltip.background.stroke = am4core.color('#FFFFFF');
-        pinTooltip.label.fill = am4core.color('#00B0B0')
-        pinTooltip.label.fontSize = 14;
+        // pinTooltip.background.fill = am4core.color('#F9F9FB'); 
+        pinTooltip.background.stroke = am4core.color('#000');
+        pinTooltip.label.background.fill = am4core.color('#FFFFFF'); 
+        pinTooltip.label.fontSize = 15;
         pinTooltip.label.wrap = true;
         pinTooltip.label.maxWidth = 350;
         pinTooltip.label.truncate = false;
 
-        pin.tooltipText = '[bold]{name}[/]\n{information}\n[bold]Details[/]';
+        pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{information}</p><br><b style="color: #00B0B0">Details</b>`;
+
+        pin.events.on('over', () => {
+          pinTooltip.hide(0); 
+        });
+        
+        pin.events.on('out', () => {
+          pinTooltip.show(); 
+        });
 
         pinTooltip.events.on('hit', (event) => {
           const dataItem = event.target.dataItem;
@@ -102,6 +113,8 @@ const MnMap = () => {
             window.open('/details-page?name=' + encodeURIComponent(dataItem.dataContext.name), '_blank');
           }
         });
+
+
 
         return () => {
           chart.dispose();
