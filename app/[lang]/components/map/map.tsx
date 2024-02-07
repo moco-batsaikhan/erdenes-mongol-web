@@ -89,7 +89,6 @@ const MnMap = () => {
         ];
 
         const pinTooltip = pin.tooltip = new am4core.Tooltip();
-        // pinTooltip.background.fill = am4core.color('#F9F9FB'); 
         pinTooltip.background.stroke = am4core.color('#000');
         pinTooltip.label.background.fill = am4core.color('#FFFFFF'); 
         pinTooltip.label.fontSize = 15;
@@ -123,7 +122,7 @@ const MnMap = () => {
 
   return (
     <>
-      <div id="chartdiv" style={{ width: '100%', height: '500px' }} />
+      <div id="chartdiv" style={{ width: '100%', height: '500px', marginTop: '50px' }} />
     </>
   )
   }

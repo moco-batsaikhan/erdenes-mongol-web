@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import './footer.css'
+import '../../main-styles/color-styles.css'
+import '../../main-styles/style.css'
 
 export default async function Footer({ lang }: { lang: Locale }) {
   const { navigation } = await getDictionary(lang)
@@ -52,7 +54,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
                   <div className="input-group add-on">
                     <input type="text" className="form-control" name="mcemail" autoComplete="off" id="mcemail-1" placeholder="Email Address" />
                     <div className="input-group-btn">
-                      <button className="btn btn-default subscribe-btn" type="submit">Sign Up</button>
+                      <button className="subscribe-btn" type="submit">Sign Up</button>
                     </div>
                   </div>
                   <p className="subscribe-status-msg hide"></p>

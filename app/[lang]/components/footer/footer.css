@@ -4,14 +4,14 @@
 ---------------------------------*/
 footer {
     color: #FFFFFF;
-    background: #002F2F;
+    background: #F9F9FB;
 	position: relative;
 }
 .footer-bg-img {
     background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
-    background-image: url('../../../public/img/bg-img.png');;
+    background-position: 100% 0%;
+    /* background-size: cover; */
+    background-image: url('../../../../public//img/footer-bg.png');
 }
 .footer .widget {
     padding-left: 15px;
@@ -45,10 +45,12 @@ ul.footer-bottom-items {
 .v-sticky-main-wrapper .widget-title .title {
     border-bottom: unset;
     margin-bottom: 20px;
+    font-weight: 700;
+    line-height: 28px;
     padding-bottom: 0;
-    padding-left: 40px;
+    color: #051C2C;
 }
-.footer-middle-wrap .widget-title .title::after,
+
 .v-sticky-main-wrapper .widget-title .title::after {
     content: "";
     width: 1px;
@@ -58,7 +60,6 @@ ul.footer-bottom-items {
     left: 8px;
     top: 9px;
 }
-.footer-middle-wrap .widget-title .title::before,
 .v-sticky-main-wrapper .widget-title .title::before {
     content: "";
     width: 31px;
@@ -82,6 +83,7 @@ ul.footer-bottom-items {
 }
 
 .menu-quick-links a {
+    color: #051C2C;
     text-decoration: none;
   }
 
@@ -243,7 +245,24 @@ footer a, footer.bg-dark a, footer.bg-overlay-dark a {
 .footer-1 .b-top {
     border-top: solid 1px #222222;
 }
-.input-group-btn{
+.subscribe-btn{
+    font-size: 15px;
+    font-weight: 500;
+    padding: 11px 30px;
+	color: #FFFFFF;
+    border-radius: 0px 4px 4px 0px;
+	border: unset;
+    box-shadow: -3px 9px 16px -4px rgb(0 0 0 / 26%);
+	position: relative;
+}
+.widget-text{
+    color: #051C2C;
+}
+.contact-info-widget>p{
+    color: #051C2C;
+    
+}
+/* .input-group-btn{
     background: #00B0B0;
     border-radius: 5px;
-}
+} */

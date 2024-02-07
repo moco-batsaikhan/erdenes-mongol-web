@@ -12,6 +12,7 @@
     "@amcharts/amcharts4": "^4.10.38",
     "@amcharts/amcharts4-geodata": "^4.1.28",
     "@formatjs/intl-localematcher": "^0.5.4",
+    "@react-google-maps/api": "^2.19.2",
     "axios": "^1.6.7",
     "bootstrap": "^5.3.2",
     "negotiator": "^0.6.3",
