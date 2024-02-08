@@ -10,6 +10,8 @@ import Link from 'next/link';
 import React from 'react';
 import AboutImage from '../../../public/img/about.png'
 import AboutImage2 from '../../../public/img/about-2.png'
+import TitleBanner from '../components/page-title-banner/titleBanner'
+import Cover from '../../../public/img/cover.png'
 
 
 export default async function About({
@@ -23,23 +25,7 @@ export default async function About({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <div className="page-title-wrap typo-white">
-                <div className="page-title-wrap-inner section-bg-img" >
-                    <div className="container">
-                        <div className="row text-center">
-                            <div className="col-md-12">
-                                <div className="page-title-inner">
-                                    <div id="breadcrumb" className="breadcrumb">
-                                        <Link href={`/${lang}`}>Home</Link>
-                                        <span>{page.about.title}</span>
-                                    </div>
-                                    <h1 className="page-title mb-0">{page.about.title}</h1>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
             <div className="content-inner">
             <section id="section-about" className="section-about pad-bottom-none">
                         <div className="container">

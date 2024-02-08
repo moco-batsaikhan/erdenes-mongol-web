@@ -9,6 +9,7 @@ import Link from 'next/link';
 import banner from '../../../public/img/cover.png'
 import React from 'react';
 import GoogleMap from '../components/google-map/google-map';
+import TitleBanner from '../components/page-title-banner/titleBanner';
 
 export default async function ContactUs({
   params: { lang }
@@ -21,23 +22,7 @@ export default async function ContactUs({
     <>
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <div className="page-title-wrap typo-white">
-                <div className="page-title-wrap-inner section-bg-img" >
-                    <div className="container">
-                        <div className="row text-center">
-                            <div className="col-md-12">
-                                <div className="page-title-inner">
-                                    <div id="breadcrumb" className="breadcrumb">
-                                        <Link href={`/${lang}`}>Home</Link>
-                                        <span>Contact Us</span>
-                                    </div>
-                                    <h1 className="page-title mb-0">Contact Us</h1>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <TitleBanner title={page.contact.title} lang={lang}/>
 
             <div className="content-wrapper pad-none">
                 <div className="content-inner">
