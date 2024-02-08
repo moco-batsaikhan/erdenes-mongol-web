@@ -1753,6 +1753,18 @@ section.h-100 {
     background-repeat: no-repeat;
 }
 .theme-btn{
+        font-size: 16px;
+        line-height: 1;
+        padding: 15px 30px;
+        color: #fff;
+        border-radius: 4px 4px 4px 4px;
+        -webkit-border-radius: 4px 4px 4px 4px;
+        -moz-border-radius: 4px 4px 4px 4px;
+        -ms-border-radius: 4px 4px 4px 4px;
+        -o-border-radius: 4px 4px 4px 4px;
+        border: unset;
+        box-shadow: -3px 9px 16px -4px rgb(0 0 0 / 26%);
+        position: relative;
     background-color: #004242;
 }
 /*Custom Text in Header Sections*/
@@ -5761,7 +5773,8 @@ small.help-block {
 p#contact-status-msg {
     padding: 10px 60px;
     margin-top: 30px;
-    border: solid #fc8902;
+    color: #000;
+    font-size: 14px;
 }
 input.form-control::-webkit-input-placeholder, textarea.form-control::-webkit-input-placeholder { /* Chrome/Opera/Safari */
   color: #8D9297;

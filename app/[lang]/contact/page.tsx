@@ -10,6 +10,7 @@ import banner from '../../../public/img/cover.png'
 import React from 'react';
 import GoogleMap from '../components/google-map/google-map';
 import TitleBanner from '../components/page-title-banner/titleBanner';
+import ContactForm from '../components/contact-form/ContactForm';
 
 export default async function ContactUs({
   params: { lang }
@@ -86,32 +87,7 @@ export default async function ContactUs({
                             <div className="row">
                                 <div className="col-lg-8 pe-0">                                    
                                     <div className="contact-form-4 bg-white">
-                                        <div className="contact-form-wrap">
-                                            <form id="contact-form" className="contact-form" action="inc/function.php" encType="multipart/form-data">
-                                                <div className="row">
-                                                    <div className="col-md-12">
-                                                        <div className="form-group">
-                                                            <input id="name" className="form-control" name="name" placeholder="Name" data-bv-field="name" type="text" />
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-12">
-                                                        <div className="form-group">
-                                                            <input id="email" className="form-control" name="email" placeholder="Email" data-bv-field="email" type="email"/>
-                                                        </div>
-                                                    </div>
-                                                    <div className="col-md-12">
-                                                        <div className="contact-message">
-                                                            <div className="form-group">
-                                                                <textarea id="message" className="form-control textarea"  name="message" placeholder="Your Message" data-bv-field="message"></textarea>
-                                                            </div>
-                                                        </div>                                                        
-                                                        <button type="submit" id="contact-submit" className="btn btn-default mt-0 theme-btn">Send Now</button>
-                                                    </div>
-                                                </div>
-                                                <span className="clearfix"></span>
-                                            </form>
-                                            <p id="contact-status-msg" className="hide"></p>
-                                        </div>
+                                        <ContactForm/>
                                     </div>
                                 </div>
                                 <div className="col-lg-4 pad-none">
