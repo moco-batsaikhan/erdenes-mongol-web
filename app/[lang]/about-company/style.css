@@ -1,0 +1,70 @@
+.about-img-container {
+    position: relative;
+    overflow: hidden;
+}
+.ct-br-img2 {
+    transform: translateX(-40%);
+}
+
+.about-img-overflow {
+    position: absolute;
+    bottom: 0;
+    z-index: 0;
+    width: 50%; 
+    height: 50%;
+    z-index: 0; 
+    overflow: hidden;
+}
+
+.about-img {
+    float: left; 
+    z-index: 1; 
+}
+.counter-section{
+    background-image: url('../../../public//img/worldmapbluecyan_a\ 1.png');
+    background-position: center;
+    background-size: cover;
+}
+.border-bottom{
+    background: #00B0B0;
+}
+
+.about-box .feature-icon span {
+    font-size: 24px;
+    width: 60px;
+    height: 60px;
+    line-height: 60px;
+    text-align: center;
+    background: #D99029;
+    cursor: pointer;
+}
+
+.feature-box-wrap.about-box {
+	-webkit-box-shadow: 8px 8px 20px 0px rgb(0 0 0 / 5%);
+    -moz-box-shadow: 8px 8px 20px 0px rgb(0 0 0 / 5%);
+    -ms-box-shadow: 8px 8px 20px 0px rgb(0 0 0 / 5%);
+    -o-box-shadow: 8px 8px 20px 0px rgb(0 0 0 / 5%);    
+	box-shadow: 8px 8px 20px 0px rgb(0 0 0 / 5%);
+    background: #fff;
+    margin-bottom: 30px;
+    border-radius: 10px 10px 10px 10px;
+    padding: 50px 30px 45px 30px;
+}
+
+.feature-title>h4{
+font-family: GIP;
+font-size: 20px;
+font-weight: 700;
+line-height: 28px;
+letter-spacing: 0em;
+
+}
+.feature-content>p{
+font-family: GIP;
+font-size: 14px;
+font-weight: 400;
+line-height: 24px;
+color: #586772;
+}
+
+

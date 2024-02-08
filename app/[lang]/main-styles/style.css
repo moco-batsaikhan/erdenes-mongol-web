@@ -7882,13 +7882,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 	.pad-bottom-md-none {
 		padding-bottom: 0px !important;
 	}
-	.about-img.bf-pattern,
-	.about-img.bf-pattern img {
-		padding: 0 !important;
-	}
-	.about-img.bf-pattern::before {
-		content: none !important;
-	}
+
 	.widget {
 		margin-bottom: 30px;
 	}
@@ -8039,27 +8033,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 .broken-top-165 {
 	margin-top: -165px;
 }
-.about-img.bf-pattern::before {
-    content: "";
-	/* background-image: url('../images/about-us/about-1-bg.png'); */
-	background-repeat: no-repeat;
-    background-size: auto;
-    background-position: -88px -4px;
-    position: absolute;
-    width: 341px;
-    height: 423px;
-    z-index: 1;
-    bottom: 0;
-}
-.about-img.bf-pattern {
-    padding: 0px 63px 0px 0px;
-    position: relative;
-}
-.about-img.bf-pattern img {
-    position: relative;
-    z-index: 1;
-    padding: 0px 63px 83px 0px;
-}
+
 .dancing-text {
     color: #ffffff;
     font-family: "Dancing Script", Sans-serif;
@@ -8531,3 +8505,5 @@ rs-slide .wpcf7 input[type=submit] {
 .contact-map{
     border-radius: 24px;
 }
+
+
