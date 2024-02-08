@@ -6,12 +6,12 @@ import '../main-styles/style.css'
 import '../main-styles/color-styles.css'
 import './style.css'
 import Image from 'next/image';
-import Link from 'next/link';
 import React from 'react';
 import AboutImage from '../../../public/img/about.png'
 import AboutImage2 from '../../../public/img/about-2.png'
 import TitleBanner from '../components/page-title-banner/titleBanner'
 import Cover from '../../../public/img/cover.png'
+import CounterSection from '../components/counter-up/counterUp'
 
 
 export default async function About({
@@ -65,52 +65,7 @@ export default async function About({
                             </div>
                         </div>
                     </section>
-              <section id="counter-section" className="counter-section pad-top-60 pad-bottom-20 bg-rc custom-br section-bg-img">                   	
-                <div className="container">
-                    <div className="row">
-                        <div className="col-md-12">
-                            <div className="row">
-                                <div className="col-lg-6">
-                                    <div className="title-wrap mb-0">
-                <div className="section-title">
-                  <span className="sub-title theme-color text-uppercase">Core Services</span>
-                  <h2 className="section-title margin-top-5">Acceptional Services</h2>
-                  <span className="border-bottom"></span>											
-                </div>
-                <div className="pad-top-15">
-                  <p className="margin-bottom-20">Zegen is a holy place, where we connect with each other because of being a Christian. Love God! Love People!</p>
-                </div>
-              </div>
-                                </div>
-                                <div className="col-lg-3 align-self-center">
-                                    <div className="counter-wrapper counter-style-2 text-center">
-                <div className="counter-value">
-                  <h2 className="theme-color"><span className="counter-up" data-count="435">0</span><span className="counter-suffix">+</span></h2>
-                </div>
-                <div className="counter-details text-center">
-                  <div className="counter-title">
-                    <p className="mb-0">Cool Number</p>
-                  </div>
-                </div>												
-                                    </div>
-                                </div>
-                                <div className="col-lg-3 align-self-center">
-                                    <div className="counter-wrapper counter-style-2 text-center">
-                <div className="counter-value">
-                  <h2 className="theme-color"><span className="counter-up" data-count="100">0</span><span className="counter-suffix">+</span></h2>
-                </div>
-                <div className="counter-details text-center">
-                  <div className="counter-title">
-                    <p className="mb-0">Countries Around</p>
-                  </div>
-                </div>												
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-              </section>
+              <CounterSection/>
                     <section id="feature-section" className="feature-section pad-top-50">
                         <div className="container">
                             <div className="row">
