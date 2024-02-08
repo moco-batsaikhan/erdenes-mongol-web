@@ -2,7 +2,8 @@
     "navigation": {
         "home": "Нүүр",
         "about": "Бидний тухай",
-        "contact": "холбоо барих"
+        "contact": "холбоо барих",
+        "about-team": "Удирдлагын баг"
     },
     "page": {
         "home": {
@@ -15,6 +16,10 @@
         },
         "contact": {
             "title": "Холбоо барих",
+            "description": "Бидний тухай тайлбар"
+        },
+        "about-team": {
+            "title": "Удирдлагын баг",
             "description": "Бидний тухай тайлбар"
         }
     }

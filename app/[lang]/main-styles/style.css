@@ -2557,58 +2557,7 @@ a.zmm-toggle i,
     -o-transition: all 450ms ease-out 0s;
     transition: all 450ms ease-out 0s;
 }
-/* Team Style-1 */
-.team-style-1 .team-thumb:before {
-    content: "\e6b7";
-    position: absolute;
-    bottom: 0px;
-    z-index: 9;
-    left: 50%;
-    transform: translateX(-50%);
-    margin: auto;
-    transition: all 0.4s ease-in-out 0s;
-    -webkit-transition: all 0.4s ease-in-out 0s;
-    -moz-transition: all 0.4s ease-in-out 0s;
-    -ms-transition: all 0.4s ease-in-out 0s;
-    -o-transition: all 0.4s ease-in-out 0s;
-    font-family: "themify";
-    font-size: 21px;
-    color: #fff;
-}
-.team-style-1 .team-thumb:after {
-	content: "";
-    width: 60px;
-    height: 60px;
-    bottom: -16px;
-    position: absolute;
-    left: 0;
-    right: 0;
-    margin: auto;
-    transition: all 0.4s ease-in-out 0s;
-    -webkit-transition: all 0.4s ease-in-out 0s;
-    -moz-transition: all 0.4s ease-in-out 0s;
-    -ms-transition: all 0.4s ease-in-out 0s;
-    -o-transition: all 0.4s ease-in-out 0s;
-    z-index: 1;
-    border-radius: 50%;
-    border-top-left-radius: 0;
-    transform: rotate(45deg);
-}
-/*.team-style-1 .team-inner .team-thumb img {
-	transform: scale(1);
-    -webkit-transition: -webkit-transform 0.4s;
-    -moz-transition: -moz-transform 0.4s;
-    transition: transform 0.4s;
-}
-.team-style-1 .team-inner:hover .team-thumb img {
-    transform: scale(1.1);
-    -webkit-transition: -webkit-transform 0.4s;
-    -moz-transition: -moz-transform 0.4s;
-    transition: transform 0.4s;
-}*/
-.team-style-1 .team-details {
-    background-color: #00152f;
-}
+
 .team-style-1 .team-inner:hover .team-overlay-details .social-icons {
     opacity: 1;
 }
@@ -2620,7 +2569,7 @@ a.zmm-toggle i,
     top: auto;
     transform: translateY(0);
 }
-.team-style-1 .team-name .client-name {
+.team-style-1 .client-name {
     font-weight: 700;
     font-size: 20px;
 }
@@ -2692,7 +2641,7 @@ a.zmm-toggle i,
 .team-style-2 .team-overlay-details.bottom-overlay.text-center {
     left: 0;
 }
-.team-style-2 .team-name .client-name {
+.team-style-2 .client-name {
     font-weight: 700;
     font-size: 24px;
 }

@@ -21,7 +21,7 @@
     z-index: 1; 
 }
 .counter-section{
-    background-image: url('../../../public//img/worldmapbluecyan_a\ 1.png');
+    background-image: url('../../../../public//img/worldmapbluecyan_a\ 1.png');
     background-position: center;
     background-size: cover;
 }

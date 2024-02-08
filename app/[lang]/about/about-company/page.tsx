@@ -2,16 +2,16 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import 'bootstrap/dist/css/bootstrap.css';
-import '../main-styles/style.css'
-import '../main-styles/color-styles.css'
+import '../../main-styles/style.css'
+import '../../main-styles/color-styles.css'
 import './style.css'
 import Image from 'next/image';
 import React from 'react';
-import AboutImage from '../../../public/img/about.png'
-import AboutImage2 from '../../../public/img/about-2.png'
-import TitleBanner from '../components/page-title-banner/titleBanner'
-import Cover from '../../../public/img/cover.png'
-import CounterSection from '../components/counter-up/counterUp'
+import AboutImage from '../../../../public/img/about.png'
+import AboutImage2 from '../../../../public/img/about-2.png'
+import TitleBanner from '../../components/page-title-banner/titleBanner'
+import Cover from '../../../../public/img/cover.png'
+import CounterSection from '../../components/counter-up/counterUp'
 
 
 export default async function About({
