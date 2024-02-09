@@ -1,7 +1,6 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import 'bootstrap/dist/css/bootstrap.css';
 import '../../main-styles/style.css'
 import '../../main-styles/color-styles.css'
 import './style.css'
