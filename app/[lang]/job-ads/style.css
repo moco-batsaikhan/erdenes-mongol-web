@@ -1,0 +1,43 @@
+.sermon-list.sermon-grid-2 .sermon-title a {
+font-family: GIP;
+font-size: 16px;
+font-weight: 700;
+line-height: 24px;
+color: #051C2C;
+}
+
+.sermon-grid-2 .sermon-inner .sermon-link > a {
+    color: #fff;
+    font-size: 15px;
+    line-height: 24px;
+    padding: 8px 15px 8px;
+    border-radius: 2px;
+    border: none;
+    background: #00B0B0;
+    display: inline-block;
+}
+
+.sermon-info a{
+    color: #00B0B0;
+}
+
+.sermon-info a:hover {
+    color: #D99029;
+}
+
+.sermon-grid-2 .sermon-inner .sermon-link > a:hover {
+    background: #D99029;
+}
+.sermon-grid-2 .sermon-inner .sermon-link > a.btn-link {
+    background: unset;
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 600;
+    border-bottom: solid 2px;
+    border-radius: 0;
+    padding: 0;
+    text-decoration: unset;
+}
+.sermon-grid-2 .sermon-inner .sermon-link > a.btn-link:hover {
+    color: #000;
+}

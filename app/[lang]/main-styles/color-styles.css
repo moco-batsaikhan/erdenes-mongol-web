@@ -503,11 +503,11 @@ span.v-border, .counter-value.h-border:before {
 }
 .sermon-view-wrapper,
 .sermon-play-list li a, .sermon-tool-list li a,
-.nav.pagination > li.nav-item a,
 .sermon-grid-2 .sermon-inner .sermon-link > a {
-	background: #bf0a30;
+	background: #00B0B0;
+    
 }
-.sermon-info a, .sermon-grid-2 .sermon-inner .sermon-link > a.btn-link,
+.sermon-grid-2 .sermon-inner .sermon-link > a.btn-link,
 .single-sermon .sermon-play-list li a:hover i, 
 .single-sermon .sermon-tool-list li a:hover i {
     color: #bf0a30;
