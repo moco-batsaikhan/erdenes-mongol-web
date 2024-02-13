@@ -27,7 +27,9 @@ export default async function Structure({
 							<div className="sermon-main-wrap sermon-list sermon-grid-2">
 								<div className="row">
                                     <div className="col-lg-4 pe-5 px-sm-15">
-                                        <Sidebar/>
+                                        <div className="sidebar left-sidebar">
+                                            <Sidebar/>
+                                        </div>
                                     </div>
                                     <div className="col-lg-8">
 										<div className="row">

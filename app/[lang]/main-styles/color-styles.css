@@ -69,9 +69,11 @@ ul.nav.navbar-main.theme-main-menu > li > a.active, .navbar ul.nav.navbar-main.m
 .bg-dark .dropdown-menu > li > a:hover, .zmm-wrapper .zmm-dropdown-toggle {
 	color: #bf0a30;
 }
-.bg-dark .search-form .search-btn,
-.search-form .search-btn {
+.bg-dark{
 	background: #bf0a30;
+}
+.search-form .search-btn{
+    background: #00B0B0;
 }
 footer.bg-light a:hover, footer.bg-dark a:hover,
 footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
@@ -299,7 +301,9 @@ footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
     color: #bf0a30;
 }
 /*Blog Colors*/
-.blog-style-1 .blog-inner .blog-link a.link, 
+.blog-style-1 .blog-inner .blog-link a.link{
+    color: #00B0B0;
+} 
 .blog-style-2 .blog-inner .blog-link a.link,
 .blog-style-3 .blog-inner .blog-link a.link,
 .blog-style-3 .blog-details .post-date i,
@@ -308,7 +312,9 @@ footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
 .post-navigation-wrapper a.prev h4:hover, .post-navigation-wrapper a.next h4:hover {
 	color: #bf0a30;
 }
-.blog-style-1 .blog-inner .top-meta .post-date a,
+.blog-style-1 .blog-inner .top-meta .post-date a{
+    background: #00B0B0;
+}
 .blog-style-2 .blog-details .post-date a,
 .post-navigation-wrapper .prev-nav-link .post-nav-text, 
 .post-navigation-wrapper .next-nav-link .post-nav-text {

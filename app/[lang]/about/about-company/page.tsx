@@ -11,6 +11,7 @@ import AboutImage2 from '../../../../public/img/about-2.png'
 import TitleBanner from '../../components/page-title-banner/titleBanner'
 import Cover from '../../../../public/img/cover.png'
 import CounterSection from '../../components/counter-up/counterUp'
+import AboutBox from '../../components/about-box/aboutBox'
 
 
 export default async function About({
@@ -69,64 +70,16 @@ export default async function About({
                         <div className="container">
                             <div className="row">
                                 <div className="col-lg-4">
-									<div className="feature-box-wrap about-box relative">
-										<div className="feature-box-details">
-											<div className="feature-icon margin-bottom-25">
-												<span className="ti-settings b-radius-50 d-block"></span>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title relative margin-bottom-10">
-													<h4>Daily Prayers</h4>
-												</div>
-												<p className="mb-0">In Zegen you will feel divinity, piety, goodness, faith or right beliefs.</p>
-											</div>
-										</div>
-									</div>
+                                    <AboutBox/>
                                 </div>
                                 <div className="col-lg-4">
-									<div className="feature-box-wrap about-box relative">
-										<div className="feature-box-details">
-											<div className="feature-icon margin-bottom-25">
-												<span className="ti-email b-radius-50 d-block"></span>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title relative margin-bottom-10">
-													<h4>Our Mission</h4>
-												</div>
-												<p className="mb-0">In Zegen you will feel divinity, piety, goodness, faith or right beliefs.</p>
-											</div>
-										</div>
-									</div>
+									<AboutBox/>
                                 </div>
                                 <div className="col-lg-4">
-									<div className="feature-box-wrap about-box relative">
-										<div className="feature-box-details">
-											<div className="feature-icon margin-bottom-25">
-												<span className="ti-check-box b-radius-50 d-block"></span>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title relative margin-bottom-10">
-													<h4>Our Vision</h4>
-												</div>
-												<p className="mb-0">In Zegen you will feel divinity, piety, goodness, faith or right beliefs.</p>
-											</div>
-										</div>
-									</div>
+                                    <AboutBox/>
 								</div>
                                 <div className="col-lg-12">
-									<div className="feature-box-wrap about-box relative">
-										<div className="feature-box-details">
-											<div className="feature-icon margin-bottom-25">
-												<span className="ti-settings b-radius-50 d-block"></span>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title relative margin-bottom-10">
-													<h4>Daily Prayers</h4>
-												</div>
-												<p className="mb-0">In Zegen you will feel divinity, piety, goodness, faith or right beliefs.</p>
-											</div>
-										</div>
-									</div>
+                                    <AboutBox/>
                                 </div>
                             </div>
                         </div>
