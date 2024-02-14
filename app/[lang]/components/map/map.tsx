@@ -122,7 +122,9 @@ const MnMap = () => {
 
   return (
     <>
+    <div className='container'>
       <div id="chartdiv" style={{ width: '100%', height: '500px', marginTop: '50px' }} />
+      </div>
     </>
   )
   }

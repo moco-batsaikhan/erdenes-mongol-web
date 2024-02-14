@@ -1,26 +1,47 @@
 {
-    "navigation": {
-      "home": "家",
-      "about": "关于",
-      "contact": "关于",
-      "about-team": "关于"
-    },
-    "page": {
-      "home": {
-        "title": "欢迎来到 NextJs i18n",
-        "description": "NextJs 13 应用程序路由器中的国际化"
-      },
+  "navigation": {
+    "home": "家",
+    "about": "关于",
+    "contact": "关于",
+    "about-team": "关于"
+  },
+  "buttons": {
+    "more": "更"
+  },
+  "page": {
+    "home": {
+      "title": "欢迎来到 NextJs i18n",
+      "description": "NextJs 13 应用程序路由器中的国际化",
       "about": {
         "title": "关于我们",
-        "description": "这是关于页面"
+        "title2": "公司简介",
+        "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。",
+        "mission": {
+          "title": "使命",
+          "description": "管理自然资源并创造价值和利益。"
+        },
+        "vision": {
+          "title": "想象",
+          "description": "管理资产并领导发展。"
+        }
       },
-      "contact": {
+      "graphic": {
         "title": "关于我们",
-        "description": "这是关于页面"
-      },
-      "about-team": {
-        "title": "关于我们",
-        "description": "这是关于页面"
+        "title2": "统计信息",
+        "description": "蒙古国地广人稀，矿产资源丰富，是世界上人均矿产资源量最高的国家之一。 已探明矿藏80余种，铜、煤、铁、金、萤石等各类自然资源丰富，具有一定的经济规模。 蒙古国政府正在按照发展规划积极制定“新复兴政策”，包括：港口恢复、能源恢复、工业化恢复、城乡恢复、绿色发展恢复 ，以及国家生产力的恢复。 其中额尔登特铜精矿选厂、塔万托勒盖煤选厂以及达尔汗-色楞格附近拟建钢铁厂的建设是工业化复兴的核心。"
       }
+    },
+    "about": {
+      "title": "关于我们",
+      "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。"
+    },
+    "contact": {
+      "title": "关于我们",
+      "description": "这是关于页面"
+    },
+    "about-team": {
+      "title": "关于我们",
+      "description": "这是关于页面"
     }
   }
+}

@@ -5,14 +5,35 @@
     "contact": "Contact",
     "about-team": "about team"
   },
+  "buttons": {
+    "more": "more"
+  },
   "page": {
     "home": {
       "title": "Welcome to NextJs i18n",
-      "description": "Internationalization in NextJs 13 App router"
+      "description": "Internationalization in NextJs 13 App router",
+      "about": {
+        "title": "ABOUT US",
+        "title2": "COMPANY OVERVIEW",
+        "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
+        "mission": {
+          "title": "MISSION",
+          "description": "Manage natural resources and create value and benefits."
+        },
+        "vision": {
+          "title": "VISION",
+          "description": "Manage assets and lead development."
+        }
+      },
+      "graphic": {
+        "title": "ABOUT US",
+        "title2": "STATISTICS",
+        "description": "Mongolia is sparsely populated, rich in mineral resources, and is a country with one of the highest per capita mineral resources in the world. There are more than 80 types of proven mineral deposits, abundant in various sorts of natural resources with certain economic scales, such as copper, coal, iron, gold, and fluorspar. The Government of Mongolia is actively working on the “New Revival Policy” in accordance with the development plan including: the recovery of ports, the recovery of energy, the recovery of industrialization, the recovery of urban and rural areas, the recovery of green development, and the recovery of state productivity. Among them, the construction of the Erdenet copper concentrate processing plant, Tavantolgoi coal concentration plant, and the steel plant to be built near Darkhan-Selenge are the core of the industrialization revival."
+      }
     },
     "about": {
-      "title": "About Us",
-      "description": "This is the about page"
+      "title": "ABOUT US",
+      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
     },
     "contact": {
       "title": "About Us",
