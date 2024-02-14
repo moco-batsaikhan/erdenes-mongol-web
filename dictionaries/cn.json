@@ -1,7 +1,9 @@
 {
     "navigation": {
       "home": "家",
-      "about": "关于"
+      "about": "关于",
+      "contact": "关于",
+      "about-team": "关于"
     },
     "page": {
       "home": {
@@ -9,6 +11,14 @@
         "description": "NextJs 13 应用程序路由器中的国际化"
       },
       "about": {
+        "title": "关于我们",
+        "description": "这是关于页面"
+      },
+      "contact": {
+        "title": "关于我们",
+        "description": "这是关于页面"
+      },
+      "about-team": {
         "title": "关于我们",
         "description": "这是关于页面"
       }

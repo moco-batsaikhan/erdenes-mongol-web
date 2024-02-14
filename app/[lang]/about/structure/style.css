@@ -1,0 +1,111 @@
+.events-inner {
+    -webkit-box-shadow: rgb(2 2 2 / 6%) 0px 0px 50px;
+    -moz-box-shadow: rgba(2, 2, 2, 0.06) 0px 0px 50px;
+    box-shadow: rgb(2 2 2 / 6%) 0px 0px 50px;
+    border-radius: 10px;
+    padding: 35px 30px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+    border: unset;
+	margin-bottom: 20px;
+}
+
+.company-logo{
+    width: 50%;
+}
+
+/* .events-inner::before {
+    content: "\e6b6";
+    position: absolute;
+    font-family: "themify";
+    bottom: 30%;
+    right: -30px;
+    font-size: 85px;
+    color: #f1f1f1;
+    z-index: 0;
+    transform: rotate(-49deg);
+} */
+.events-item .event-date{
+    padding: 25px 15px 3px 15px;
+    position: relative;
+    font-weight: 400;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 8px 8px 8px 8px;
+}
+
+.company-name{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: 0em;
+    color: #051C2C;
+}
+
+.company-locate{
+font-size: 14px;
+font-weight: 400;
+line-height: 24px;
+letter-spacing: 0em;
+
+}
+.events-item span.event-time{
+    padding-left: 0;
+    float: none;
+    display: block;
+    font-size: 14px;
+    z-index: 9999;
+    color: #fff;
+    font-weight: 600;
+    position: relative;
+    padding-top: 15px;
+    font-family: poppins;
+}
+.contacts{
+    display: flex;
+}
+
+.contact-wrap{
+    width: 50%;
+}
+.contact-wrap>p{
+font-family: GIP;
+font-size: 16px;
+font-weight: 700;
+line-height: 24px;
+color: #051C2C;
+}
+
+.contact-wrap>span{
+font-family: GIP;
+font-size: 14px;
+font-weight: 400;
+line-height: 24px;
+color: #004242;
+}
+
+@media (max-width: 930px) {
+    .contacts{
+        display: list-item;
+    }
+    
+    .contact-wrap{
+        width: 100%;
+    }
+    .contact-wrap>p{
+    font-family: GIP;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 16px;
+    color: #051C2C;
+    }
+    
+    .contact-wrap>span{
+    font-family: GIP;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 12px;
+    color: #004242;
+    }
+  }

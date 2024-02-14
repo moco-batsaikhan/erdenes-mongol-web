@@ -1,0 +1,65 @@
+.center{
+    margin-right: 100px;
+        margin-left: 200px;
+}
+.timeline {
+    position: relative;
+  }
+  .timeline-item {
+    display: flex;
+    margin-bottom: 70px;
+    position: relative;
+  }
+  .timeline-line {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background-color: #D99029;
+  }
+  .pin {
+    width: 20px; 
+    height: 20px; 
+    background-color: #D99029; 
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+  }
+  .hole {
+    position: absolute;
+    top: 5px; 
+    left: 5px; 
+    width: 10px; 
+    height: 10px; 
+    background-color: white; 
+    border-radius: 50%;
+  }
+  .timeline-content {
+    margin-left: 60px;
+  }
+  .timeline-year {
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 40px;
+    color: #051C2C;
+  }
+  .timeline-month{
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    color: #00B0B0;
+
+  }
+  .timeline-description {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  @media (max-width: 930px) {
+    .center{
+        margin-right: 10px;
+            margin-left: 40px;
+    }
+  }

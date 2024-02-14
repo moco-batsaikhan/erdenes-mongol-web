@@ -1,7 +1,9 @@
 {
   "navigation": {
     "home": "Home",
-    "about": "About"
+    "about": "About",
+    "contact": "Contact",
+    "about-team": "about team"
   },
   "page": {
     "home": {
@@ -9,6 +11,14 @@
       "description": "Internationalization in NextJs 13 App router"
     },
     "about": {
+      "title": "About Us",
+      "description": "This is the about page"
+    },
+    "contact": {
+      "title": "About Us",
+      "description": "This is the about page"
+    },
+    "about-team": {
       "title": "About Us",
       "description": "This is the about page"
     }

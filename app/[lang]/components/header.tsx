@@ -14,7 +14,10 @@ export default async function Header({ lang }: { lang: Locale }) {
             <Link href={`/${lang}`}>{navigation.home}</Link>
           </li>
           <li>
-            <Link href={`/${lang}/about`}>{navigation.about}</Link>
+            <Link href={`/${lang}/about/about-company`}>{navigation.about}</Link>
+          </li>
+          <li>
+            <Link href={`/${lang}/contact`}>{navigation.contact}</Link>
           </li>
         </ul>
         <LocaleSwitcher />

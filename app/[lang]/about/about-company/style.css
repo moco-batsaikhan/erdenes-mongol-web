@@ -1,0 +1,34 @@
+.about-img-container {
+    position: relative;
+    overflow: hidden;
+}
+.ct-br-img2 {
+    transform: translateX(-40%);
+}
+
+.about-img-overflow {
+    position: absolute;
+    bottom: 0;
+    z-index: 0;
+    width: 50%; 
+    height: 50%;
+    z-index: 0; 
+    overflow: hidden;
+}
+
+.about-img {
+    float: left; 
+    z-index: 1; 
+}
+.counter-section{
+    background-image: url('../../../../public//img/worldmapbluecyan_a\ 1.png');
+    background-position: center;
+    background-size: cover;
+}
+.border-bottom{
+    background: #00B0B0;
+}
+
+
+
+

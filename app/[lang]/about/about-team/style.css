@@ -1,0 +1,20 @@
+.team-name>h3{
+font-family: GIP;
+font-size: 20px;
+font-weight: 700;
+line-height: 28px;
+letter-spacing: 0em;
+}
+
+.about-team-details {
+    background-color: #F9F9FB;
+}
+
+.team-designation>p{
+font-family: GIP;
+font-size: 14px;
+font-weight: 400;
+line-height: 24px;
+letter-spacing: 0em;
+color: #586772;
+}

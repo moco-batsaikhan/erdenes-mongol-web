@@ -1,0 +1,119 @@
+
+import { Locale } from '@/i18n.config'
+import { getDictionary } from '@/lib/dictionary'
+import '../main-styles/style.css'
+import '../main-styles/color-styles.css'
+import Image from 'next/image';
+import Link from 'next/link';
+import banner from '../../../public/img/cover.png'
+import React from 'react';
+import GoogleMap from '../components/google-map/google-map';
+import TitleBanner from '../components/page-title-banner/titleBanner';
+import ContactForm from '../components/contact-form/ContactForm';
+
+export default async function ContactUs({
+  params: { lang }
+}: {
+  params: { lang: Locale }
+}) {
+  const { page } = await getDictionary(lang)
+
+  return (
+    <>
+    <div className="page-wrapper">
+        <div className="page-wrapper-inner">
+            <TitleBanner title={page.contact.title} lang={lang}/>
+
+            <div className="content-wrapper pad-none">
+                <div className="content-inner">
+                    <section id="contact-section" className="contact-section pad-bottom-none">
+                        <div className="container">
+                            <div className="row">
+                                <div className="col-lg-4 mb-lg-0 mb-4">
+									<div className="contact-box b-radius-24">
+										<div className="f-box c-page text-center typo-white">
+											<div className="feature-icon margin-bottom-10">
+												<i className="ti-location-pin"></i>
+											</div>
+											<div className="feature-content">
+												<div className="feature-title">
+													<h5 className=" mb-2">Our Location</h5>
+												</div>
+												<p className="contact-box-text mb-0">684 West College St. Sun City, United States America.</p>
+											</div>											
+										</div>
+									</div>
+                                </div>
+                                <div className="col-lg-4 mb-lg-0 mb-4">
+                                    <div className="contact-box b-radius-24">
+										<div className="f-box c-page text-center typo-white">
+											<div className="feature-icon margin-bottom-10">
+												<i className="ti-headphone-alt"></i>
+											</div>
+											<div className="feature-content">
+												<div className="feature-title">
+													<h5 className="mb-2">Phone Number</h5>
+												</div>
+												<a href="tel:(+55)654-545-5418">(+55) 654 - 545 - 5418</a>
+												
+												<a href="tel:(+55)654-545-1235">(+55) 654 - 545 - 1235</a>
+											</div>											
+										</div>
+									</div>
+                                </div>
+                                <div className="col-lg-4">
+                                    <div className="contact-box b-radius-24" >
+										<div className="f-box c-page text-center typo-white">
+											<div className="feature-icon margin-bottom-10">
+												<i className="ti-email"></i>
+											</div>
+											<div className="feature-content">
+												<div className="feature-title">
+													<h5 className="mb-2">Email Address</h5>
+												</div>
+												<a href="mailto:info@example.com">info@example.com</a>
+												
+												<a href="mailto:info@zegen.com">info@zegen.com</a>
+											</div>											
+										</div>
+									</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section className="contact-form-section form-with-img">
+                        <div className="container">
+                            <div className="row">
+                                <div className="col-lg-8 pe-0">                                    
+                                    <div className="contact-form-4 bg-white">
+                                        <ContactForm/>
+                                    </div>
+                                </div>
+                                <div className="col-lg-4 pad-none">
+                                    <div className="contact-img">
+                                        <Image  src={banner} className="img-fluid" alt="Contact Map" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <section className="contact-map pad-top-none">
+						<div className="container">
+                            <div className="row">
+                                <div className="col-md-12"> 
+                                    <div className="container-fluid pad-none">
+										<div className="contact-map">
+									        <GoogleMap/>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>	
+					</section>
+                </div>
+            </div>
+        </div>
+    </div>
+    </>
+  )
+}

@@ -1,9 +1,11 @@
 import './globals.css'
+import 'bootstrap/dist/css/bootstrap.css';
 import type { Metadata } from 'next'
 import { Locale, i18n } from '@/i18n.config'
 import Header from './components/header'
 
 import { Inter } from 'next/font/google'
+import Footer from './components/footer/footer'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
@@ -27,6 +29,7 @@ export default function RootLayout({
       <body className={inter.className}>
         <Header lang={params.lang} />
         <main>{children}</main>
+        <Footer lang={params.lang} />
       </body>
     </html>
   )
