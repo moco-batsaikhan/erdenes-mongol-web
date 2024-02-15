@@ -37,7 +37,7 @@ const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
                     <h3 className="flip-box-title text-white margin-bottom-30">
                       {page.home.jobAds.contact.title}
                     </h3>
-                    <div className="flip-content text-white">
+                    <div className="flip-content text-white pl-3 pr-3">
                       <p>{page.home.jobAds.contact.address}</p>
                       <p>
                         <a className="text-white" href={`tel:${page.home.jobAds.contact.phone}`}>
@@ -62,7 +62,7 @@ const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
                     <h3 className="flip-box-title text-dark">
                       {page.home.jobAds.contact.title}
                     </h3>
-                    <div className="flip-content">
+                    <div className="flip-content pl-3 pr-3">
                       <p>{page.home.jobAds.contact.address}</p>
                       <p>
                         <a href={`tel:${page.home.jobAds.contact.phone}`}>

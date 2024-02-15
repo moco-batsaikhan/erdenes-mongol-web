@@ -13,7 +13,7 @@ const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
 
 const News = async ({ page }: { page: any }) => {
   return (
-    <div className="container">
+    <div className="container mt-5">
       <div className="row">
         <div className="col-md-12">
           <div className="title-wrap text-center">
