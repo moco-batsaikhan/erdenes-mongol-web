@@ -1322,7 +1322,7 @@ blockquote.blockquote-2 {
 /* Page Title */
 
 .page-title-wrap-inner {
-    background-image: url('../../../public/img/cover.png');;
+    background-image: url('../../../public/img/cover.png');
     padding: 64px 0 96px;
 }
 .page-title-wrap-inner .container >* {
@@ -5851,10 +5851,7 @@ span.form-bg {
 /*-------------------------------
 	28. Call To Action
 ---------------------------------*/
-.get-quote-1 .title {
-    font-size: 42px;
-    line-height: 58.8px;
-}
+
 .get-quote-2 .title {
     font-size: 25px;
     line-height: 1.4;
