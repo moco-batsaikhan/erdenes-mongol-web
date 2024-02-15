@@ -76,6 +76,10 @@
 
 @import url('https://fonts.googleapis.com/css?family=Poppins:700,600,500,400|Open+Sans:800,700,600,400|Roboto:400|Great+Vibes:400|Barlow+Condensed:300|Damion:400|Dancing Script:400');
 
+
+
+
+
 body {
 	font-family: 'Open Sans';
 	-webkit-font-smoothing: antialiased;
@@ -550,10 +554,10 @@ section {
 	 -moz-transition: opacity ease 0.35s;
 	 transition: opacity ease 0.35s;
 }
-ul.nav.navbar-main > li: first-child > a {
+ul.nav.navbar-main > li:first-child > a {
     padding-left: 0;
 }
-ul.nav.navbar-main > li: last-child > a,
+ul.nav.navbar-main > li:last-child > a,
 .header-inner ul.nav.navbar-main > li:last-child > a {
     padding-right: 0;
 }
@@ -694,7 +698,7 @@ ul.nav.navbar-main > li:last-child > a {
 .logobar-items.logobar-free.logobar-center {
 	background: none;
 }
-.logobar-items a.center-logo: hover {
+.logobar-items a.center-logo:hover {
 	background: none;
 }
 .logobar-items .center-logo img {
@@ -722,7 +726,7 @@ ul.nav.navbar-main > li:last-child > a {
 .navbar-items > li {
 	float: left;
 }
-.img-before: : before {
+.img-before::before {
 	content: '';
 	display: inline-block;
     height: 100%;
@@ -1524,7 +1528,7 @@ body.push-active .page-wrapper,
 body.push-active .page-wrapper .page-wrapper-inner {
     position: relative;
 }
-body.push-active .page-wrapper: before {
+body.push-active .page-wrapper:before {
     background: rgba(0, 0, 0, 0.7);
     content: "";
     height: 100%;
@@ -1690,7 +1694,7 @@ section.h-100 {
 	background: #fff;
 }
 /* stop the glowing blue shadow */
-.add-on .form-control: focus {
+.add-on .form-control:focus {
 	box-shadow: none;
 	-webkit-box-shadow: none; 
 	-moz-box-shadow: none; 
@@ -8216,5 +8220,3 @@ rs-slide .wpcf7 input[type=submit] {
 .contact-map{
     border-radius: 24px;
 }
-
-
