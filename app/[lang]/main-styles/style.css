@@ -4198,10 +4198,10 @@ span.feature-count {
     color: #fff;
 }
 .feature-content>a{
-    color: #ffffff;
+    color: #000;
 }
 .feature-title>h5{
-    color: #ffffff;
+    color: #000;
 }
 .feature-box-btn .btn-link {
     background: transparent;
@@ -4303,7 +4303,7 @@ span.feature-count {
 .f-box-style-4:hover .feature-title h5,
 .f-box-style-4:hover .feature-content p,
 .feature-box-wrap.f-box-style-4:hover .feature-icon span {
-    color: #fff;
+    color: #000;
 }
 /*Feature Box List*/
 .f-list-2.feature-list-icon span {
@@ -4372,7 +4372,7 @@ span.feature-count {
     color: #8d9297;
 }
 .contact-box-text{
-    color: #ffffff;
+    color: #000;
 }
 /* Contact Info */
 .contact-widget-info.c-page {
@@ -7574,7 +7574,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 		margin-bottom: 40px;
 	}
 	.contact-section .contact-widget-info {
-		margin-bottom: 30px;
+		margin-bottom: 40px;
 	}
     .owl-prev, .owl-next{
         top: -40px ;
@@ -8077,7 +8077,7 @@ ul.radio-list li:last-child {
     margin-right: 0px;
 }
 .f-box.c-page {
-    padding: 70px 30px 70px 30px;
+    padding: 10px;
 }
 .f-box.c-page .feature-icon i {
     font-size: 40px;
@@ -8213,8 +8213,12 @@ rs-slide .wpcf7 input[type=submit] {
 
 
 .contact-box{
-    background-color: #004242;
-    border-radius: 24px;
+   
+    background-color: rgba(255, 255, 255, 1);
+        color: #000;
+        border-radius: 10px;
+        box-shadow: 0px 7px 15px 0px rgba(0, 0, 0, 0.13),
+            0px 1px 4px 0px rgba(0, 0, 0, 0.11);
 }
 
 .contact-map{
