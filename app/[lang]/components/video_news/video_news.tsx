@@ -32,14 +32,13 @@ const VideoNews = ({ page }: { page: any }) => {
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -49,31 +48,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -83,30 +71,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -116,31 +94,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -150,31 +117,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -184,31 +140,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -218,30 +163,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -251,31 +186,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -285,31 +209,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -319,31 +232,20 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>
                 <div className="item ">
                   <div className="blog-inner">
                     <div className="blog-thumb relative">
-                      <Image
-                        src={AboutImage}
-                        className="img-fluid squared"
-                        width={360}
+                      <iframe
+                        width={390}
                         height={240}
-                        alt="about-img"
-                      />
-                      
+                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
+                        title="YouTube video player"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      ></iframe>
                     </div>
                     <div className="blog-details">
                       <div className="blog-title">
@@ -353,17 +255,7 @@ const VideoNews = ({ page }: { page: any }) => {
                           </a>
                         </h4>
                       </div>
-                      <div className="post-desc mt-2">
-                        <div className="blog-link">
-                          <a
-                            target="_blank"
-                            href="#"
-                            className="link font-w-500"
-                          >
-                            Read More
-                          </a>
-                        </div>
-                      </div>
+                      
                     </div>
                   </div>
                 </div>

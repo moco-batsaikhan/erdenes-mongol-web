@@ -20,9 +20,7 @@ body {
   background: rgb(var(--background-rgb)); /* Use the single variable for background */
 }
 
-.blog-inner{
-  min-height: 420px;
-}
+
 .item {
   min-height: 10rem;
   padding: 1rem;
