@@ -11,7 +11,7 @@ import icon6 from "@/public/img/sub_comp/compIcon6.png";
 import icon7 from "@/public/img/sub_comp/compIcon7.png";
 import "./sub_company.css";
 
-const SubCompany = () => {
+const SubCompany = ({ page }: { page: any }) => {
   return (
     <div className="mt-5">
       <div className="container">
@@ -20,9 +20,9 @@ const SubCompany = () => {
             <div className="title-wrap text-center">
               <div className="section-title">
                 <span className="sub-title theme-color text-uppercase">
-                  ОХИН
+                  {page.home.subCompany.title}
                 </span>
-                <h2 className="section-title margin-top-5">КОМПАНИУД</h2>
+                <h2 className="section-title margin-top-5">{page.home.subCompany.title2}</h2>
               </div>
             </div>
             <div className="">
