@@ -29,6 +29,25 @@
         "title": "ABOUT US",
         "title2": "STATISTICS",
         "description": "Mongolia is sparsely populated, rich in mineral resources, and is a country with one of the highest per capita mineral resources in the world. There are more than 80 types of proven mineral deposits, abundant in various sorts of natural resources with certain economic scales, such as copper, coal, iron, gold, and fluorspar. The Government of Mongolia is actively working on the “New Revival Policy” in accordance with the development plan including: the recovery of ports, the recovery of energy, the recovery of industrialization, the recovery of urban and rural areas, the recovery of green development, and the recovery of state productivity. Among them, the construction of the Erdenet copper concentrate processing plant, Tavantolgoi coal concentration plant, and the steel plant to be built near Darkhan-Selenge are the core of the industrialization revival."
+      },
+      "news": {
+        "title": "NEWS",
+        "title2": "PRESS RELEASE"
+      },
+      "newsVideo": {
+          "title": "MEDIA",
+          "title2": "VIDEO NEWS"
+      },
+      "jobAds":{
+          "title":"TRANSPARENCY",
+          "title2":"VIEW JOB INFORMATION",
+          "description":"\"The Law on State Savings and the Implementation of Related Legislation and Risk Management System\" approved by the Chairman of the Board of Erdenes Mongolia LLC.",
+          "contact":{
+              "title":"Contact Human Resources",
+              "address":"Mongolia, Ulaanbaatar City 14240 Sukhbaatar District 1st District, Genghis Avenue-15, Monnis Tower, 15th Floor",
+              "phone":"+976 75553399",
+              "email":"info@erdenesmongol.mn"
+          }
       }
     },
     "about": {

@@ -1,27 +1,113 @@
-'use client';
-import React, { useEffect, useState } from 'react';
-import Marquee from "react-fast-marquee";
-import axios from 'axios';
-import './job_ads.css'
+"use client";
+import React from "react";
+import "./job_ads.css";
+import jobAdsImage from "@/public/img/jobads.png";
+import jobAdsContactImage from "@/public/img/jobadsContact.png";
+import jobAdsContactImageBack from "@/public/img/jobadsContactback.png";
 
-
-
-
-const JobAds = () => {
-
-
-
-
+const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
   return (
-    <div>
-        <p>АЖЛЫН БАЙРНЫ МЭДЭЭЛЭЛ ХАРАХ</p>
+    <div className="mt-5">
+      <section
+        className="contact-form-section typo-white section-bg-img o-visible pad-top-80 pad-bottom-160"
+        data-bg="images/bg/bg-2.jpg"
+        style={{
+          backgroundImage: `url(${jobAdsImage.src})`,
+          backgroundSize: "cover",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className="container">
+          <div className="row">
+            <div className="col-xl-4 pe-xl-4 pb-5 pb-xl-0">
+              <div className="flip-box broken-top-115 verticalMove">
+                <div className="flip-box-inner imghvr-flip-3d-horz">
+                  <div
+                    className="flip-box-front"
+                    style={{
+                      backgroundImage: `url(${jobAdsContactImage.src})`,
+                      backgroundSize: "cover",
+                      backgroundRepeat: "no-repeat",
+                      backgroundColor:"transparent"
+                    }}
+                  >
+                    <div className="flip-box-icon margin-bottom-40">
+                      <span className="text-center flip-icon-middle ti-headphone-alt"></span>
+                    </div>
+                    <h3 className="flip-box-title text-white margin-bottom-30">
+                      {page.home.jobAds.contact.title}
+                    </h3>
+                    <div className="flip-content text-white">
+                      <p>{page.home.jobAds.contact.address}</p>
+                      <p>
+                        <a className="text-white" href={`tel:${page.home.jobAds.contact.phone}`}>
+                          {page.home.jobAds.contact.phone}
+                        </a>
+                      </p>
+                      <p>
+                        <a className="text-white" href={`mailto:${page.home.jobAds.contact.email}`}>
+                          {page.home.jobAds.contact.email}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                  <div
+                    className="flip-box-back"
+                    style={{
+                      backgroundImage: `url(${jobAdsContactImageBack.src})`,
+                      backgroundSize: "cover",
+                      backgroundRepeat: "no-repeat",
+                    }}
+                  >
+                    <h3 className="flip-box-title text-dark">
+                      {page.home.jobAds.contact.title}
+                    </h3>
+                    <div className="flip-content">
+                      <p>{page.home.jobAds.contact.address}</p>
+                      <p>
+                        <a href={`tel:${page.home.jobAds.contact.phone}`}>
+                          {page.home.jobAds.contact.phone}
+                        </a>
+                      </p>
+                      <p>
+                        <a href={`mailto:${page.home.jobAds.contact.email}`}>
+                          {page.home.jobAds.contact.email}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-xl-8 ps-xl-4">
+              <div className="section-title-wrapper">
+                <div className="title-wrap mb-0">
+                  <div className="section-title">
+                    <span className="sub-title theme-color text-uppercase">
+                      {page.home.jobAds.title}
+                    </span>
+                    <h2 className="section-title margin-top-5 text-white">
+                      {page.home.jobAds.title2}
+                    </h2>
+                  </div>
+                  <div className="pad-top-15">
+                    <p className="margin-bottom-10 text-white">
+                      {page.home.jobAds.description}
+                    </p>
+                  </div>
+                </div>
+                <div className="button-section margin-top-25">
+                  <a className="btn btn-default" href="#" title="Learn More">
+                    {buttons.more}
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };
 
 export default JobAds;
-
-
-
-
-

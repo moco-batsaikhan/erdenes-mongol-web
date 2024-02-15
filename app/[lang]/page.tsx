@@ -11,22 +11,22 @@ import JobAds from "./components/job_ads/job_ads";
 import VideoNews from "./components/video_news/video_news";
 import News from "./components/news/news";
 import SubCompany from "./components/sub_company/sub_company";
+import { getDictionary } from "../../lib/dictionary";
 
-
-function getSectionContainer(code: any, lang: Locale) {
+function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
   switch (code) {
     case "GRAPHIC":
-      return <Graphic lang={lang}  />;
+      return <Graphic lang={lang} />;
     case "ABOUT_US":
       return <AboutUs lang={lang} />;
     case "SLOGAN":
       return <Slogan />;
     case "JOB_ADS":
-      return <JobAds />;
+      return <JobAds page={page} buttons={buttons}/>;
     case "VIDEO_NEWS":
-      return <VideoNews />;
+      return <VideoNews page={page}/>;
     case "NEWS":
-      return <News />;
+      return <News page={page} />;
     case "SUBSIDIARY_COMPANY":
       return <SubCompany />;
     case "MAP":
@@ -42,8 +42,9 @@ export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
 export default async function Home({ params }: { params: { lang: Locale } }) {
-  const res = await axios.get("http://localhost:8000/api/section");
-  const data: any =  res.data.data;
+  const { page,buttons } = await getDictionary(params.lang);
+  const res = await axios.get("http://43.231.114.157/api/section");
+  const data: any = res.data.data;
 
   return (
     <section className="py-24">
@@ -51,11 +52,13 @@ export default async function Home({ params }: { params: { lang: Locale } }) {
         <div>
           {data && data.length > 0 ? (
             <div>
-              {data.map((item: { code: any; }, index: Key | null | undefined) => (
-                <div key={index}>
-                  {getSectionContainer(item.code, params.lang)}
-                </div>
-              ))}
+              {data.map(
+                (item: { code: any }, index: Key | null | undefined) => (
+                  <div key={index}>
+                    {getSectionContainer(item.code, params.lang, page,buttons)}
+                  </div>
+                )
+              )}
             </div>
           ) : null}
         </div>
