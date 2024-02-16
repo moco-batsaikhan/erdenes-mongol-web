@@ -1,0 +1,45 @@
+"use client";
+import React from "react";
+import "./imgSlider.css";
+import dynamic from "next/dynamic";
+import Image from "next/image";
+import "owl.carousel/dist/assets/owl.carousel.css";
+import "owl.carousel/dist/assets/owl.theme.default.css";
+
+const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
+  ssr: false,
+});
+
+const ImgSlider = (imageURLs: { imageURLs: string[] }) => {
+  return (
+    <div className="container mt-5">
+      <div className="row">
+        <div className="col-md-12">
+          <div className="">
+            <OwlCarousel className="blog-main-wrapper blog-style-1">
+              {imageURLs.imageURLs.map((item, index) => (
+                <div key={index} className="item ">
+                  <div className="blog-inner only-image">
+                    <div className="blog-thumb relative">
+                      <Image
+                        loader={() => item}
+                        unoptimized={true}
+                        src={item}
+                        className="img-fluid squared"
+                        width={360}
+                        height={240}
+                        alt="about-img"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </OwlCarousel>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ImgSlider;
