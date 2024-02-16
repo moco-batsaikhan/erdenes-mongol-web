@@ -3,7 +3,8 @@
     "home": "Home",
     "about": "About",
     "contact": "Contact",
-    "about-team": "about team"
+    "about-team": "about team",
+    "logistic": "Logistic"
   },
   "buttons": {
     "more": "more"
@@ -35,27 +36,31 @@
         "title2": "PRESS RELEASE"
       },
       "newsVideo": {
-          "title": "MEDIA",
-          "title2": "VIDEO NEWS"
+        "title": "MEDIA",
+        "title2": "VIDEO NEWS"
       },
-      "jobAds":{
-          "title":"TRANSPARENCY",
-          "title2":"VIEW JOB INFORMATION",
-          "description":"\"The Law on State Savings and the Implementation of Related Legislation and Risk Management System\" approved by the Chairman of the Board of Erdenes Mongolia LLC.",
-          "contact":{
-              "title":"Contact Human Resources",
-              "address":"Mongolia, Ulaanbaatar City 14240 Sukhbaatar District 1st District, Genghis Avenue-15, Monnis Tower, 15th Floor",
-              "phone":"+976 75553399",
-              "email":"info@erdenesmongol.mn"
-          }
+      "jobAds": {
+        "title": "TRANSPARENCY",
+        "title2": "VIEW JOB INFORMATION",
+        "description": "\"The Law on State Savings and the Implementation of Related Legislation and Risk Management System\" approved by the Chairman of the Board of Erdenes Mongolia LLC.",
+        "contact": {
+          "title": "Contact Human Resources",
+          "address": "Mongolia, Ulaanbaatar City 14240 Sukhbaatar District 1st District, Genghis Avenue-15, Monnis Tower, 15th Floor",
+          "phone": "+976 75553399",
+          "email": "info@erdenesmongol.mn"
+        }
       },
       "subCompany": {
-          "title": "SUBSIDIARY",
-          "title2": "COMPANIES"
+        "title": "SUBSIDIARY",
+        "title2": "COMPANIES"
       }
     },
     "about": {
       "title": "ABOUT US",
+      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
+    },
+    "logistic": {
+      "title": "Logistic",
       "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
     },
     "contact": {

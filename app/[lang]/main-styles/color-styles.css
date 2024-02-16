@@ -177,6 +177,11 @@ footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
 .btn-outline {
     border-color: #bf0a30 !important;
 }
+
+.menu-black{
+    color: #00162F;
+}
+
 .header-1 .navbar .navbar-main.menu-white > li > a:hover,
 .header-1 .header-sticky .navbar .navbar-main.menu-white > li > a:hover {
 	color: #bf0a30 !important;
@@ -190,7 +195,7 @@ footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
 }
 /*Border Colors*/
 .feature-box-wrap.f-box-style-3, .contact-form-3 .form-control:focus,
-.contact-form-3 .btn, . team-style-1 .form-control:focus,
+.contact-form-3 .btn, .team-style-1 .form-control:focus,
 .contact-form-1 .btn, .contact-form-5 .form-control:focus,
 .contact-form-5 .btn, .h-btn > .btn:hover, 
 .team-style-3 .team-details {

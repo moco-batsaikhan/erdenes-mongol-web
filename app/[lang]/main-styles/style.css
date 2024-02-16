@@ -76,6 +76,10 @@
 
 @import url('https://fonts.googleapis.com/css?family=Poppins:700,600,500,400|Open+Sans:800,700,600,400|Roboto:400|Great+Vibes:400|Barlow+Condensed:300|Damion:400|Dancing Script:400');
 
+
+
+
+
 body {
 	font-family: 'Open Sans';
 	-webkit-font-smoothing: antialiased;
@@ -525,6 +529,11 @@ section {
 	position: relative;
     width: 100%;
 }
+
+.containers {
+    max-width: 1270px;
+}
+
 .container {
     max-width: 1270px;
 }
@@ -550,10 +559,10 @@ section {
 	 -moz-transition: opacity ease 0.35s;
 	 transition: opacity ease 0.35s;
 }
-ul.nav.navbar-main > li: first-child > a {
+ul.nav.navbar-main > li:first-child > a {
     padding-left: 0;
 }
-ul.nav.navbar-main > li: last-child > a,
+ul.nav.navbar-main > li:last-child > a,
 .header-inner ul.nav.navbar-main > li:last-child > a {
     padding-right: 0;
 }
@@ -694,7 +703,7 @@ ul.nav.navbar-main > li:last-child > a {
 .logobar-items.logobar-free.logobar-center {
 	background: none;
 }
-.logobar-items a.center-logo: hover {
+.logobar-items a.center-logo:hover {
 	background: none;
 }
 .logobar-items .center-logo img {
@@ -722,7 +731,7 @@ ul.nav.navbar-main > li:last-child > a {
 .navbar-items > li {
 	float: left;
 }
-.img-before: : before {
+.img-before::before {
 	content: '';
 	display: inline-block;
     height: 100%;
@@ -1524,7 +1533,7 @@ body.push-active .page-wrapper,
 body.push-active .page-wrapper .page-wrapper-inner {
     position: relative;
 }
-body.push-active .page-wrapper: before {
+body.push-active .page-wrapper:before {
     background: rgba(0, 0, 0, 0.7);
     content: "";
     height: 100%;
@@ -1690,7 +1699,7 @@ section.h-100 {
 	background: #fff;
 }
 /* stop the glowing blue shadow */
-.add-on .form-control: focus {
+.add-on .form-control:focus {
 	box-shadow: none;
 	-webkit-box-shadow: none; 
 	-moz-box-shadow: none; 
@@ -4194,10 +4203,10 @@ span.feature-count {
     color: #fff;
 }
 .feature-content>a{
-    color: #ffffff;
+    color: #000;
 }
 .feature-title>h5{
-    color: #ffffff;
+    color: #000;
 }
 .feature-box-btn .btn-link {
     background: transparent;
@@ -4299,7 +4308,7 @@ span.feature-count {
 .f-box-style-4:hover .feature-title h5,
 .f-box-style-4:hover .feature-content p,
 .feature-box-wrap.f-box-style-4:hover .feature-icon span {
-    color: #fff;
+    color: #000;
 }
 /*Feature Box List*/
 .f-list-2.feature-list-icon span {
@@ -4368,7 +4377,7 @@ span.feature-count {
     color: #8d9297;
 }
 .contact-box-text{
-    color: #ffffff;
+    color: #000;
 }
 /* Contact Info */
 .contact-widget-info.c-page {
@@ -7570,7 +7579,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 		margin-bottom: 40px;
 	}
 	.contact-section .contact-widget-info {
-		margin-bottom: 30px;
+		margin-bottom: 40px;
 	}
     .owl-prev, .owl-next{
         top: -40px ;
@@ -8073,7 +8082,13 @@ ul.radio-list li:last-child {
     margin-right: 0px;
 }
 .f-box.c-page {
-    padding: 70px 30px 70px 30px;
+    padding: 10px;
+}
+.l-box.l-page {
+    padding-top: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+padding-bottom: 20px;
 }
 .f-box.c-page .feature-icon i {
     font-size: 40px;
@@ -8209,12 +8224,14 @@ rs-slide .wpcf7 input[type=submit] {
 
 
 .contact-box{
-    background-color: #004242;
-    border-radius: 24px;
+   
+    background-color: rgba(255, 255, 255, 1);
+        color: #000;
+        border-radius: 10px;
+        box-shadow: 0px 7px 15px 0px rgba(0, 0, 0, 0.13),
+            0px 1px 4px 0px rgba(0, 0, 0, 0.11);
 }
 
 .contact-map{
     border-radius: 24px;
 }
-
-
