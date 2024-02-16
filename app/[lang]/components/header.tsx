@@ -10,6 +10,7 @@ export default async function Header({ lang }: { lang: Locale }) {
   const { navigation } = await getDictionary(lang);
 
   interface ItemType {
+    id: number;
     mnName: string;
     cnName: string;
     enName: string;
@@ -17,8 +18,35 @@ export default async function Header({ lang }: { lang: Locale }) {
     // Add more properties as needed
   }
 
+  interface subMenuType {
+    mnName: string;
+    cnName: string;
+    enName: string;
+    clickType: string;
+    link: string;
+  }
+
   const response = await axios.get("http://43.231.114.157/api/menu/header");
   const data = response.data.data;
+  async function getSubMenu(id: number) {
+    const response = await axios.get(
+      `http://43.231.114.157/api/menu/header/${id}`
+    );
+    const subMenus: subMenuType[] = response.data.data;
+
+    return subMenus.map((element) => {
+      return (
+        <li className="dropdown">
+          <a href={element.link}>{element.mnName}</a>
+          {/* <ul className="dropdown-menu child-dropdown-menu">
+            <li>
+              <a href={element.link}>{element.mnName}</a>
+            </li>
+          </ul> */}
+        </li>
+      );
+    });
+  }
   console.log("=====+>" + data);
   return (
     <header>
@@ -66,7 +94,7 @@ export default async function Header({ lang }: { lang: Locale }) {
         </div> */}
       {/* .mobile-header */}
       {/*Header*/}
-      <div className="header-inner header-1 header-absolute">
+      <div className="header-inner header-1 ">
         {/*Topbar*/}
         <div className="topbar">
           <div className="basic-container clearfix">
@@ -125,14 +153,7 @@ export default async function Header({ lang }: { lang: Locale }) {
                         <Link href={``}>{item.mnName}</Link>
                         {item.clickType == "DROPDOWN" ? (
                           <ul className="dropdown-menu">
-                            <li className="dropdown">
-                              <a href="events.html">Events</a>
-                              <ul className="dropdown-menu child-dropdown-menu">
-                                <li>
-                                  <a href="event-details.html">Event Details</a>
-                                </li>
-                              </ul>
-                            </li>
+                            {getSubMenu(item.id)}
                           </ul>
                         ) : null}
                       </li>
