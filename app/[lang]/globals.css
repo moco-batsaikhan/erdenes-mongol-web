@@ -2,7 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
   --foreground-rgb: 0, 0, 0;
   --background-rgb: 0, 0, 0; /* Use a single variable for background color */
@@ -17,13 +16,22 @@
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: rgb(var(--background-rgb)); /* Use the single variable for background */
+  background: rgb(
+    var(--background-rgb)
+  ); /* Use the single variable for background */
 }
-
 
 .item {
   min-height: 10rem;
   padding: 1rem;
   color: white;
   font-family: Arial, Helvetica, sans-serif;
- }
+}
+.bgimage {
+  width: 100%;
+  height: 1080px;
+}
+.bgimage h5 {
+  color: white;
+  text-shadow: 2px 2px #333;
+}
