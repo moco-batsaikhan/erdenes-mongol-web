@@ -529,6 +529,11 @@ section {
 	position: relative;
     width: 100%;
 }
+
+.containers {
+    max-width: 1270px;
+}
+
 .container {
     max-width: 1270px;
 }
@@ -8078,6 +8083,12 @@ ul.radio-list li:last-child {
 }
 .f-box.c-page {
     padding: 10px;
+}
+.l-box.l-page {
+    padding-top: 40px;
+    padding-left: 20px;
+    padding-right: 20px;
+padding-bottom: 20px;
 }
 .f-box.c-page .feature-icon i {
     font-size: 40px;
