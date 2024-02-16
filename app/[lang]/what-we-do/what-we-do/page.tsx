@@ -5,6 +5,8 @@ import Image from "next/image";
 import AboutImage from "../../../../public/img/about.png";
 import AboutImage2 from "../../../../public/img/about-2.png";
 import Cover from "../../../../public/img/cover.png";
+import { WhatInfoData } from "../what-we-do/data";
+import WhatWeDo from "../../components/what-we-do/what-we-do";
 export default async function AboutWhat({
   params: { lang },
 }: {
@@ -31,7 +33,7 @@ export default async function AboutWhat({
                   >
                     <div className="container">
                       <div className="containers  justify-center items-center">
-                        <p className="pb-10  container-fluid grid !max-w-[880px] ">
+                        <p className="  container-fluid grid !max-w-[880px]  ">
                           "Эрдэнэс Монгол" ХХК нь 2007 онд байгуулагдаж, уул
                           уурхайн стратегийн ач холбогдол бүхий “Эрдэнэс Оюу
                           Толгой” ХХК, “Эрдэнэс Таван толгой” ХК, “Багануур” ХК,
@@ -52,60 +54,21 @@ export default async function AboutWhat({
                       <section id="section-sermon" className="sermon-section">
                         <div className="row">
                           {/* Col */}
-                          <div className="col-md-6 ">
-                            <div className="sermons-thumb relative contact-box">
-                              <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
-                                {/*Sermon Thumb*/}
-                                <div className="sermon-thumb ">
-                                  <Image
-                                    src={AboutImage}
-                                    className="img-fluid"
-                                    alt="sermon-img"
-                                    width={160}
-                                    height={260}
-                                  />
-                                </div>
-                                <div className="media-body pad-tb-20">
-                                  <div className="sermon-details">
-                                    <div className="sermon-title">
-                                      <h4 className="margin-bottom-10">
-                                        <a
-                                          href="sermon-details.html"
-                                          className="sermon-name"
-                                        >
-                                          ЛОЖИСТИК
-                                        </a>
-                                      </h4>
-                                    </div>
-                                    <div className="sermon-info mt-2 pb-1">
-                                      <ul>
-                                        <li>
-                                          <span className="title">
-                                            Монгол Улсын Засгийн газрын 2013 оны
-                                            “Нүүрсний экспортыг дэмжих талаар
-                                            авах зарим арга хэмжээний тухай” 299
-                                            дүгээр...
-                                          </span>{" "}
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  </div>
-                                  <div className="post-meta bottom-meta margin-top-20">
-                                    <div className="sermon-link">
-                                      <a
-                                        target="_blank"
-                                        href="sermon-details.html"
-                                        className="link theme-color"
-                                      >
-                                        Read More
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
+
+                          {/* Col */}
+                          {WhatInfoData?.map((item: any, index: any) => (
+                            <div
+                              className="
+                            col-6"
+                            >
+                              <WhatWeDo
+                                title={item.title}
+                                image={item.image}
+                                description={item.description}
+                                button={item.button}
+                              />
                             </div>
-                          </div>
-                          {/* Col */}
+                          ))}
                           {/* Col */}
                           <div className="col-md-6 ">
                             <div className="sermons-thumb relative contact-box">
@@ -121,7 +84,7 @@ export default async function AboutWhat({
                                   />
                                 </div>
                                 <div className="media-body pad-tb-20">
-                                  <div className="sermon-details">
+                                  <div className="sermon-details blog-inner">
                                     <div className="sermon-title">
                                       <h4 className="margin-bottom-10">
                                         <a
