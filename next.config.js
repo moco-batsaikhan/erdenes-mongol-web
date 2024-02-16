@@ -1,8 +1,17 @@
 /** @type {import('next').NextConfig} */
 const webpack = require("webpack");
 const nextConfig = {
-  reactStrictMode: false,
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: "http://43.231.114.157/:path*",
+      },
+    ];
+  },
+  reactStrictMode: true,
   webpack: (config, { buildId, dev, isServer, defaultLoaders, webpack }) => {
+    config.externals = [...config.externals, { canvas: "canvas" }];
     config.plugins.push(
       new webpack.ProvidePlugin({
         $: "jquery",
@@ -11,6 +20,10 @@ const nextConfig = {
       })
     );
     return config;
+  },
+  experimental: {
+    appDir: true,
+    esmExternals: "loose",
   },
 };
 

@@ -14,6 +14,7 @@
     "@formatjs/intl-localematcher": "^0.5.4",
     "@loadable/component": "^5.16.3",
     "@react-google-maps/api": "^2.19.2",
+    "@wojtekmaj/react-hooks": "^1.19.0",
     "axios": "^1.6.7",
     "bootstrap": "^5.3.2",
     "jquery": "^3.7.1",
@@ -23,7 +24,9 @@
     "react-countup": "^6.5.0",
     "react-dom": "^18",
     "react-fast-marquee": "^1.6.3",
-    "react-owl-carousel": "^2.3.3"
+    "react-owl-carousel": "^2.3.3",
+    "react-pageflip": "^2.0.3",
+    "react-pdf": "^7.7.0"
   },
   "devDependencies": {
     "@types/negotiator": "^0.6.3",
