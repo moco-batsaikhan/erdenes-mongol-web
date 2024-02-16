@@ -43,7 +43,7 @@ export async function generateStaticParams() {
 }
 export default async function Home({ params }: { params: { lang: Locale } }) {
   const { page,buttons } = await getDictionary(params.lang);
-  const res = await axios.get("http://43.231.114.157/api/section");
+  const res = await axios.get("http://localhost:3000/api/api/section");
   const data: any = res.data.data;
 
   return (
