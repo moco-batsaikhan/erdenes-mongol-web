@@ -41,6 +41,9 @@ function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
+
+
+
 export default async function Home({ params }: { params: { lang: Locale } }) {
   const { page,buttons } = await getDictionary(params.lang);
   const res = await axios.get("http://43.231.114.157/api/section");

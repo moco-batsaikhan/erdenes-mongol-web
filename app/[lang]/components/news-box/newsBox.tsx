@@ -1,8 +1,17 @@
 import React from 'react';
 import './style.css'
+import Link from 'next/link';
+
+interface NewsBoxProps {
+    item: {
+        createdAt: string;
+        title: string;
+        id: string;
+    };
+}
 
 
-export default function NewsBox (){
+const NewsBox: React.FC<NewsBoxProps> = ({ item }) => {
 
     return  (
         <div className="isotope-item">
@@ -12,17 +21,17 @@ export default function NewsBox (){
                     <img src="images/blog/blog-masonry/blog8.jpg" className="img-fluid" width="1170" height="694" alt="blog-img" />
                     <div className="top-meta">
                         <ul className="top-meta-list">
-                        <li><div className="post-date"><a href="#"><i className="ti-calendar"></i> Apr 19, 2019</a></div></li>
+                        <li><div className="post-date"><a href="#"><i className="ti-calendar"></i> {item.createdAt}</a></div></li>
                         </ul>
                     </div>
                 </div>
                 <div className="blog-details">
                     <div className="blog-title">
-                        <h4 className="margin-bottom-10"><a href="blog-single.html" className="blog-name">Families During National Adoption Month</a></h4>
+                        <h4 className="margin-bottom-10">{item.title}</h4>
                     </div>
                     <div className="post-desc mt-2">
                         <div className="blog-link">
-                            <a target="_blank" href="#" className="link font-w-500">Read More</a>
+                            <Link href={`/news/${item.id}`}  target="_blank" className="link font-w-500">Read More</Link>
                         </div>
                     </div>
                 </div>
@@ -31,3 +40,5 @@ export default function NewsBox (){
     </div>
     ) 
 }
+
+export default NewsBox;

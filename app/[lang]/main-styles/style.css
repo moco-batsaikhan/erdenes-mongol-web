@@ -7974,18 +7974,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
     margin-top: -70px;
     margin-bottom: 40px;
 }
-.sermon-view-wrapper:before {
-    content: "";
-    width: 20px;
-    height: 127%;
-    background: #fff;
-    position: absolute;
-    margin: auto;
-    left: -40px;
-    right: 0;
-    top: -19px;
-    transform: rotate(27deg);
-}
+
 .single-sermon .sermon-play-list li a, .single-sermon .sermon-tool-list li a {
     width: 50px;
     height: 50px;

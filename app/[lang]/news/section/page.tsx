@@ -8,7 +8,19 @@ import React from 'react';
 import TitleBanner from '../../components/page-title-banner/titleBanner'
 import Cover from '../../../../public/img/cover.png'
 import NewsBox from '../../components/news-box/newsBox'
+import axios from 'axios';
 
+
+async function fetchNews() {
+	try{
+	const res = await axios.get("http://43.231.114.157/api/news/statistics/1");
+	const data: any = res.data.data;
+	console.log('data', data)
+	return data
+	} catch(err){
+	  console.log(err)
+	}
+  }
 
 export default async function SectionNews({
   params: { lang }
@@ -16,6 +28,8 @@ export default async function SectionNews({
   params: { lang: Locale }
 }) {
   const { page } = await getDictionary(lang)
+  const news = await fetchNews();
+
 
   return (
     <>
@@ -32,21 +46,14 @@ export default async function SectionNews({
                                     
 									<div className="col-lg-12">
 										<div className="row">
-											<div className="col-md-4">
-												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox/>
+											{news.map((item: any) => {
+												<div className="col-md-4">
+													<div className="isotope-grid zoom-gallery" data-gutter="30">
+														<NewsBox item={item}/>
+													</div>
 												</div>
-											</div>	
-											<div className="col-md-4">
-												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox/>
-												</div>
-											</div>	
-                                            <div className="col-md-4">
-												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox/>
-												</div>
-											</div>											
+											})}
+												
 										</div>
 									</div>
 								</div>
