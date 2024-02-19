@@ -4,3 +4,8 @@ export type WhatInfoType = {
   description: string;
   button: string;
 };
+
+export type WhatInfoType_2 = {
+  name: string;
+  des?: string[];
+};
