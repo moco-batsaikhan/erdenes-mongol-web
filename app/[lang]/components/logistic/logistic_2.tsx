@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AboutImage from "../../../../public/img/logistic/logistic_1.png";
+import AboutImage from "../../../../public/img/logistic/logistic_2.png";
 export default function Logistic_2() {
   return (
     <div className="l-box l-page typo-white">

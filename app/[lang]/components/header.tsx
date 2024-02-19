@@ -149,7 +149,8 @@ export default async function Header({ lang }: { lang: Locale }) {
                   {/* Menu */}
                   <ul className="nav navbar-items pull-right space-x-5 text-white">
                     {data.map((item: ItemType, index: ItemType) => (
-                      <li className="dropdown dropdown-sub">
+                      <li className="dropdown ">
+                        {/* dropdown-sub */}
                         <Link href={``}>{item.mnName}</Link>
                         {item.clickType == "DROPDOWN" ? (
                           <ul className="dropdown-menu">
@@ -159,13 +160,6 @@ export default async function Header({ lang }: { lang: Locale }) {
                       </li>
                     ))}
 
-                    <li className="list-item">
-                      <div className="header-navbar-text-1">
-                        <a href="donate-now.html" className="h-donate-btn">
-                          Donate
-                        </a>
-                      </div>
-                    </li>
                     {/*List Item End*/}
                   </ul>
                   {/* Menu */}

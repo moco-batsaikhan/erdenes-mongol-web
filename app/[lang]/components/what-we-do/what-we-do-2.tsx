@@ -4,7 +4,7 @@ import { WhatInfoType_2 } from "./whatType";
 export default function WhatWeDo_2({ name, des }: WhatInfoType_2) {
   return (
     <div>
-      <div className="col-md-6 pt-5">
+      <div className="gird grid-cols-2 pt-5">
         <div className="sermons-thumb relative">
           <div className="contact-box b-radius-24">
             <div className="f-box c-page typo-white">
