@@ -60,7 +60,7 @@ const Projects = ({ page }: { page: any }) => {
                     <button onClick={() => handleFilterClick('IRON')}>Төмөр</button>
                     <button onClick={() => handleFilterClick('ORE')}>Хүдэр</button>
                     <button onClick={() => handleFilterClick('STEEL')}>Ган</button>
-                    <button onClick={() => handleFilterClick('STEEL')}>БҮГД</button>
+                    <button onClick={() => handleFilterClick('ALL')}>БҮГД</button>
                 </div>
             </div>
             
