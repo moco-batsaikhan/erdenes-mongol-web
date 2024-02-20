@@ -4,7 +4,7 @@ import { Locale } from "../../../i18n.config";
 import { getDictionary } from "../../../lib/dictionary";
 
 export default async function Banner({ lang }: { lang: Locale }) {
-  const { banner,buttons } = await getDictionary(lang);
+  const { banner, buttons } = await getDictionary(lang);
   const response = await axios.get(
     `http://localhost:3000/api/api/newsDetail/5?lang=${lang}&isSpecial=1`
   );
@@ -25,10 +25,10 @@ export default async function Banner({ lang }: { lang: Locale }) {
           <div className="col-9 text-center " style={{ marginTop: "10rem" }}>
             <div className="section-title typo-white mb-0 text-left">
               <span className="sub-title theme-color text-uppercase">
-                {banner.title}
+                {data.news ? banner.title : ""}
               </span>
               <h2 className="section-title text-white margin-top-5 mb-4">
-                {data.news.title}
+                {data.news ? data.news.title : ""}
               </h2>
               <p
                 style={{
@@ -38,13 +38,17 @@ export default async function Banner({ lang }: { lang: Locale }) {
                   whiteSpace: "nowrap",
                 }}
               >
-                {data.news.headLine}
+                {data.news ? data.news.headLine : ""}
               </p>
             </div>
             <p className="text-left">
-              <a href="#" className="btn btn-primary btn-large mr-auto">
-                {buttons.more}
-              </a>
+              {data.news ? (
+                <a href="#" className="btn btn-primary btn-large mr-auto">
+                  {buttons.more}
+                </a>
+              ) : (
+                ""
+              )}
             </p>
           </div>
         </div>
