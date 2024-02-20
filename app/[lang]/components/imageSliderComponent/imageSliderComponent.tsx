@@ -10,7 +10,7 @@ const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
 
-const ImgSlider = (imageURLs: { imageURLs: string[] }) => {
+const ImageSliderComponent = (imageURLs: { imageURLs: string[] }) => {
   return (
     <div className="container mt-5">
       <div className="row">
@@ -42,4 +42,4 @@ const ImgSlider = (imageURLs: { imageURLs: string[] }) => {
   );
 };
 
-export default ImgSlider;
+export default ImageSliderComponent;

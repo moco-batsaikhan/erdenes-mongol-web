@@ -1,5 +1,4 @@
 'use client'
-
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -22,7 +21,7 @@ export default function LocaleSwitcher() {
           <li key={locale}>
             <Link
               href={redirectedPathName(locale)}
-              className='rounded-md border bg-black px-3 py-2 text-white'
+              className='rounded-md border-right  px-2 text-white'
             >
               {locale}
             </Link>

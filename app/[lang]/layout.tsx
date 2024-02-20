@@ -4,10 +4,11 @@ import type { Metadata } from "next";
 import { Locale, i18n } from "@/i18n.config";
 import Header from "./components/header";
 
-import { Inter } from "next/font/google";
+import { Roboto } from "next/font/google";
 import Footer from "./components/footer/footer";
 import Banner from "./components/banner";
-const inter = Inter({ subsets: ["latin"] });
+import "./main-styles/themify-icons.css";
+const roboto = Roboto({ weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -27,9 +28,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang={params.lang}>
-      <body className={inter.className}>
+      <body className={roboto.className}>
         <Header lang={params.lang} />
-        <Banner lang={params.lang} />
+        <Banner lang={params.lang}/>
         <main>{children}</main>
         <Footer lang={params.lang} />
       </body>

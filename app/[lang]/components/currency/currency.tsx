@@ -23,7 +23,7 @@ const Currency = () => {
         );
         setData(response.data);
         console.log("data", response.data);
-      } catch (error) {
+      } catch (error: any) {
         setError(error);
       } finally {
         setLoading(false);

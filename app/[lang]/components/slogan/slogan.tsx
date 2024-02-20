@@ -11,7 +11,7 @@ import Banner from '../../../../public/img/slogan.png'
 
 const Slogan = () => {
   return (
-    <section id="get-quote-section" className="get-quote-section section-bg-img" >
+    <section id="get-quote-section" className="get-quote-section section-bg-img mt-5" >
       <div className="overlay"></div>
       <div className="container">
         <div className="row text-left">
