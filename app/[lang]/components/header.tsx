@@ -6,6 +6,7 @@ import Image from "next/image";
 import logo from "../../../public/img/logo.png";
 import { Key } from "react";
 import SubMenu from "./subMenu";
+import Banner from "./banner";
 
 export default async function Header({ lang }: { lang: Locale }) {
   const response = await axios.get(
@@ -14,53 +15,67 @@ export default async function Header({ lang }: { lang: Locale }) {
   const data = response.data.data;
 
   return (
-    <header>
-      <div className="header-inner header-1 header-absolute">
-        <div className="topbar" style={{ backgroundColor: "#00424266" }}>
-          <div className="basic-container clearfix">
-            <ul className="nav topbar-items pull-right">
-              <li>
-                <LocaleSwitcher />
-              </li>
-            </ul>
+    <div>
+      <header>
+        <div className="header-inner header-1 header-absolute">
+          <div className="topbar" style={{ backgroundColor: "#00424266" }}>
+            <div className="basic-container clearfix">
+              <ul className="nav topbar-items pull-right">
+                <li>
+                  <LocaleSwitcher />
+                </li>
+              </ul>
+            </div>
           </div>
-        </div>
-        <div className="sticky-outer">
-          <div className="sticky-head">
-            <nav className="navbar nav-shadow">
-              <div className="basic-container clearfix">
-                <div className="navbar-inner">
-                  <ul className="nav navbar-items pull-left">
-                    <li className="list-item">
-                      <a href="/" className="logo-general">
-                        <Image
-                          src={logo}
-                          className="img-fluid"
-                          width={200}
-                          height={50}
-                          alt="Logo"
-                        />
-                      </a>
-                    </li>
-                  </ul>
-                  <ul className="nav navbar-items pull-right space-x-5 text-white">
-                    {data.map((item: any, index: Key | null | undefined) => (
-                      <li key={index} className="dropdown dropdown-sub">
-                        <Link href={``}>{item.name}</Link>
-                        {item.clickType == "DROPDOWN" ? (
-                          <ul className="dropdown-menu">
-                            <SubMenu lang={lang} id={item.id}></SubMenu>
-                          </ul>
-                        ) : null}
+          <div className="sticky-outer">
+            <div className="sticky-head">
+              <nav className="navbar nav-shadow">
+                <div className="basic-container clearfix">
+                  <div className="navbar-inner">
+                    <ul className="nav navbar-items pull-left">
+                      <li className="list-item">
+                        <a href="/" className="logo-general">
+                          <Image
+                            src={logo}
+                            className="img-fluid"
+                            width={200}
+                            height={50}
+                            alt="Logo"
+                          />
+                        </a>
                       </li>
-                    ))}
-                  </ul>
+                    </ul>
+                    <ul className="nav navbar-items pull-right space-x-5 text-white">
+                      {data.map((item: any, index: Key | null | undefined) => (
+                        <li key={index} className="dropdown dropdown-sub">
+                          <Link
+                            href={
+                              item.clickType == "LINK"
+                                ? item.link
+                                : item.clickType == "THUMBNAIL"
+                                ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
+                                : item.clickType == "REDIRECT"
+                                ? `/news/section?newsId=${item.newsId}`
+                                : ""
+                            }
+                          >
+                            {item.name}
+                          </Link>
+                          {item.clickType == "DROPDOWN" ? (
+                            <ul className="dropdown-menu">
+                              <SubMenu lang={lang} id={item.id}></SubMenu>
+                            </ul>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            </nav>
+              </nav>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </div>
   );
 }

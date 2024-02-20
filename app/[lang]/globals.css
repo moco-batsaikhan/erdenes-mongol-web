@@ -40,6 +40,9 @@ body {
   color: white;
 }
 
+.header-inner .dropdown-sub .dropdown-menu a {
+  color: black;
+}
 .header-inner .topbar-items > li {
   height: 40px;
   line-height: 40px;

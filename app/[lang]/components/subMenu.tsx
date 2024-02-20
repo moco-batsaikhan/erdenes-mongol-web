@@ -16,7 +16,19 @@ export default async function SubMenu({
 
   return subMenus.map((item: any, index: Key | null | undefined) => (
     <li key={index} className="">
-      <a href={item.link}>{item.name}</a>
+      <a
+        href={
+          item.clickType == "LINK"
+            ? item.link
+            : item.clickType == "THUMBNAIL"
+            ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
+            : item.clickType == "REDIRECT"
+            ? `/news/section?newsId=${item.newsId}`
+            : ""
+        }
+      >
+        {item.name}
+      </a>
     </li>
   ));
 }

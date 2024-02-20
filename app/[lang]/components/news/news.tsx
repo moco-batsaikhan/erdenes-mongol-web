@@ -6,6 +6,7 @@ import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import axios from "axios";
 import { Locale } from "../../../../i18n.config";
+import { format } from "date-fns";
 
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
@@ -78,7 +79,7 @@ const News = ({
                               <div className="post-date">
                                 <a href="#">
                                   <i className="ti-calendar"></i>
-                                  {item.createdDate}
+                                  {format(item.createdDate, "yyyy-MM-dd") }
                                 </a>
                               </div>
                             </li>

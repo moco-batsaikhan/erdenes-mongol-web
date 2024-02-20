@@ -30,7 +30,6 @@ export default function RootLayout({
     <html lang={params.lang}>
       <body className={roboto.className}>
         <Header lang={params.lang} />
-        <Banner lang={params.lang}/>
         <main>{children}</main>
         <Footer lang={params.lang} />
       </body>

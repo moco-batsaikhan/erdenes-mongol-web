@@ -41,12 +41,22 @@ export default async function SectionSidebar({
 										<div className="row">
 											<div className="col-md-6">
 												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox/>
+													<NewsBox item={{
+                                  createdAt: '',
+                                  mnTitle: '',
+                                  id: '',
+                                  mnHeadline: ''
+                                }}/>
 												</div>
 											</div>	
 											<div className="col-md-6">
 												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox/>
+													<NewsBox item={{
+                                  createdAt: '',
+                                  mnTitle: '',
+                                  id: '',
+                                  mnHeadline: ''
+                                }}/>
 												</div>
 											</div>											
 										</div>

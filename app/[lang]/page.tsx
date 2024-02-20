@@ -13,8 +13,9 @@ import News from "./components/news/news";
 import SubCompany from "./components/sub_company/sub_company";
 import { getDictionary } from "../../lib/dictionary";
 import Projects from "./components/Projects/projects";
+import Banner from "./components/banner";
 
-function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
+function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
   switch (code) {
     case "GRAPHIC":
       return <Graphic lang={lang} />;
@@ -23,13 +24,13 @@ function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
     case "SLOGAN":
       return <Slogan />;
     case "JOB_ADS":
-      return <JobAds page={page} buttons={buttons}/>;
+      return <JobAds page={page} buttons={buttons} />;
     case "VIDEO_NEWS":
-      return <VideoNews page={page}/>;
+      return <VideoNews page={page} />;
     case "NEWS":
       return <News page={page} lang={lang} button={buttons} />;
     case "SUBSIDIARY_COMPANY":
-      return <SubCompany page={page}/>;
+      return <SubCompany page={page} />;
     case "MAP":
       return <Projects page={page}/>;
     case "CURRENCY":
@@ -43,30 +44,36 @@ export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
 
-
-
 export default async function Home({ params }: { params: { lang: Locale } }) {
-  const { page,buttons } = await getDictionary(params.lang);
+  const { page, buttons } = await getDictionary(params.lang);
   const res = await axios.get("http://localhost:3000/api/api/section");
   const data: any = res.data.data;
 
   return (
-    <section className="py-24">
-      {
-        <div>
-          {data && data.length > 0 ? (
-            <div>
-              {data.map(
-                (item: { code: any }, index: Key | null | undefined) => (
-                  <div key={index}>
-                    {getSectionContainer(item.code, params.lang, page,buttons)}
-                  </div>
-                )
-              )}
-            </div>
-          ) : null}
-        </div>
-      }
-    </section>
+    <div>
+      <Banner lang={params.lang} />
+      <section className="py-24">
+        {
+          <div>
+            {data && data.length > 0 ? (
+              <div>
+                {data.map(
+                  (item: { code: any }, index: Key | null | undefined) => (
+                    <div key={index}>
+                      {getSectionContainer(
+                        item.code,
+                        params.lang,
+                        page,
+                        buttons
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+            ) : null}
+          </div>
+        }
+      </section>
+    </div>
   );
 }
