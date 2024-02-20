@@ -5,7 +5,8 @@ import * as am4maps from "@amcharts/amcharts4/maps";
 import am4geodata_mongoliaLow from '@amcharts/amcharts4-geodata/mongoliaLow';
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 
-const MnMap = () => {
+const MnMap = ({data}: {data: any}) => {
+
 
     useEffect(() => {
         am4core.useTheme(am4themes_animated);
@@ -71,22 +72,7 @@ const MnMap = () => {
 
         label.cursorOverStyle = am4core.MouseCursorStyle.pointer;
     
-        pinSeries.data = [
-          {
-            name: 'Ulaanbaatar',
-            information: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-            type: 'COPPER',
-            latitude: 47.9212,
-            longitude: 106.9186,
-          },
-          {
-            name: 'Umnugovi aimg',
-            information: 'Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-            type: 'GOLD',
-            latitude: 43.495696,
-            longitude: 103.843960,
-          },
-        ];
+        pinSeries.data = data
 
         const pinTooltip = pin.tooltip = new am4core.Tooltip();
         pinTooltip.background.stroke = am4core.color('#000');
@@ -118,7 +104,7 @@ const MnMap = () => {
         return () => {
           chart.dispose();
         };
-      }, []);
+      }, [data]);
 
   return (
     <>

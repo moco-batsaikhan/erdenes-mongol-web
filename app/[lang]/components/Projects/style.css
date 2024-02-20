@@ -1,0 +1,25 @@
+.map-header{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 50px;
+}
+
+.button-group{
+    display: flex;
+}
+.button-group>button{
+    color: #051C2C;
+    background: #FFFFFF;
+    padding: 30px 25px;
+    border-radius: 4px;
+    border: 2px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 28px;
+    letter-spacing: 0px;
+    text-align: center;
+}
+
+.button-group>button:hover{
+    color: #00B0B0;
+}

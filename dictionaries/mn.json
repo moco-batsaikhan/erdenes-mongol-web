@@ -55,6 +55,10 @@
             "subCompany": {
                 "title": "ОХИН",
                 "title2": "КОМПАНИУД"
+            },
+            "projects": {
+                "title": "NЛ ТОД",
+                "title2": "ТӨСӨЛ ХӨТӨЛБӨРҮҮД"
             }
         },
         "about": {
