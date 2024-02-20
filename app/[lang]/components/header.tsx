@@ -11,7 +11,7 @@ export default async function Header({ lang }: { lang: Locale }) {
 
   interface ItemType {
     id: number;
-    mnName: string;
+    name: string;
     cnName: string;
     enName: string;
     clickType: string;
@@ -19,7 +19,7 @@ export default async function Header({ lang }: { lang: Locale }) {
   }
 
   interface subMenuType {
-    mnName: string;
+    name: string;
     cnName: string;
     enName: string;
     clickType: string;
@@ -37,7 +37,7 @@ export default async function Header({ lang }: { lang: Locale }) {
     return subMenus.map((element) => {
       return (
         <li className="dropdown">
-          <a href={element.link}>{element.mnName}</a>
+          <a href={element.link}>{element.name}</a>
           {/* <ul className="dropdown-menu child-dropdown-menu">
             <li>
               <a href={element.link}>{element.mnName}</a>
@@ -149,11 +149,11 @@ export default async function Header({ lang }: { lang: Locale }) {
                   {/* Menu */}
                   <ul className="nav navbar-items pull-right space-x-5 text-white">
                     {data.map((item: ItemType, index: ItemType) => (
-                      <li className="dropdown ">
+                      <li className="dropdown  ">
                         {/* dropdown-sub */}
-                        <Link href={``}>{item.mnName}</Link>
+                        <Link href={``}>{item.name}</Link>
                         {item.clickType == "DROPDOWN" ? (
-                          <ul className="dropdown-menu">
+                          <ul className="dropdown-menu ">
                             {getSubMenu(item.id)}
                           </ul>
                         ) : null}

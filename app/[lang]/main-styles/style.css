@@ -1985,7 +1985,7 @@ ul.sub-nav {
     line-height: 45px;
 }
 .dropdown .dropdown-menu > li.dropdown > a:after {    
-    content: "\e61a";
+    /* content: \e61a; */
     font-family: themify;
     font-size: 10px;
     font-weight: 600;
@@ -1993,7 +1993,7 @@ ul.sub-nav {
     right: 20px;
 }
 .dropdown .dropdown-menu > li.dropdown:hover > a:after {
-    content: "\e61a";
+    /* content: \e61a; */
     font-family: themify;
     position: absolute;
     right: 20px;
@@ -7323,7 +7323,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 ---------------------------------*/
 @media only screen and (min-width: 1025px) {
 	.dropdown-sub > a::after {
-		content: "\e61a";
+		/* content: "\e61a"; */
 		font-family: themify;
 		font-size: 10px;
 		font-weight: 600;
