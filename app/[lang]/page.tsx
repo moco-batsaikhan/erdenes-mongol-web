@@ -12,6 +12,7 @@ import VideoNews from "./components/video_news/video_news";
 import News from "./components/news/news";
 import SubCompany from "./components/sub_company/sub_company";
 import { getDictionary } from "../../lib/dictionary";
+import Projects from "./components/Projects/projects";
 import Banner from "./components/banner";
 
 function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
@@ -31,7 +32,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
     case "SUBSIDIARY_COMPANY":
       return <SubCompany page={page} />;
     case "MAP":
-      return <MnMap />;
+      return <Projects page={page}/>;
     case "CURRENCY":
       return <Currency />;
     default:
