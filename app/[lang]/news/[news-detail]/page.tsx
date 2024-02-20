@@ -7,30 +7,11 @@ import './style.css'
 import React from 'react';
 import TitleBanner from '../../components/page-title-banner/titleBanner'
 import Cover from '../../../../public/img/cover.png'
-
+import GraphRenderer from '../../components/graph-render/graphRender';
 
 interface HtmlRendererProps {
     htmlContent: string;
   }
-
-  const historyData = [
-    {
-        "id": 5,
-        "enTitle": "Laws and legal acts enforced by \"Erdenes Mongolia\" LLC",
-        "mnTitle": "“Эрдэнэс Монгол” ХХК-ийн мөрдөж буй хууль тогтоомж, эрх зүйн актууд",
-        "cnTitle": "“额尔登斯蒙古”有限责任公司执行的法律和法律行为",
-        "isSpecial": true,
-        "createdAt": "2024-01-05T00:00:00+00:00",
-        "updatedAt": "2024-01-05T00:00:00+00:00",
-        "imageUrl": "6597b22b5b6fc113603043.jpeg",
-        "mnHeadline": "“Эрдэнэс Монгол” ХХк-ийн мөрдөж буй хууль тогтоомж,  эрх зүйн актууд",
-        "enHeadline": "Laws and legal acts enforced by \"Erdenes Mongolia\" LLC",
-        "cnHeadline": "“额尔登斯蒙古”有限责任公司执行的法律和法律行为",
-        "active": true,
-        "redirectType": "",
-        "processType": "CREATED"
-    }
-];
 
 export default async function SectionNews({
   params: { lang }
@@ -39,6 +20,17 @@ export default async function SectionNews({
 }) {
   const { page } = await getDictionary(lang)
 
+
+  const data = 
+        {
+            "id": 5,
+            "body": "",
+            "active": true,
+            "graphType": "DemoLineGraph",
+            "type": "CK_EDITOR"
+        }
+
+  
   return (
     <>
      <div className="page-wrapper">
@@ -69,7 +61,6 @@ export default async function SectionNews({
 												<div className="col-md-6">
 													<ul className="sermon-play-list">
 														<li>
-                                                            {}
 														</li>
 														
 													</ul>
@@ -91,6 +82,11 @@ export default async function SectionNews({
 										</div>
                                         <p className="margin-bottom-15">Our team of regulars and part-time volunteers is committed to helping others. Our ministries provide sensible solutions for the people. Mauris id enim id purus ornare tincidunt. Aenean vel consequat risus. Proin viverra nisi at nisl imperdiet auctor. Donec ornare, est sed tincidunt placerat, sem mi suscipit mi, at varius enim sem at sem. Fusce tempus ex nibh, eget vulputate ligula ornare eget. Nunc facilisis erat at ligula blandit tempor. Pellentesque elit arcu, finibus ut rutrum vel, dapibus eget nisi. Suspendisse at venenatis arcu, et accumsan ante.congue ut faucibus et, mattis in ante.</p>
 										<p className="margin-bottom-30">God comes to us in free and undeserved favor in the person of Jesus Christ who lived, died, and rose for us that we might belong to God and serve Christ in the world. Following Jesus, Presbyterians are engaged in the world… Presbyterians affirm that God comes to us with…</p>
+                                        <div className='col-md-12'>
+                                            <div className='graphContainer'>
+                                                <GraphRenderer graphType={data.graphType}/>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

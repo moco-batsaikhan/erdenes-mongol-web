@@ -13,9 +13,8 @@ import axios from 'axios';
 
 async function fetchNews() {
 	try{
-	const res = await axios.get("http://43.231.114.157/api/news/statistics/1");
+	const res = await axios.get("http://43.231.114.157/api/news/4/1");
 	const data: any = res.data.data;
-	console.log('data', data)
 	return data
 	} catch(err){
 	  console.log(err)
@@ -27,9 +26,8 @@ export default async function SectionNews({
 }: {
   params: { lang: Locale }
 }) {
+	try {
   const { page } = await getDictionary(lang)
-  const news = await fetchNews();
-
 
   return (
     <>
@@ -43,17 +41,15 @@ export default async function SectionNews({
                         <div className="container">
 							<div className="blog-main-wrap blog-grid masonry-grid-default">
 								<div className="row">									
-                                    
 									<div className="col-lg-12">
 										<div className="row">
-											{news.map((item: any) => {
-												<div className="col-md-4">
+											{/* {news.map((item: any) => {
+												<div className="col-md-4" key={item.id}>
 													<div className="isotope-grid zoom-gallery" data-gutter="30">
 														<NewsBox item={item}/>
 													</div>
 												</div>
-											})}
-												
+											})} */}
 										</div>
 									</div>
 								</div>
@@ -67,4 +63,8 @@ export default async function SectionNews({
     </div>
     </>
   )
+} catch (error) {
+    console.error('Error in SectionNews:', error);
+    return <div>Error loading news data</div>;
+  }
 }

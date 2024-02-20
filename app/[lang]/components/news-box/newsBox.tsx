@@ -5,8 +5,9 @@ import Link from 'next/link';
 interface NewsBoxProps {
     item: {
         createdAt: string;
-        title: string;
+        mnTitle: string;
         id: string;
+        mnHeadline: string;
     };
 }
 
@@ -27,7 +28,7 @@ const NewsBox: React.FC<NewsBoxProps> = ({ item }) => {
                 </div>
                 <div className="blog-details">
                     <div className="blog-title">
-                        <h4 className="margin-bottom-10">{item.title}</h4>
+                        <h4 className="margin-bottom-10">{item.mnTitle}</h4>
                     </div>
                     <div className="post-desc mt-2">
                         <div className="blog-link">
