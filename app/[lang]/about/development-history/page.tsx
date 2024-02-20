@@ -26,10 +26,9 @@ export default async function DevelopmentHistory({
 						<div className="container">
 							<div className="row">
 								<div className="col-md-12">
-                                    <div className='center'>
-                                <History />
-
-                                    </div>
+                  <div className='center'>
+                    <History />
+                  </div>
 								</div>
 							</div>
 						</div>
