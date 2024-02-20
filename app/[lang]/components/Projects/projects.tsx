@@ -21,7 +21,7 @@ const Projects = ({ page }: { page: any }) => {
     const fetchData = async () => {
       try {
         console.log('filter map', filter)
-        const response = await axios.get(`http://localhost:8000/api/map-data/all/${filter}`);
+        const response = await axios.get(`http://localhost:3000/api/api/map-data/all/${filter}`);
         if (response.data && response.data.data) {
           setData(response.data.data);
           console.log('response', data)

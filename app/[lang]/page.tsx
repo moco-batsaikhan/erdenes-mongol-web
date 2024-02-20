@@ -22,7 +22,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
     case "ABOUT_US":
       return <AboutUs lang={lang} />;
     case "SLOGAN":
-      return <Slogan />;
+      return <Slogan page={page}/>;
     case "JOB_ADS":
       return <JobAds page={page} buttons={buttons} />;
     case "VIDEO_NEWS":

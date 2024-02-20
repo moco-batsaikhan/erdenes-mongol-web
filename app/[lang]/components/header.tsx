@@ -1,18 +1,45 @@
+"use client"
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
 import LocaleSwitcher from "./locale-switcher";
 import axios from "axios";
 import Image from "next/image";
 import logo from "../../../public/img/logo.png";
-import { Key } from "react";
+import { Key, useEffect, useState } from "react";
 import SubMenu from "./subMenu";
-import Banner from "./banner";
+import { usePathname } from 'next/navigation'
 
-export default async function Header({ lang }: { lang: Locale }) {
-  const response = await axios.get(
-    `http://localhost:3000/api/api/menu/header?lang=${lang}`
-  );
-  const data = response.data.data;
+
+interface headerItem {
+  id: number;
+  name: string;
+  type: string;
+  clickType: string;
+  active: boolean;
+  link: string;
+  newsTypeId: number;
+  newsId: number;
+}
+
+const whitePaths = ['/mn', '/cn', '/en'];
+
+
+
+export default function Header({ lang }: { lang: Locale }) {
+  const [data, setData] = useState<headerItem[] | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `http://localhost:3000/api/api/menu/header?lang=${lang}`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+  // const data = response.data.data;
+  const pathname = usePathname()
 
   return (
     <div>
@@ -45,30 +72,37 @@ export default async function Header({ lang }: { lang: Locale }) {
                         </a>
                       </li>
                     </ul>
-                    <ul className="nav navbar-items pull-right space-x-5 text-white">
-                      {data.map((item: any, index: Key | null | undefined) => (
-                        <li key={index} className="dropdown dropdown-sub">
-                          <Link
-                            href={
-                              item.clickType == "LINK"
-                                ? item.link
-                                : item.clickType == "THUMBNAIL"
-                                ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
-                                : item.clickType == "REDIRECT"
-                                ? `/news/section?newsId=${item.newsId}`
-                                : ""
-                            }
-                          >
-                            {item.name}
-                          </Link>
-                          {item.clickType == "DROPDOWN" ? (
-                            <ul className="dropdown-menu">
-                              <SubMenu lang={lang} id={item.id}></SubMenu>
-                            </ul>
-                          ) : null}
-                        </li>
-                      ))}
-                    </ul>
+                    {data ? (
+                      <ul className="nav navbar-items pull-right space-x-5 text-white">
+                        {data.map((item: any, index: Key | null | undefined) => (
+                          <li key={index} className={'dropdown ' + (item.clickType == "DROPDOWN" ? 'dropdown-sub' : '')} style={{}}>
+                            <Link
+                              style={whitePaths.includes(pathname) ? { color: 'white' } : { color: 'black' }}
+                              href={
+                                item.clickType == "LINK"
+                                  ? item.link
+                                  : item.clickType == "THUMBNAIL"
+                                    ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
+                                    : item.clickType == "REDIRECT"
+                                      ? `/news/section?newsId=${item.newsId}`
+                                      : ""
+                              }
+                            >
+                              {item.name}
+                            </Link>
+                            {item.clickType == "DROPDOWN" ? (
+                              <ul className="dropdown-menu">
+                                <SubMenu lang={lang} id={item.id}></SubMenu>
+                              </ul>
+                            ) : null}
+                          </li>
+                        ))
+                        }
+
+                      </ul>
+                    ) : (
+                      <p className="text-dark"></p>
+                    )}
                   </div>
                 </div>
               </nav>

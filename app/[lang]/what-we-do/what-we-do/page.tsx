@@ -94,7 +94,7 @@ export default async function AboutWhat({
                                     <div className="sermon-link">
                                       <a
                                         target="_blank"
-                                        href="sermon-details.html"
+                                        href="/what-we-do/logistic"
                                         className="link theme-color"
                                       >
                                         Read More

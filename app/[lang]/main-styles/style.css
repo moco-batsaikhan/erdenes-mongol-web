@@ -613,6 +613,7 @@ ul.nav.navbar-main > li:last-child > a {
 }
 .page-wrapper {
 	margin: 0 auto;
+    padding-top: 8rem;
 }
 .page-wrapper.boxed {
 	max-width: 1170px;

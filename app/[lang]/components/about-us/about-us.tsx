@@ -76,7 +76,7 @@ const AboutUs = async ({ lang }: { lang: Locale }) => {
           <div className="button-section margin-top-35">
             <a
               className="btn btn-default"
-              href="#"
+              href="/about/about-company"
               title="Learn More"
             >
               {buttons.more}

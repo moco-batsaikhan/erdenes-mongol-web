@@ -5,11 +5,12 @@ import '../../main-styles/color-styles.css'
 import '../../main-styles/style.css'
 import Image from 'next/image';
 import Banner from '../../../../public/img/slogan.png'
+import { Locale } from '@/i18n.config';
 
 
 
 
-const Slogan = () => {
+const Slogan = ({ page }: { page: any }) => {
   return (
     <div className='slogan'>
       <section id="get-quote-section" className="get-quote-section section-bg-img" >
@@ -20,7 +21,7 @@ const Slogan = () => {
               <div className="get-quote-1">
                 <div className="title-wrap mb-0">
                   <div className="section-title typo-white margin-bottom-40">
-                    <h2 className="title mb-3">“Pray! And listen to God! You can do this alone, but find somebody to do it with you”</h2>
+                    <h2 className="title mb-3">{page.home.slogan}</h2>
                   </div>
                 </div>
               </div>
