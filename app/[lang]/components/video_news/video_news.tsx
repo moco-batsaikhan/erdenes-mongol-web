@@ -1,17 +1,34 @@
 "use client";
-import React from "react";
+import React, { Key, useEffect, useState } from "react";
 import "./video_news.css";
 import dynamic from "next/dynamic";
-import Image from "next/image";
-import AboutImage from "@/public/img/test.png";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
+import axios from "axios";
+
+interface videNewsItem {
+  id: number;
+  name: string;
+  url: string;
+  active: boolean;
+}
 
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
 
 const VideoNews = ({ page }: { page: any }) => {
+  const [data, setData] = useState<videNewsItem[] | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(`http://localhost:3000/api/api/news/7`);
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <div className="mt-5">
       <div className="container">
@@ -28,238 +45,36 @@ const VideoNews = ({ page }: { page: any }) => {
               </div>
             </div>
             <div className="">
-              <OwlCarousel className="blog-main-wrapper blog-style-1">
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Spirit Of The Lord Is, From The New Life
-                          </a>
-                        </h4>
+              {data ? (
+                <OwlCarousel className="blog-main-wrapper blog-style-1">
+                  {data.map((item: any, index: Key | null | undefined) => (
+                    <div key={index} className="item ">
+                      <div className="blog-inner">
+                        <div className="blog-thumb relative">
+                          <iframe
+                            width={390}
+                            height={240}
+                            src={"http://www.youtube.com/embed/"+item.url.split("?v=")[1]}
+                            title="YouTube video player"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          ></iframe>
+                        </div>
+                        <div className="blog-details">
+                          <div className="blog-title">
+                            <h4 className="margin-bottom-10">
+                              <a href={item.url} target="_blank" className="blog-name">
+                                {item.name}
+                              </a>
+                            </h4>
+                          </div>
+                        </div>
                       </div>
-                      
                     </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Help End the Water Crisis For Families
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Pray for Help to Save Mattia’s Life
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Giving Back – Uganda Training Centers
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Spirit Of The Lord Is, From The New Life
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Help End the Water Crisis For Families
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Pray for Help to Save Mattia’s Life
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Giving Back – Uganda Training Centers
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Spirit Of The Lord Is, From The New Life
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-                <div className="item ">
-                  <div className="blog-inner">
-                    <div className="blog-thumb relative">
-                      <iframe
-                        width={390}
-                        height={240}
-                        src="https://www.youtube.com/embed/WNlw_xpDmGI?si=pqxUHeqCUt6X2tY-"
-                        title="YouTube video player"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                      ></iframe>
-                    </div>
-                    <div className="blog-details">
-                      <div className="blog-title">
-                        <h4 className="margin-bottom-10">
-                          <a href="#" className="blog-name">
-                            Help End the Water Crisis For Families
-                          </a>
-                        </h4>
-                      </div>
-                      
-                    </div>
-                  </div>
-                </div>
-              </OwlCarousel>
+                  ))}
+                </OwlCarousel>
+              ) : (
+                <p className="text-dark">Loading...</p>
+              )}
             </div>
           </div>
         </div>

@@ -6,6 +6,9 @@
     "about-team": "about team",
     "logistic": "Logistic"
   },
+  "banner":{
+      "title": "TREND NEWS"
+  },
   "buttons": {
     "more": "more"
   },

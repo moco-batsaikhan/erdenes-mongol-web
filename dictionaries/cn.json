@@ -5,6 +5,9 @@
     "contact": "关于",
     "about-team": "关于"
   },
+  "banner":{
+      "title": "趋势新闻"
+  },
   "buttons": {
     "more": "更"
   },

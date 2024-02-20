@@ -1,17 +1,48 @@
 "use client";
-import React from "react";
+import React, { Key, useEffect, useState } from "react";
 import "./news.css";
 import dynamic from "next/dynamic";
-import Image from "next/image";
-import AboutImage from "@/public/img/test.png";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
+import axios from "axios";
+import { Locale } from "../../../../i18n.config";
 
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
 
-const News = async ({ page }: { page: any }) => {
+interface newsItem {
+  id: number;
+  title: string;
+  headLine: string;
+  imageUrl: string;
+  active: boolean;
+  special: boolean;
+  createdDate: Date;
+}
+
+const News = ({
+  page,
+  button,
+  lang,
+}: {
+  page: any;
+  button: any;
+  lang: Locale;
+}) => {
+  const [data, setData] = useState<newsItem[] | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `http://localhost:3000/api/api/news/3?lang=${lang}`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+
   return (
     <div className="container mt-5">
       <div className="row">
@@ -27,408 +58,49 @@ const News = async ({ page }: { page: any }) => {
             </div>
           </div>
           <div className="">
-            <OwlCarousel className="blog-main-wrapper blog-style-1">
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 21, 2019
+            {data ? (
+              <OwlCarousel className="blog-main-wrapper blog-style-1">
+                {data.map((item: any, index: Key | null | undefined) => (
+                  <div key={index} className="item ">
+                    <div className="blog-inner">
+                      <div className="blog-thumb relative">
+                        <img
+                          width={360}
+                          height={240}
+                          src={item.imageUrl}
+                          className="img-fluid squared"
+                          alt=""
+                        />
+
+                        <div className="top-meta">
+                          <ul className="top-meta-list">
+                            <li>
+                              <div className="post-date">
+                                <a href="#">
+                                  <i className="ti-calendar"></i>
+                                  {item.createdDate}
+                                </a>
+                              </div>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      <div className="blog-details">
+                        <div className="blog-title">
+                          <h4 className="margin-bottom-10">
+                            <a href="#" className="blog-name">
+                              {item.title}
                             </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Spirit Of The Lord Is, From The New Life
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
+                          </h4>
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 20, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Help End the Water Crisis For Families
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 19, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Pray for Help to Save Mattia’s Life
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 21, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Giving Back – Uganda Training Centers
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 21, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Spirit Of The Lord Is, From The New Life
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 20, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Help End the Water Crisis For Families
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 19, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Pray for Help to Save Mattia’s Life
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 21, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Giving Back – Uganda Training Centers
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 21, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Spirit Of The Lord Is, From The New Life
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="item ">
-                <div className="blog-inner">
-                  <div className="blog-thumb relative">
-                    <Image
-                      src={AboutImage}
-                      className="img-fluid squared"
-                      width={360}
-                      height={240}
-                      alt="about-img"
-                    />
-                    <div className="top-meta">
-                      <ul className="top-meta-list">
-                        <li>
-                          <div className="post-date">
-                            <a href="#">
-                              <i className="ti-calendar"></i> Oct 20, 2019
-                            </a>
-                          </div>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div className="blog-details">
-                    <div className="blog-title">
-                      <h4 className="margin-bottom-10">
-                        <a href="#" className="blog-name">
-                          Help End the Water Crisis For Families
-                        </a>
-                      </h4>
-                    </div>
-                    <div className="post-desc mt-2">
-                      <div className="blog-link">
-                        <a target="_blank" href="#" className="link font-w-500">
-                          Read More
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </OwlCarousel>
+                ))}
+              </OwlCarousel>
+            ) : (
+              <p className="text-dark">Loading...</p>
+            )}
           </div>
         </div>
       </div>

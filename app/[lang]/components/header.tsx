@@ -32,7 +32,7 @@ export default async function Header({ lang }: { lang: Locale }) {
                 <div className="navbar-inner">
                   <ul className="nav navbar-items pull-left">
                     <li className="list-item">
-                      <a href="index.html" className="logo-general">
+                      <a href="/" className="logo-general">
                         <Image
                           src={logo}
                           className="img-fluid"

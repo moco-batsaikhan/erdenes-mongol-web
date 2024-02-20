@@ -26,7 +26,7 @@ function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
     case "VIDEO_NEWS":
       return <VideoNews page={page}/>;
     case "NEWS":
-      return <News page={page} />;
+      return <News page={page} lang={lang} button={buttons} />;
     case "SUBSIDIARY_COMPANY":
       return <SubCompany page={page}/>;
     case "MAP":
