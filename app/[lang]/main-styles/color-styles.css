@@ -436,7 +436,7 @@ footer.bg-overlay-dark a:hover, footer.bg-overlay-light a:hover,
 .category-list > li {
     border-bottom: 1px dashed #eaeaea;
 }
-.category-list > li > a:before,
+.category-list > li > p:before,
 .blog-list .blog-link .link {
     color: #bf0a30;
 }

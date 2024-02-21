@@ -7,6 +7,10 @@ const nextConfig = {
         source: "/api/:path*",
         destination: "http://43.231.114.157/:path*",
       },
+      {
+        source: "/uploads/:path*",
+        destination: "http://43.231.114.157/:path*",
+      },
     ];
   },
   reactStrictMode: true,

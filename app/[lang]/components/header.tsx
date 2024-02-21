@@ -34,10 +34,12 @@ export default function Header({ lang }: { lang: Locale }) {
         `http://localhost:3000/api/api/menu/header?lang=${lang}`
       );
       setData(response.data.data);
+
     };
 
     fetchData();
   }, []);
+
   // const data = response.data.data;
   const pathname = usePathname()
 
@@ -81,10 +83,10 @@ export default function Header({ lang }: { lang: Locale }) {
                               href={
                                 item.clickType == "LINK"
                                   ? item.link
-                                  : item.clickType == "THUMBNAIL"
-                                    ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
+                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined 
+                                    ? `/news/section-sidebar/${item.newsTypeId}`
                                     : item.clickType == "REDIRECT"
-                                      ? `/news/section?newsId=${item.newsId}`
+                                      ? `/news/section/${item.newsId}`
                                       : ""
                               }
                             >

@@ -28,7 +28,7 @@ export default async function ContactUs({
                 <div className="content-inner">
                     <section id="contact-section" className="contact-section pad-bottom-none">
                         <div className="container">
-                            <div className="row">
+                            <div className="row margin-bottom-30">
                                 <div className="col-lg-4 mb-lg-0 mb-4">
 									<div className="contact-box b-radius-24">
 										<div className="f-box c-page text-center typo-white">

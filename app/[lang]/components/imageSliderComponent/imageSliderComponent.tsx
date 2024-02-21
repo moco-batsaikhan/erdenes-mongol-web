@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import "./imgSlider.css";
+import "./imageSliderComponent.css";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import "owl.carousel/dist/assets/owl.carousel.css";

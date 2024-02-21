@@ -18,8 +18,8 @@ export default async function AboutTeam({
 }) {
   const { page } = await getDictionary(lang)
 
-  const res = await axios.get("http://43.231.114.157/api/employees/1");
-	const data: any = res.data.data;
+  const res = await axios.get(`http://localhost:3000/api/api/employees`);
+    const data: any = res.data.data;
 
   return (
     <>
@@ -41,12 +41,7 @@ export default async function AboutTeam({
 												<div className="team-inner mb-5">												
 													<div className="team-thumb mb-0 relative">
 														<div className="team-overlay"></div>
-														{/* <Image
-															src={item.image}
-															className="img-fluid thumb w-100"
-															width="480" height="485" alt="team-img"
-															/> */}
-															<img src="images/team/team-6.jpg" className="img-fluid thumb w-100" width="480" height="485" alt="team-img" />	
+															<img src={item.image} className="img-fluid thumb w-100" width="480" height="485" alt="team-img" />	
 														<div className="team-overlay-details top-left-overlay typo-white text-center">
 															<div className="social-icons">
 																<a href="#"><span className="ti-facebook"></span></a>

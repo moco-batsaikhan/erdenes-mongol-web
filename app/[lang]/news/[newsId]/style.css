@@ -1,0 +1,12 @@
+.contentContainer{
+    overflow: hidden;
+    margin: 0 50px;
+}
+.newsDate{
+    color: #FFF;
+font-family: GIP;
+font-size: 18px;
+font-weight: 600;
+line-height: 24px;
+margin: 15px 0;
+}

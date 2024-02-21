@@ -1,40 +1,57 @@
 'use client'
 
-export default function History(){
+import axios from "axios";
+import { Key, useEffect, useState } from "react";
 
-    const historyData = [
-        { year: 2000,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."},{month: 3, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  },
-        { year: 2001,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  },
-        { year: 2005,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  },
-        { year: 2010,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  },
-        { year: 2015,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  },
-        { year: 2020,data: [{month: 1, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}, {month: 7, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}, {month: 9, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}, {month: 11, description: "Засгийн газрын 266 дугаар тогтоол, ТӨХ-ны 52 дугаар тогтоолоор “Эрдэнэс Монгол” ХХК байгуулагдав."}]  }
 
-      ];
+const History: React.FC = () =>{
+
+  const [data, setData] = useState<any | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `http://localhost:3000/api/api/development-history`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+
+  console.log("set", data)
+
 
     return  (
         <>
         <div className="timeline">
         <div className="timeline-line"></div>
-        {historyData.map(({ year, data }) => (
-          <div className="timeline-item" key={year}>
+        {data ? (
+        <div>
+          {data.map((item: any) => (
+          <div className="timeline-item" key={item.id}>
             <div className="pin">
                  <div className="hole"></div>
             </div>
             <div className="timeline-content">
-              <div className="timeline-year">{year}</div>
-              {data.map((item) =>(
-                <div className="mt-3">
-                    <div className="timeline-month">{item.month} сар</div>
-                    <div className="timeline-description">{item.description}.</div>
+              <div className="timeline-year">{item.year}</div>
+              {item.file.map((file: any, index: number) =>(
+                <div className="mt-3" key={index}>
+                    <div className="timeline-month">{file.Month} сар</div>
+                    <div className="timeline-description">{file.description}.</div>
                 </div>
                 
               ))}
             </div>
           </div>
         ))}
+        </div>
+        ) : (
+          <p></p>
+        )}
       </div>
 
       </>
     ) 
 }
+export default History;

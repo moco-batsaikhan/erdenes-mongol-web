@@ -6,6 +6,7 @@ import './style.css'
 import React from 'react';
 import Cover from '../../../../public/img/cover.png'
 import TitleBanner from '../../components/page-title-banner/titleBanner'
+import axios from 'axios'
 
 export default async function AboutEmployee({
     params: { lang }
@@ -13,6 +14,7 @@ export default async function AboutEmployee({
     params: { lang: Locale }
   }) {
     const { page } = await getDictionary(lang)
+    
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">

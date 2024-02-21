@@ -78,6 +78,9 @@
     "about-team": {
       "title": "About Us",
       "description": "This is the about page"
-    }
+    },
+    "about-structure": {
+      "title": "Company structure"
+  }
   }
 }

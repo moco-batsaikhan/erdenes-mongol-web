@@ -1342,9 +1342,9 @@ blockquote.blockquote-2 {
 h1.page-title {
     text-transform: capitalize;
     color: #fff;
-    margin-bottom: 0;
+    margin: 30px 0;
     font-weight: 700;
-    font-size: 40px;
+    font-size: 30px;
     line-height: 54px;
     -ms-word-break: break-word;
     word-break: break-word;
@@ -6735,20 +6735,22 @@ ul.list-post-content > li:last-child {
 }
 /* Category Widget */
 
-.category-list > li > a {
+.category-list > li > p {
+    color: #000;
     display: block;
 	font-size: 15px;
     line-height: 28px;
     position: relative;   
     padding: 10px 0 10px 25px;
+    cursor: pointer;
 }
-.category-list > li:first-child > a {
+.category-list > li:first-child > p {
     padding-top: 0;
 }
 .category-list > li:last-child {
     border: unset;
 }
-.category-list > li:last-child > a {
+.category-list > li:last-child > p {
     padding: 13px 0 0px 25px;
 }
 /* Ministries Category Widget */
@@ -7237,7 +7239,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
     padding-left: 0;
     padding-right: 20px;
 }
-.rtl .category-list > li > a:before {
+.rtl .category-list > li > p:before {
     content: '\f104';
     left: auto;
     right: 0;
@@ -7276,7 +7278,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
     left: 60px;
 }
 .rtl .ministries-box-style-2 .ministries-title a,
-.rtl .category-list > li > a {
+.rtl .category-list > li > p {
     padding-left: 0;
     padding-right: 20px;
 }
