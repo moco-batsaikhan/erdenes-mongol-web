@@ -26,23 +26,23 @@ const News = ({
   page,
   button,
   lang,
+  baseURL,
 }: {
   page: any;
   button: any;
   lang: Locale;
+  baseURL: string | undefined;
 }) => {
   const [data, setData] = useState<newsItem[] | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await axios.get(
-        `${process.env.BACKEND_URL}/api/news/3?lang=${lang}`
-      );
+      const response = await axios.get(`${baseURL}/api/news/3?lang=${lang}`);
       setData(response.data.data);
     };
 
     fetchData();
-  }, [lang]);
+  }, [lang, baseURL]);
 
   return (
     <div className="container mt-5">
@@ -79,7 +79,7 @@ const News = ({
                               <div className="post-date">
                                 <a href="#">
                                   <i className="ti-calendar"></i>
-                                  {format(item.createdDate, "yyyy-MM-dd") }
+                                  {format(item.createdDate, "yyyy-MM-dd")}
                                 </a>
                               </div>
                             </li>

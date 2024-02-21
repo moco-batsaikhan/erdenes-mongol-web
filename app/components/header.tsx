@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
 import LocaleSwitcher from "./locale-switcher";
@@ -7,11 +7,7 @@ import Image from "next/image";
 import logo from "@/public/img/Logo.png";
 import { Key, useEffect, useState } from "react";
 import SubMenu from "./subMenu";
-import { usePathname } from 'next/navigation'
-import '@/public/main-styles/style.css'
-import '@/public/main-styles/color-styles.css'
-
-
+import { usePathname } from "next/navigation";
 
 interface headerItem {
   id: number;
@@ -24,25 +20,29 @@ interface headerItem {
   newsId: number;
 }
 
-const whitePaths = ['/mn', '/cn', '/en'];
+const whitePaths = ["/mn", "/cn", "/en"];
 
-
-
-export default function Header({ lang }: { lang: Locale }) {
+export default function Header({
+  lang,
+  baseURL,
+}: {
+  lang: Locale;
+  baseURL: string | undefined;
+}) {
   const [data, setData] = useState<headerItem[] | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
-        `${process.env.BACKEND_URL}/api/menu/header?lang=${lang}`
+        `${baseURL}/api/menu/header?lang=${lang}`
       );
       setData(response.data.data);
     };
 
     fetchData();
-  }, [lang]);
+  }, [lang, baseURL]);
   // const data = response.data.data;
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   return (
     <div>
@@ -77,31 +77,44 @@ export default function Header({ lang }: { lang: Locale }) {
                     </ul>
                     {data ? (
                       <ul className="nav navbar-items pull-right space-x-5 text-white">
-                        {data.map((item: any, index: Key | null | undefined) => (
-                          <li key={index} className={'dropdown ' + (item.clickType == "DROPDOWN" ? 'dropdown-sub' : '')} style={{}}>
-                            <Link
-                              style={whitePaths.includes(pathname) ? { color: 'white' } : { color: 'black' }}
-                              href={
-                                item.clickType == "LINK"
-                                  ? item.link
-                                  : item.clickType == "THUMBNAIL"
+                        {data.map(
+                          (item: any, index: Key | null | undefined) => (
+                            <li
+                              key={index}
+                              className={
+                                "dropdown " +
+                                (item.clickType == "DROPDOWN"
+                                  ? "dropdown-sub"
+                                  : "")
+                              }
+                              style={{}}
+                            >
+                              <Link
+                                style={
+                                  whitePaths.includes(pathname)
+                                    ? { color: "white" }
+                                    : { color: "black" }
+                                }
+                                href={
+                                  item.clickType == "LINK"
+                                    ? item.link
+                                    : item.clickType == "THUMBNAIL"
                                     ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
                                     : item.clickType == "REDIRECT"
-                                      ? `/news/section?newsId=${item.newsId}`
-                                      : ""
-                              }
-                            >
-                              {item.name}
-                            </Link>
-                            {item.clickType == "DROPDOWN" ? (
-                              <ul className="dropdown-menu">
-                                <SubMenu lang={lang} id={item.id}></SubMenu>
-                              </ul>
-                            ) : null}
-                          </li>
-                        ))
-                        }
-
+                                    ? `/news/section?newsId=${item.newsId}`
+                                    : ""
+                                }
+                              >
+                                {item.name}
+                              </Link>
+                              {item.clickType == "DROPDOWN" ? (
+                                <ul className="dropdown-menu">
+                                  <SubMenu lang={lang} id={item.id} baseURL={baseURL}></SubMenu>
+                                </ul>
+                              ) : null}
+                            </li>
+                          )
+                        )}
                       </ul>
                     ) : (
                       <p className="text-dark"></p>

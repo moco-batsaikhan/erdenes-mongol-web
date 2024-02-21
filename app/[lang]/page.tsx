@@ -25,13 +25,13 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
     case "JOB_ADS":
       return <JobAds page={page} buttons={buttons} />;
     case "VIDEO_NEWS":
-      return <VideoNews page={page} />;
+      return <VideoNews page={page} baseURL={process.env.BACKEND_URL} />;
     case "NEWS":
-      return <News page={page} lang={lang} button={buttons} />;
+      return <News page={page} lang={lang} button={buttons} baseURL={process.env.BACKEND_URL} />;
     case "SUBSIDIARY_COMPANY":
       return <SubCompany page={page} />;
     case "MAP":
-      return <Projects page={page}/>;
+      return <Projects page={page} baseURL={process.env.BACKEND_URL}/>;
     case "CURRENCY":
       return <Currency />;
     default:

@@ -17,17 +17,23 @@ const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
 
-const VideoNews = ({ page }: { page: any }) => {
+const VideoNews = ({
+  page,
+  baseURL,
+}: {
+  page: any;
+  baseURL: string | undefined;
+}) => {
   const [data, setData] = useState<videNewsItem[] | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await axios.get(`${process.env.BACKEND_URL}/api/news/7`);
+      const response = await axios.get(`${baseURL}/api/news/7`);
       setData(response.data.data);
     };
 
     fetchData();
-  }, []);
+  }, [baseURL]);
 
   return (
     <div className="mt-5">
@@ -54,7 +60,10 @@ const VideoNews = ({ page }: { page: any }) => {
                           <iframe
                             width={390}
                             height={240}
-                            src={"http://www.youtube.com/embed/"+item.url.split("?v=")[1]}
+                            src={
+                              "http://www.youtube.com/embed/" +
+                              item.url.split("?v=")[1]
+                            }
                             title="YouTube video player"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           ></iframe>
@@ -62,7 +71,11 @@ const VideoNews = ({ page }: { page: any }) => {
                         <div className="blog-details">
                           <div className="blog-title">
                             <h4 className="margin-bottom-10">
-                              <a href={item.url} target="_blank" className="blog-name">
+                              <a
+                                href={item.url}
+                                target="_blank"
+                                className="blog-name"
+                              >
                                 {item.name}
                               </a>
                             </h4>
