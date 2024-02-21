@@ -1,39 +1,39 @@
-'use client'
-import { useEffect } from 'react';
-import { Gauge } from '@ant-design/plots';
+"use client";
+import { useEffect } from "react";
+import { Gauge } from "@ant-design/plots";
 
 const DemoGaugeGraph = () => {
   useEffect(() => {
-    const container = document.getElementById('container');
+    const container = document.getElementById("container");
     if (container) {
       const config = {
         percent: 0.75,
         range: {
           ticks: [0, 1 / 3, 2 / 3, 1],
-          color: ['#F4664A', '#FAAD14', '#30BF78'],
+          color: ["#F4664A", "#FAAD14", "#30BF78"],
         },
         indicator: {
           pointer: {
             style: {
-              stroke: '#D0D0D0',
+              stroke: "#D0D0D0",
             },
           },
           pin: {
             style: {
-              stroke: '#D0D0D0',
+              stroke: "#D0D0D0",
             },
           },
         },
         statistic: {
           content: {
             style: {
-              fontSize: '36px',
-              lineHeight: '36px',
+              fontSize: "36px",
+              lineHeight: "36px",
             },
           },
         },
       };
-      const gauge = new Gauge(container, config);
+      const gauge = new (Gauge as any)(container, config);
       return () => {
         gauge.destroy();
       };
@@ -44,4 +44,3 @@ const DemoGaugeGraph = () => {
 };
 
 export default DemoGaugeGraph;
-

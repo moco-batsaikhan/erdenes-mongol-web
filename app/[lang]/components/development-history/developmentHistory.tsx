@@ -1,5 +1,7 @@
 'use client'
 
+import { Key } from "react";
+
 export default function History(){
 
     const historyData = [
@@ -23,8 +25,8 @@ export default function History(){
             </div>
             <div className="timeline-content">
               <div className="timeline-year">{year}</div>
-              {data.map((item) =>(
-                <div className="mt-3">
+              {data.map((item, index: Key | null | undefined) =>(
+                <div key={index} className="mt-3">
                     <div className="timeline-month">{item.month} сар</div>
                     <div className="timeline-description">{item.description}.</div>
                 </div>

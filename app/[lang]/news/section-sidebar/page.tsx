@@ -23,7 +23,7 @@ export default async function SectionSidebar({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
             <div className="content-inner">
             <div className="content-wrapper pad-none">
                 <div className="content-inner">					

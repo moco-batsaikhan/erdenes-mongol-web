@@ -37,7 +37,7 @@ export default function Header({ lang }: { lang: Locale }) {
     };
 
     fetchData();
-  }, []);
+  }, [lang]);
   // const data = response.data.data;
   const pathname = usePathname()
 

@@ -1,44 +1,44 @@
-'use client'
-import { OrganizationGraph } from '@ant-design/graphs';
+"use client";
+import { OrganizationGraph } from "@ant-design/graphs";
 
 const DemoOrganizationGraph = () => {
   const data = {
-    id: 'joel',
+    id: "joel",
     value: {
-      name: 'Joel Alan',
-      title: 'CEO',
-      icon: 'https://avatars.githubusercontent.com/u/31396322?v=4',
+      name: "Joel Alan",
+      title: "CEO",
+      icon: "https://avatars.githubusercontent.com/u/31396322?v=4",
     },
     children: [
       {
-        id: 'c1',
+        id: "c1",
         value: {
-          name: 'c1',
-          title: 'CTO',
+          name: "c1",
+          title: "CTO",
         },
         children: [
           {
-            id: 'c1-1',
+            id: "c1-1",
             value: {
-              name: 'c1-1',
+              name: "c1-1",
             },
           },
           {
-            id: 'c1-2',
+            id: "c1-2",
             value: {
-              name: 'c1-2',
+              name: "c1-2",
             },
             children: [
               {
-                id: 'c1-2-1',
+                id: "c1-2-1",
                 value: {
-                  name: 'c1-2-1',
+                  name: "c1-2-1",
                 },
               },
               {
-                id: 'c1-2-2',
+                id: "c1-2-2",
                 value: {
-                  name: 'c1-2-2',
+                  name: "c1-2-2",
                 },
               },
             ],
@@ -46,55 +46,55 @@ const DemoOrganizationGraph = () => {
         ],
       },
       {
-        id: 'c2',
+        id: "c2",
         value: {
-          name: 'c2',
-          title: 'COO',
+          name: "c2",
+          title: "COO",
         },
       },
       {
-        id: 'c3',
+        id: "c3",
         value: {
-          name: 'c3',
-          title: 'CFO',
+          name: "c3",
+          title: "CFO",
         },
         children: [
           {
-            id: 'c3-1',
+            id: "c3-1",
             value: {
-              name: 'c3-1',
+              name: "c3-1",
             },
           },
           {
-            id: 'c3-2',
+            id: "c3-2",
             value: {
-              name: 'c3-2',
+              name: "c3-2",
             },
             children: [
               {
-                id: 'c3-2-1',
+                id: "c3-2-1",
                 value: {
-                  name: 'c3-2-1',
+                  name: "c3-2-1",
                 },
               },
               {
-                id: 'c3-2-2',
+                id: "c3-2-2",
                 value: {
-                  name: 'c3-2-2',
+                  name: "c3-2-2",
                 },
               },
               {
-                id: 'c3-2-3',
+                id: "c3-2-3",
                 value: {
-                  name: 'c3-2-3',
+                  name: "c3-2-3",
                 },
               },
             ],
           },
           {
-            id: 'c3-3',
+            id: "c3-3",
             value: {
-              name: 'c3-3',
+              name: "c3-3",
             },
           },
         ],
@@ -107,35 +107,33 @@ const DemoOrganizationGraph = () => {
       data={data}
       nodeCfg={{
         style: (node: any) => {
-          return node.id === 'joel'
+          return node.id === "joel"
             ? {
-                fill: '#91d5ff',
-                stroke: '#91d5ff',
+                fill: "#91d5ff",
+                stroke: "#91d5ff",
               }
             : {};
         },
         label: {
           style: (node: any, group: any, type: any) => {
-            const styles = {
+            const styles: any = {
               icon: {
                 width: 32,
                 height: 32,
               },
               title: {
-                fill: '#fff',
+                fill: "#fff",
               },
               name: {
-                fill: '#fff',
+                fill: "#fff",
               },
             };
-            return node.id === 'joel' ? styles[type] : {};
+            return node.id === "joel" ? styles[type] : {};
           },
         },
-        
       }}
     />
   );
 };
 
 export default DemoOrganizationGraph;
-

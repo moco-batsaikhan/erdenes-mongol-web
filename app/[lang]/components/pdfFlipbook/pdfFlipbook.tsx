@@ -29,13 +29,15 @@ const minHeight = 550;
 
 type PDFFile = string | File | null;
 
-const Page = React.forwardRef(({ pageNumber, width }, ref) => {
-  return (
-    <div ref={ref}>
-      <ReactPdfPage pageNumber={pageNumber} width={width} />
-    </div>
-  );
-});
+const Page = React.forwardRef(
+  ({ pageNumber, width }: { pageNumber: any; width: any }, ref) => {
+    return (
+      <div ref={ref as React.RefObject<HTMLDivElement>}>
+        <ReactPdfPage pageNumber={pageNumber} width={width} />
+      </div>
+    );
+  }
+);
 
 const getHeight = (currentWith: number) => {
   var height = maxHeight;
@@ -49,7 +51,7 @@ const getHeight = (currentWith: number) => {
   return height;
 };
 
-export default function FlipBook({ pdfURL }: { pdfURL: string }) {
+const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
   const [file, setFile] = useState<PDFFile>(pdfURL);
   const [numPages, setNumPages] = useState<number>();
   const [containerRef, setContainerRef] = useState<HTMLElement | null>(null);
@@ -90,6 +92,24 @@ export default function FlipBook({ pdfURL }: { pdfURL: string }) {
               height={getHeight(containerWidth)}
               maxHeight={maxHeight}
               minHeight={minHeight}
+              maxWidth={maxWidth}
+              minWidth={0}
+              startPage={0}
+              size={"fixed"}
+              drawShadow={false}
+              flippingTime={0}
+              usePortrait={false}
+              startZIndex={0}
+              autoSize={false}
+              maxShadowOpacity={0}
+              showCover={false}
+              mobileScrollSupport={false}
+              clickEventForward={false}
+              useMouseEvents={false}
+              swipeDistance={0}
+              showPageCorners={false}
+              disableFlipByClick={false}
+              className={""}
             >
               {Array.from(new Array(numPages), (el, index) => (
                 <Page
@@ -108,4 +128,9 @@ export default function FlipBook({ pdfURL }: { pdfURL: string }) {
       </div>
     </div>
   );
-}
+};
+
+FlipBook.displayName = "FlipBook";
+Page.displayName = "FlipBookPage";
+
+export default FlipBook;

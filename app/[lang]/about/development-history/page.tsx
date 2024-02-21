@@ -17,7 +17,7 @@ export default async function DevelopmentHistory({
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-        <TitleBanner lang={lang} bgImage={Cover} title={page['about-team'].title}/>
+        <TitleBanner lang={lang}  title={page['about-team'].title}/>
 
         <div className="content-wrapper pad-none">
 				<div className="content-inner">

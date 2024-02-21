@@ -35,7 +35,7 @@ export default async function SectionNews({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
         </div>
     </div>
     <div className="content-wrapper pad-none">

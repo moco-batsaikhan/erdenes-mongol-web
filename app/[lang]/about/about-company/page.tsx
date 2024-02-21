@@ -25,7 +25,7 @@ export default async function About({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
             <div className="content-inner">
             <section id="section-about" className="section-about pad-bottom-none">
                         <div className="container">

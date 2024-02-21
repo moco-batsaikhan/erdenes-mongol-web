@@ -42,7 +42,7 @@ const News = ({
     };
 
     fetchData();
-  }, []);
+  }, [lang]);
 
   return (
     <div className="container mt-5">
