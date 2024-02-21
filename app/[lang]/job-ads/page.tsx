@@ -1,12 +1,9 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../main-styles/style.css'
-import '../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import Cover from '../../../public/img/cover.png'
-import TitleBanner from '../components/page-title-banner/titleBanner'
-import Pagination from '../components/pagination/pagination'
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import Pagination from '@/app/components/pagination/pagination'
 
 export default async function JobAds({
     params: { lang }

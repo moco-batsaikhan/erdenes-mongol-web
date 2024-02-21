@@ -1,19 +1,15 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import TitleBanner from '../../components/page-title-banner/titleBanner'
-import Cover from '../../../../public/img/cover.png'
-import NewsBox from '../../components/news-box/newsBox'
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import axios from 'axios';
 
 
 async function fetchNews() {
 	try{
-	const res = await axios.get("http://43.231.114.157/api/news/4/1");
+	const res = await axios.get("http://localhosr:3000/api/api/news/4/1");
 	const data: any = res.data.data;
 	return data
 	} catch(err){

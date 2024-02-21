@@ -1,10 +1,8 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import TitleBanner from "../../components/page-title-banner/titleBanner";
+import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 import Image from "next/image";
-import AboutImage from "../../../../public/img/about.png";
-import AboutImage2 from "../../../../public/img/about-2.png";
-import Cover from "../../../../public/img/cover.png";
+import AboutImage from "@/public/img/about.png";
 export default async function AboutWhat({
   params: { lang },
 }: {

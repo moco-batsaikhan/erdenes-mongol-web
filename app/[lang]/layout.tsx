@@ -2,12 +2,9 @@ import "./globals.css";
 import "bootstrap/dist/css/bootstrap.css";
 import type { Metadata } from "next";
 import { Locale, i18n } from "@/i18n.config";
-import Header from "./components/header";
-
+import Header from "../components/header";
 import { Roboto } from "next/font/google";
-import Footer from "./components/footer/footer";
-import Banner from "./components/banner";
-import "./main-styles/themify-icons.css";
+import Footer from "../components/footer/footer";
 const roboto = Roboto({ weight: "400", subsets: ["latin"] });
 
 export const metadata: Metadata = {

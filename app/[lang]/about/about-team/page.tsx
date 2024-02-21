@@ -1,13 +1,9 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import "../../main-styles/style.css";
-import "../../main-styles/color-styles.css";
 import "./style.css";
-import Image from "next/image";
 import React, { Key } from "react";
 import axios from "axios";
-import TitleBanner from "../../components/page-title-banner/titleBanner";
-import Cover from "../../../../public/img/cover.png";
+import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 
 export default async function AboutTeam({
   params: { lang },
@@ -16,7 +12,7 @@ export default async function AboutTeam({
 }) {
   const { page } = await getDictionary(lang);
 
-  const res = await axios.get("http://43.231.114.157/api/employees/1");
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/1`);
   const data: any = res.data.data;
 
   return (

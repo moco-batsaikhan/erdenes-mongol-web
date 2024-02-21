@@ -1,12 +1,9 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import Cover from '../../../../public/img/cover.png'
-import History from '../../components/development-history/developmentHistory';
-import TitleBanner from '../../components/page-title-banner/titleBanner'
+import History from '@/app/components/development-history/developmentHistory';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 
 export default async function DevelopmentHistory({
     params: { lang }

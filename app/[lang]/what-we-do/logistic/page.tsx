@@ -1,16 +1,13 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import TitleBanner from "../../components/page-title-banner/titleBanner";
+import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 import Image from "next/image";
-import AboutImage from "../../../../public/img/logistic/logistic_1.png";
-import AboutImage2 from "../../../../public/img/about-2.png";
-import Cover from "../../../../public/img/cover.png";
-import info from "../../../../public/img/logistic/l-info-1.png";
-import info_1 from "../../../../public/img/logistic/l-info-2.png";
-import Logistic_1 from "../../components/logistic/logistic_1";
-import Logistic_2 from "../../components/logistic/logistic_2";
-import Logistic_3 from "../../components/logistic/logistic_3";
-import Logistic_4 from "../../components/logistic/logistic_4";
+import info from "@/public/img/logistic/l-info-1.png";
+import info_1 from "@/public/img/logistic/l-info-2.png";
+import Logistic_1 from "@/app/components/logistic/logistic_1";
+import Logistic_2 from "@/app/components/logistic/logistic_2";
+import Logistic_3 from "@/app/components/logistic/logistic_3";
+import Logistic_4 from "@/app/components/logistic/logistic_4";
 export default async function Logistic({
   params: { lang },
 }: {

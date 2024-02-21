@@ -1,19 +1,18 @@
 import { Locale, i18n } from "@/i18n.config";
-import MnMap from "./components/map/map";
 import "bootstrap/dist/css/bootstrap.css";
-import Currency from "./components/currency/currency";
+import Currency from "../components/currency/currency";
 import { Key, useEffect, useState } from "react";
 import axios from "axios";
-import Graphic from "./components/graphic/graphic";
-import AboutUs from "./components/about-us/about-us";
-import Slogan from "./components/slogan/slogan";
-import JobAds from "./components/job_ads/job_ads";
-import VideoNews from "./components/video_news/video_news";
-import News from "./components/news/news";
-import SubCompany from "./components/sub_company/sub_company";
-import { getDictionary } from "../../lib/dictionary";
-import Projects from "./components/Projects/projects";
-import Banner from "./components/banner";
+import Graphic from "../components/graphic/graphic";
+import AboutUs from "../components/about-us/about-us";
+import Slogan from "../components/slogan/slogan";
+import JobAds from "../components/job_ads/job_ads";
+import VideoNews from "../components/video_news/video_news";
+import News from "../components/news/news";
+import SubCompany from "../components/sub_company/sub_company";
+import { getDictionary } from "@/lib/dictionary";
+import Projects from "../components/Projects/projects";
+import Banner from "../components/banner";
 
 function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
   switch (code) {
@@ -46,7 +45,7 @@ export async function generateStaticParams() {
 
 export default async function Home({ params }: { params: { lang: Locale } }) {
   const { page, buttons } = await getDictionary(params.lang);
-  const res = await axios.get("http://localhost:3000/api/api/section");
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/section`);
   const data: any = res.data.data;
 
   return (

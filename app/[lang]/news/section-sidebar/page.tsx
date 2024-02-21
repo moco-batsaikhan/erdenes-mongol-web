@@ -1,15 +1,12 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import TitleBanner from '../../components/page-title-banner/titleBanner'
-import Cover from '../../../../public/img/cover.png'
-import Search from '../../components/search-form/search'
-import Sidebar from '../../components/sidebar/sidebar'
-import NewsBox from '../../components/news-box/newsBox'
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import Search from '@/app/components/search-form/search'
+import Sidebar from '@/app/components/sidebar/sidebar'
+import NewsBox from '@/app/components/news-box/newsBox'
 
 
 export default async function SectionSidebar({
