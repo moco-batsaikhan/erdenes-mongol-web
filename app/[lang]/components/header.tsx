@@ -4,7 +4,7 @@ import { Locale } from "@/i18n.config";
 import LocaleSwitcher from "./locale-switcher";
 import axios from "axios";
 import Image from "next/image";
-import logo from "../../../public/img/logo.png";
+import logo from "@/public/img/Logo.png";
 import { Key, useEffect, useState } from "react";
 import SubMenu from "./subMenu";
 import { usePathname } from 'next/navigation'
