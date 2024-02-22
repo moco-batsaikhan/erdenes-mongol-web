@@ -1,18 +1,13 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-// import '../../../main-styles/style.css'
-// import '../../../main-styles/color-styles.css'
-import '../style.css'
+import './style.css'
 import React, { Key } from 'react';
-import TitleBanner from '../../../components/page-title-banner/titleBanner'
-import Cover from '../../../../../public/img/cover.png'
-import Search from '@/app/[lang]/components/search-form/search'
-import Sidebar from '../../../components/sidebar/sidebar'
-// import { useRouter } from 'next/router'
-import NewsBox from '../../../components/news-box/newsBox'
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import Search from '@/app/components/search-form/search'
+import Sidebar from '@/app/components/sidebar/sidebar'
+import NewsBox from '@/app/components/news-box/newsBox'
 import axios from 'axios';
-
 
 export default async function SectionSidebar({
   params: {lang , newsTypeId}
@@ -29,7 +24,7 @@ export default async function SectionSidebar({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
             <div className="content-inner">
             <div className="content-wrapper pad-none">
                 <div className="content-inner">					

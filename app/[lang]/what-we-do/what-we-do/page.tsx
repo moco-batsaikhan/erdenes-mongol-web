@@ -1,10 +1,8 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import TitleBanner from "../../components/page-title-banner/titleBanner";
+import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 import Image from "next/image";
-import AboutImage from "../../../../public/img/about.png";
-import AboutImage2 from "../../../../public/img/about-2.png";
-import Cover from "../../../../public/img/cover.png";
+import AboutImage from "@/public/img/about.png";
 export default async function AboutWhat({
   params: { lang },
 }: {
@@ -16,7 +14,7 @@ export default async function AboutWhat({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} bgImage={Cover} title={page.about.title} />
+          <TitleBanner lang={lang}  title={page.about.title} />
           <div className="content-inner">
             <section
               id="section-about"

@@ -1,17 +1,14 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import TitleBanner from '../../components/page-title-banner/titleBanner'
-import Cover from '../../../../public/img/cover.png'
-import GraphRenderer from '../../components/graph-render/graphRender';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner';
+import GraphRenderer from '@/app/components/graph-render/graphRender';
 import axios from 'axios'
 import { format } from "date-fns";
-import FlipBook from '../../components/pdfFlipbook/pdfFlipbook'
-import ImageSliderComponent from '../../components/imageSliderComponent/imageSliderComponent'
+import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
+import ImageSliderComponent from '@/app/components/imageSliderComponent/imageSliderComponent';
 
 interface HtmlRendererProps {
     htmlContent: string;
@@ -34,7 +31,7 @@ console.log("item", item)
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={item.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
         </div>
     </div>
     <div className="content-wrapper pad-none">

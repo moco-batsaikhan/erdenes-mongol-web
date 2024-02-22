@@ -1,13 +1,10 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
 import axios from "axios";
-import Cover from '../../../../public/img/cover.png'
-import TitleBanner from '../../components/page-title-banner/titleBanner'
-import TabsComponent from '../../components/tabsComponent'
+import TabsComponent from '@/app/components/tabsComponent';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 
 export default async function Structure({
     params: { lang }
@@ -16,11 +13,11 @@ export default async function Structure({
   }) {
     const { page } = await getDictionary(lang)
     const res = await axios.get("http://localhost:3000/api/api/company/structures/all");
-  const data: any = res.data.data;
+    const data: any = res.data.data;
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} bgImage={Cover} title={page['about-structure'].title}/>
+        <TitleBanner lang={lang}  title={page['about-team'].title}/>
           <div className="content-wrapper pad-none">
             <div className="content-inner">					
               <section id="section-sermon" className="sermon-section">

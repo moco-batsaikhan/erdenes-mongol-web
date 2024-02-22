@@ -1,0 +1,45 @@
+"use client";
+import { Locale } from "@/i18n.config";
+import axios from "axios";
+import { Key, useEffect, useState } from "react";
+
+export default function SubMenu({
+  lang,
+  id,
+  baseURL,
+}: {
+  lang: Locale;
+  id: number;
+  baseURL: string | undefined;
+}) {
+  const [data, setData] = useState<any | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `${baseURL}/api/menu/header/${id}?lang=${lang}`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, [id, lang, baseURL]);
+
+  return data?.map((item: any, index: Key | null | undefined) => (
+    <li key={index} className="">
+      <a
+        href={
+          item.clickType == "LINK"
+            ? item.link
+            : item.clickType == "THUMBNAIL"
+              ? `/news/section-sidebar/${item.newsTypeId}`
+              : item.clickType == "REDIRECT"
+                ? `/news/section/${item.newsId}`
+                : ""
+        }
+      >
+        {item.name}
+      </a>
+    </li>
+  ));
+}

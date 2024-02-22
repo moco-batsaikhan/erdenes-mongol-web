@@ -5,7 +5,7 @@ const nextConfig = {
     return [
       {
         source: "/api/:path*",
-        destination: "http://43.231.114.157/:path*",
+        destination: `${process.env.BACKEND_URL}/:path*`,
       },
       {
         source: "/uploads/:path*",
