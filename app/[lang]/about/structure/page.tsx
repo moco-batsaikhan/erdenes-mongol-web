@@ -17,7 +17,7 @@ export default async function Structure({
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-        <TitleBanner lang={lang}  title={page['about-team'].title}/>
+        <TitleBanner lang={lang}  title={page['about-structure'].title}/>
           <div className="content-wrapper pad-none">
             <div className="content-inner">					
               <section id="section-sermon" className="sermon-section">

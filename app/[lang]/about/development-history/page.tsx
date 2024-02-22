@@ -17,7 +17,7 @@ const baseURl = process.env.BACKEND_URL;
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-        <TitleBanner lang={lang}  title={page['about-team'].title}/>
+        <TitleBanner lang={lang}  title={page['development-history'].title}/>
 
         <div className="content-wrapper pad-none">
 				<div className="content-inner">

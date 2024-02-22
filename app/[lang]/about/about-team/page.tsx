@@ -55,10 +55,7 @@ export default async function AboutTeam({
                                           <span className="ti-twitter"></span>
                                         </a>
                                         <a href="#">
-                                          <span className="ti-instagram"></span>
-                                        </a>
-                                        <a href="#">
-                                          <span className="ti-linkedin"></span>
+                                          <span className="ti-email"></span>
                                         </a>
                                       </div>
                                     </div>

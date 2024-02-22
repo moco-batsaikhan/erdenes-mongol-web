@@ -26,11 +26,8 @@ export default async function JobAds({
 								<div className="row">
 									<div className="col-lg-12">
 										<div className="row">
-											
-											
 											<div className="col-md-12">
 												<div className="media sermon-inner margin-bottom-40 pad-tb-none relative">
-													
 													<div className="media-body pad-tb-20">
 														<div className="sermon-details">
 															<div className="sermon-title">

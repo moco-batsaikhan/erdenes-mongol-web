@@ -76,11 +76,17 @@
       "description": "This is the about page"
     },
     "about-team": {
-      "title": "About Us",
+      "title": "About Team",
       "description": "This is the about page"
     },
     "about-structure": {
       "title": "Company structure"
-  }
+  },
+    "development-history": {
+      "title": "development history"
+  },
+  "about-employees": {
+    "title": "Employees"
+}
   }
 }

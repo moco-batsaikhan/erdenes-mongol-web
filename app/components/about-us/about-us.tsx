@@ -46,7 +46,7 @@ const AboutUs = async ({ lang }: { lang: Locale }) => {
               <div className="feature-box-wrap f-box-style-1 mb-md-0 mb-sm-4 relative">
                 <div className="feature-box-details">
                   <div className="feature-icon margin-bottom-25">
-                    <span className="ti-heart b-radius-50 d-block"></span>
+                    <span className="ti-heart b-radius-50 d-block about-icon"></span>
                   </div>
                   <div className="feature-content">
                     <div className="feature-title relative margin-bottom-15">
@@ -61,7 +61,7 @@ const AboutUs = async ({ lang }: { lang: Locale }) => {
               <div className="feature-box-wrap f-box-style-1 relative">
                 <div className="feature-box-details">
                   <div className="feature-icon margin-bottom-25">
-                    <span className="ti-book b-radius-50 d-block"></span>
+                    <span className="ti-book b-radius-50 d-block about-icon"></span>
                   </div>
                   <div className="feature-content">
                     <div className="feature-title relative margin-bottom-15">
@@ -75,7 +75,7 @@ const AboutUs = async ({ lang }: { lang: Locale }) => {
           </div>
           <div className="button-section margin-top-35">
             <a
-              className="btn btn-default"
+              className="btn btn-default about-btn"
               href="/about/about-company"
               title="Learn More"
             >

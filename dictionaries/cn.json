@@ -80,6 +80,12 @@
     },
     "about-structure": {
       "title": "关于我们"
-  }
+  },
+  "development-history": {
+    "title": "发展历程"
+},
+"about-employees": {
+  "title": "发展历程"
+}
   }
 }

@@ -33,7 +33,7 @@ export default function RootLayout({
       <body className={roboto.className}>
         <Header lang={params.lang} baseURL={baseURl} />
         <main>{children}</main>
-        <Footer lang={params.lang} />
+        <Footer lang={params.lang} baseURL={baseURl} />
       </body>
     </html>
   );

@@ -80,6 +80,12 @@
         },
         "about-structure": {
             "title": "Компанийн бүтэц"
+        },
+        "development-history": {
+            "title": "хөгжлийн түүх"
+        },
+        "about-employees": {
+            "title": "Албан хаагчид"
         }
     }
 }

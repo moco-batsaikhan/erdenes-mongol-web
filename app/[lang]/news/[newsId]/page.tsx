@@ -24,14 +24,13 @@ export default async function SectionNews({
   const res = await axios.get(`${process.env.BACKEND_URL}/api/newsDetail/${newsId}`);
   console.log()
   const item: any = res.data.news;
-console.log("item", item)
 
   
   return (
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang}  title={page.about.title}/>
+            <TitleBanner lang={lang}  title={item.title}/>
         </div>
     </div>
     <div className="content-wrapper pad-none">
@@ -55,18 +54,16 @@ console.log("item", item)
 										<div className="sermon-view-wrapper">
 											<div className="row">
 												<div className="col-md-6 newsDate">
+                                                <i className="ti-time me-2"></i>
                                                     {format(item.createdDate, "yyyy-MM-dd") }
 												</div>
 												<div className="col-md-6">
 													<ul className="sermon-tool-list text-right">
 														<li>
-															<a href="images/sermons/sample-audio.mp3" className="sermon-audio-link" title="Audio" download><i className="ti-headphone"></i></a>
+															<a href="images/sermons/sample-audio.mp3" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>
 														</li>														
 														<li>
-															<a href="images/sermons/sample-pdf.pdf" className="sermon-pdf-link" title="PDF" download><i className="ti-book"></i></a>
-														</li>
-														<li>
-															<a href="#" className="sermon-download-all" title="Download All"><i className="ti-download" aria-hidden="true"></i></a>
+															<a href="images/sermons/sample-pdf.pdf" className="sermon-pdf-link" title="PDF" download><i className="ti-twitter"></i></a>
 														</li>
 													</ul>
 												</div>
