@@ -11,6 +11,9 @@ export default async function DevelopmentHistory({
     params: { lang: Locale }
   }) {
     const { page } = await getDictionary(lang)
+const baseURl = process.env.BACKEND_URL;
+
+
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
@@ -24,7 +27,7 @@ export default async function DevelopmentHistory({
 							<div className="row">
 								<div className="col-md-12">
                   <div className='center'>
-                    <History />
+                    <History baseURL={baseURl}/>
                   </div>
 								</div>
 							</div>

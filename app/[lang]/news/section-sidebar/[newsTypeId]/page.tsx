@@ -1,7 +1,6 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import './style.css'
 import React, { Key } from 'react';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import Search from '@/app/components/search-form/search'
@@ -16,7 +15,7 @@ export default async function SectionSidebar({
 }) {
   const { page } = await getDictionary(lang)
 
-  const res = await axios.get(`http://localhost:3000/api/api/news/${newsTypeId}`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}`);
   const data: any = res.data.data;
   
 

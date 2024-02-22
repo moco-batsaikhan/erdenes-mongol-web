@@ -21,7 +21,7 @@ export default async function SectionNews({
   }) {
   const { page } = await getDictionary(lang)
 
-  const res = await axios.get(`http://localhost:3000/api/api/newsDetail/${newsId}`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/newsDetail/${newsId}`);
   console.log()
   const item: any = res.data.news;
 console.log("item", item)

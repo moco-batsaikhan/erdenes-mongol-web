@@ -40,7 +40,7 @@ export default async function AboutTeam({
                                   <div className="team-thumb mb-0 relative">
                                     <div className="team-overlay"></div>
                                     <img
-                                      src="images/team/team-6.jpg"
+                                      src={item.image}
                                       className="img-fluid thumb w-100"
                                       width="480"
                                       height="485"

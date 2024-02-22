@@ -1,29 +1,23 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import './style.css'
-import React from 'react';
+import React, { Key } from 'react';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import Search from '@/app/components/search-form/search'
+import Sidebar from '@/app/components/sidebar/sidebar'
+import NewsBox from '@/app/components/news-box/newsBox'
 import axios from 'axios';
 
-
-async function fetchNews() {
-	try{
-	const res = await axios.get("http://localhosr:3000/api/api/news/4/1");
-	const data: any = res.data.data;
-	return data
-	} catch(err){
-	  console.log(err)
-	}
-  }
-
-export default async function SectionNews({
-  params: { lang }
+export default async function Section({
+  params: {lang , newsTypeId}
 }: {
-  params: { lang: Locale }
+  params: {  lang: Locale, newsTypeId: string }
 }) {
-	try {
   const { page } = await getDictionary(lang)
+
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}`);
+  const data: any = res.data.data;
+  
 
   return (
     <>
@@ -37,15 +31,22 @@ export default async function SectionNews({
                         <div className="container">
 							<div className="blog-main-wrap blog-grid masonry-grid-default">
 								<div className="row">									
+                                    
 									<div className="col-lg-12">
 										<div className="row">
-											{/* {news.map((item: any) => {
-												<div className="col-md-4" key={item.id}>
-													<div className="isotope-grid zoom-gallery" data-gutter="30">
-														<NewsBox item={item}/>
-													</div>
+                    {data.map((item: any, index: Key | null | undefined) => (
+											<div className="col-md-4" key={index}>
+												<div className="isotope-grid zoom-gallery" data-gutter="30">
+													<NewsBox item={{
+                                  createdAt: `${item.createdDate}`,
+                                  mnTitle: `${item.title}`,
+                                  id: `${item.id}`,
+                                  mnHeadline: `${item.headLine}`,
+                                  image: `${item.imageUrl}`
+                                }}/>
 												</div>
-											})} */}
+											</div>	
+                      ))}
 										</div>
 									</div>
 								</div>
@@ -59,8 +60,4 @@ export default async function SectionNews({
     </div>
     </>
   )
-} catch (error) {
-    console.error('Error in SectionNews:', error);
-    return <div>Error loading news data</div>;
-  }
 }

@@ -1,14 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import Logo from '../../../../public/img/Logo.png'
 
 interface StructureDetailProps {
     detail: any;
   }
 
 const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) =>  {
-    console.log("detail", detail)
   return (
         <div className="row">
         {detail ? (
@@ -17,7 +15,9 @@ const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) =>  {
                 <div className="events-inner">
                     <div className="events-item">
                         <div className="media">
-                            <div className="event-date col-md-5"><Image src={Logo} className="company-logo" alt="Contact Map"/><span className="company-name">{detail.name}</span>
+                            <div className="event-date col-md-5">
+                                {/* <Image src={detail.icon} className="company-logo" alt="Contact Map"/> */}
+                                <span className="company-name">{detail.name}</span>
                             </div>
                             <div className="media-body align-self-center col-md-7">
                                 <div className="event-content">

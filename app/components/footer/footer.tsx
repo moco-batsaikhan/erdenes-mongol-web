@@ -13,7 +13,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
         <div className="color-overlay"></div>
         <div className="container">
           <div className="row">
-            <div className="col-lg-4 widget text-widget">
+            <div className="col-lg-4 text-widget">
               <div className="widget-title">
                 <h3 className="title typo-white">About Zegen</h3>
               </div>
@@ -28,7 +28,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
                 <a href="#" className="social-youtube"><span className="ti-youtube"></span></a>
             </div>
             </div>
-            <div className="col-lg-2 widget text-widget">
+            <div className="col-lg-2 text-widget">
               <div className="widget-title">
                 <h3 className="title typo-white">Quick Links</h3>
               </div>
@@ -42,7 +42,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
                 </ul>
               </div>
             </div>
-            <div className="col-lg-6 widget contact-info-widget">
+            <div className="col-lg-6 contact-info-widget">
               <div className="widget-title">
                 <h3 className="title typo-white">Newsletter</h3>
               </div>
