@@ -2,3 +2,7 @@
 .flip-box-title::after {
   display: none;
 }
+.ads-button{
+  background: #FFFFFF;
+  color: #000;
+}

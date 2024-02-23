@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import "./job_ads.css";
 import jobAdsImage from "@/public/img/jobads.png";
 import jobAdsContactImage from "@/public/img/jobadsContact.png";
@@ -97,9 +98,9 @@ const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
                   </div>
                 </div>
                 <div className="button-section margin-top-25">
-                  <a className="btn btn-default" href="#" title="Learn More">
+                  <Link className="btn btn-default ads-button" href="/job-ads" title="Learn More">
                     {buttons.more}
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
