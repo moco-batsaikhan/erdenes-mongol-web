@@ -16,7 +16,7 @@ const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) =>  {
                     <div className="events-item">
                         <div className="media">
                             <div className="event-date col-md-5">
-                                {/* <Image src={detail.icon} className="company-logo" alt="Contact Map"/> */}
+                                <img src={detail.icon} className="company-logo" alt="Contact Map"/>
                                 <span className="company-name">{detail.name}</span>
                             </div>
                             <div className="media-body align-self-center col-md-7">

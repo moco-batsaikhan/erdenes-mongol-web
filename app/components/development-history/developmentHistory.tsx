@@ -1,6 +1,7 @@
 'use client'
 import axios from "axios";
 import { useEffect, useState } from "react";
+import Loader from "../Loader/Loader";
 
 
 export default function History({
@@ -23,8 +24,6 @@ export default function History({
 
     fetchData();
   }, []);
-
-  console.log("set", data)
 
 
     return  (
@@ -52,7 +51,7 @@ export default function History({
         ))}
         </div>
         ) : (
-          <p></p>
+          <Loader/>
         )}
       </div>
 

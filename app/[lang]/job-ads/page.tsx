@@ -8,6 +8,7 @@ import { format } from "date-fns";
 import Link from "next/link";
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import Pagination from '@/app/components/pagination/pagination'
+import Loader from '@/app/components/Loader/Loader';
 
 export default async function JobAds({
     params: { lang }
@@ -67,7 +68,9 @@ export default async function JobAds({
 												)
 												)}
 											</div>
-											) : null}
+											) : 
+												<Loader/>
+											}
 											</div>
                                     		<Pagination/>
 										</div>

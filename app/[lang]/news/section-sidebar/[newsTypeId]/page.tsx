@@ -7,6 +7,7 @@ import Search from '@/app/components/search-form/search'
 import Sidebar from '@/app/components/sidebar/sidebar'
 import NewsBox from '@/app/components/news-box/newsBox'
 import axios from 'axios';
+import Loader from '@/app/components/Loader/Loader';
 
 export default async function SectionSidebar({
   params: {lang , newsTypeId}
@@ -18,6 +19,17 @@ export default async function SectionSidebar({
   const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}`);
   const data: any = res.data.data;
   
+  if (!data) {
+    return (
+        <div className="page-wrapper">
+            <div className="row">
+                <div className="col-md-12">
+                    <Loader/>;
+                </div>
+            </div>
+        </div>
+    )
+  }
 
   return (
     <>

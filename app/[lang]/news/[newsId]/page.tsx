@@ -9,6 +9,7 @@ import axios from 'axios'
 import { format } from "date-fns";
 import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
 import ImageSliderComponent from '@/app/components/imageSliderComponent/imageSliderComponent';
+import Loader from '@/app/components/Loader/Loader';
 
 interface HtmlRendererProps {
     htmlContent: string;
@@ -22,13 +23,25 @@ export default async function SectionNews({
   const { page } = await getDictionary(lang)
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/newsDetail/${newsId}`);
-  console.log()
+
   const item: any = res.data.news;
 
+
+  if (!item) {
+    return (
+        <div className="page-wrapper">
+            <div className="row">
+                <div className="col-md-12">
+                    <Loader/>;
+                </div>
+            </div>
+        </div>
+    )
+  }
   
   return (
     <>
-     <div className="page-wrapper">
+    <div className="page-wrapper">
         <div className="page-wrapper-inner">
             <TitleBanner lang={lang}  title={item.title}/>
         </div>

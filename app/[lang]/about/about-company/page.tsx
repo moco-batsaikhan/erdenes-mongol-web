@@ -4,6 +4,7 @@ import { getDictionary } from '@/lib/dictionary'
 import './style.css'
 import Image from 'next/image';
 import React from 'react';
+import axios from "axios";
 import AboutImage from '@/public/img/about.png'
 import AboutImage2 from '@/public/img/about-2.png'
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
@@ -17,6 +18,9 @@ export default async function About({
   params: { lang: Locale }
 }) {
   const { page } = await getDictionary(lang)
+
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/about-us/about-company`);
+  const data: any = res.data.data;
 
   return (
     <>
