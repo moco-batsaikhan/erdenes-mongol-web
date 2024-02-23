@@ -16,6 +16,7 @@ export default async function JobAds({
     params: { lang: Locale }
   }) {
     const { page } = await getDictionary(lang)
+	const PageSize = parseInt(process.env.PAGE_SIZE || '1', 10);
 	const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads`);
   const data: any = res.data.data;
   return (
@@ -72,7 +73,7 @@ export default async function JobAds({
 												<Loader/>
 											}
 											</div>
-                                    		<Pagination/>
+                                    		<Pagination currentPage={1} totalPages={PageSize}/>
 										</div>
 									</div>									
 								</div>

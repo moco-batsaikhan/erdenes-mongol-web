@@ -9,7 +9,7 @@ import AboutImage from '@/public/img/about.png'
 import AboutImage2 from '@/public/img/about-2.png'
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import CounterSection from '@/app/components/counter-up/counterUp'
-import AboutBox from '@/app/components/about-box/aboutBox'
+import Loader from '@/app/components/Loader/Loader';
 
 
 export default async function About({
@@ -19,8 +19,20 @@ export default async function About({
 }) {
   const { page } = await getDictionary(lang)
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/about-us/about-company`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/about-us/about-company?lang=${lang}`);
   const data: any = res.data.data;
+
+  if (!data) {
+    return (
+        <div className="page-wrapper">
+            <div className="row">
+                <div className="col-md-12">
+                    <Loader/>;
+                </div>
+            </div>
+        </div>
+    )
+  }
 
   return (
     <>
@@ -37,7 +49,7 @@ export default async function About({
                                             <div className="about-wrap-details">
                                                 <div className="text-center">
                                                     <div className="about-img">
-                                                        <Image src={AboutImage} className="ct-br-img" alt="about-img"/>
+                                                        <img src={data.imageUrl} className="ct-br-img" alt="about-img"/>
                                                     </div>
                                                 </div>
                                             </div>
@@ -51,7 +63,7 @@ export default async function About({
                                 <div className="col-lg-6">
                                     <div className="title-wrap margin-bottom-25">
                                         <div className="section-title">
-                                            <span className="sub-title theme-color text-uppercase">About Us</span>
+                                            <span className="sub-title theme-color text-uppercase">{page.about.title}</span>
                                             <h2 className="section-title margin-top-5">We are Taking Small Steps to Make Earth Better Planet</h2>
                                             <span className="border-bottom"></span>
                                         </div>
@@ -66,21 +78,69 @@ export default async function About({
                             </div>
                         </div>
                     </section>
-              <CounterSection/>
+              <CounterSection item={data} />
                     <section id="feature-section" className="feature-section pad-top-50">
                         <div className="container">
                             <div className="row">
                                 <div className="col-lg-4">
-                                    <AboutBox/>
+                                    <div className="feature-box-wrap about-box relative">
+                                        <div className="feature-box-details">
+                                            <div className="feature-icon margin-bottom-25">
+                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                            </div>
+                                            <div className="feature-content">
+                                                <div className="feature-title relative margin-bottom-10">
+                                                    <h4>{page.about.purpose}</h4>
+                                                </div>
+                                                <p className="mb-0">{data.purpose}</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div className="col-lg-4">
-									<AboutBox/>
+                                    <div className="feature-box-wrap about-box relative">
+                                        <div className="feature-box-details">
+                                            <div className="feature-icon margin-bottom-25">
+                                                <span className="ti-eye b-radius-50 d-block"></span>
+                                            </div>
+                                            <div className="feature-content">
+                                                <div className="feature-title relative margin-bottom-10">
+                                                    <h4>{page.about.vision}</h4>
+                                                </div>
+                                                <p className="mb-0">{data.vision}</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                                 <div className="col-lg-4">
-                                    <AboutBox/>
+                                    <div className="feature-box-wrap about-box relative">
+                                        <div className="feature-box-details">
+                                            <div className="feature-icon margin-bottom-25">
+                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                            </div>
+                                            <div className="feature-content">
+                                                <div className="feature-title relative margin-bottom-10">
+                                                    <h4>{page.about.slogan}</h4>
+                                                </div>
+                                                <p className="mb-0">{data.slogan}</p>
+                                            </div>
+                                        </div>
+                                    </div>
 								</div>
                                 <div className="col-lg-12">
-                                    <AboutBox/>
+                                    <div className="feature-box-wrap about-box relative">
+                                        <div className="feature-box-details">
+                                            <div className="feature-icon margin-bottom-25">
+                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                            </div>
+                                            <div className="feature-content">
+                                                <div className="feature-title relative margin-bottom-10">
+                                                    <h4>{page.about.principles}</h4>
+                                                </div>
+                                                <p className="mb-0">{data.principles}</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
