@@ -20,6 +20,7 @@ export default async function About({
   const { page } = await getDictionary(lang)
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/about-us/about-company?lang=${lang}`);
+  console.log(res.data)
   const data: any = res.data.data;
 
   if (!data) {
