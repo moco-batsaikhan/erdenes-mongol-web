@@ -74,7 +74,7 @@
   01. Global Style 
 *************************************/
 
-@import url('https://fonts.googleapis.com/css?family=Poppins:700,600,500,400|Open+Sans:800,700,600,400|Roboto:400|Great+Vibes:400|Barlow+Condensed:300|Damion:400|Dancing Script:400');
+@import url('https://fonts.googleapis.com/css?family=Roboto:700,600,500,400|Open+Sans:800,700,600,400|Roboto:400|Great+Vibes:400|Barlow+Condensed:300|Damion:400|Dancing Script:400');
 
 
 
@@ -110,7 +110,7 @@ input,
 button,
 select,
 textarea {
-  font-family: 'Poppins';
+  font-family: 'Roboto';
 }
 select{
   width: 100%;
@@ -223,7 +223,7 @@ iframe {
 /* Heading */
 h1, h2, h3, h4, h5, h6 {
 	font-weight: 700;
-	font-family: "Poppins";
+	font-family: "Roboto";
 	color: #252525;
 }
 h1 {
@@ -634,7 +634,7 @@ ul.nav.navbar-main > li:last-child > a {
 .header-address {
     font-size: 15px;
     font-weight: 400;
-    font-family: 'Poppins';
+    font-family: 'Roboto';
 }
 .header-address span {
     padding-right: 8px;
@@ -1712,7 +1712,7 @@ section.h-100 {
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
     height: 50px;
-    font-family: "Poppins";
+    font-family: "Roboto";
     font-weight: 400;
     margin-bottom: 13px;
     padding: 0 15px;
@@ -1889,7 +1889,7 @@ ul.nav.navbar-main > li > a {
 ul.nav.navbar-main > li > a {
     color: #000000;
     display: block;
-    font-family: Poppins;
+    font-family: Roboto;
     font-weight: 600;
     font-size: 14px;
 	letter-spacing: 1px;
@@ -1901,7 +1901,7 @@ ul.nav.navbar-main > li > a.full-view-switch {
 }
 /* Dropdown Menu */
 .dropdown-menu {
-	font-family: Poppins;
+	font-family: Roboto;
     border-radius: 0 0 5px 5px;
     -moz-border-radius: 0 0 5px 5px;
     -webkit-border-radius: 0 0 5px 5px;
@@ -6012,7 +6012,7 @@ span.form-bg {
     font-weight: 600;
     position: relative;
     padding-top: 15px;
-    font-family: poppins;
+    font-family: Roboto;
 }
 .events-style-1 .events-item .read-more a,
 .events-style-2 .events-details .read-more a,
@@ -8194,7 +8194,7 @@ rs-slide .wpcf7 input[type=submit] {
 .offer-title-wrap p, .code-text p,
 .wish-text p {
     color: #777777;
-    font-family: "Poppins", Sans-serif;
+    font-family: "Roboto", Sans-serif;
     font-size: 18px;
 }
 .wish-text p {

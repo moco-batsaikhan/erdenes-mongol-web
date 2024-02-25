@@ -60,7 +60,7 @@ letter-spacing: 0em;
     font-weight: 600;
     position: relative;
     padding-top: 15px;
-    font-family: poppins;
+    font-family: "Roboto";
 }
 .contacts{
     display: flex;

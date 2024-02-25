@@ -22,7 +22,7 @@ export default async function SectionNews({
 }) {
     const { page } = await getDictionary(lang)
 
-    const res = await axios.get(`${process.env.BACKEND_URL}/api/newsDetail/${newsId}`);
+    const res = await axios.get(`${process.env.BACKEND_URL}/api/newsDetail/${newsId}?lang=${lang}`);
 
     const item: any = res.data.news;
 

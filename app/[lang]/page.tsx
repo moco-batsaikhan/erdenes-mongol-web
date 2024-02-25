@@ -13,6 +13,7 @@ import SubCompany from "../components/sub_company/sub_company";
 import { getDictionary } from "@/lib/dictionary";
 import Projects from "../components/Projects/projects";
 import Banner from "../components/banner";
+import HomeProjects from "../components/home/projects/projects";
 
 function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
   switch (code) {
@@ -51,7 +52,8 @@ export default async function Home({ params }: { params: { lang: Locale } }) {
   return (
     <div>
       <Banner lang={params.lang} />
-      <section className="py-24">
+      <HomeProjects page={page} button={buttons} lang={params.lang} baseURL={process.env.BACKEND_URL}></HomeProjects>
+      <section className="mt-2 pt-0">
         {
           <div>
             {data && data.length > 0 ? (
