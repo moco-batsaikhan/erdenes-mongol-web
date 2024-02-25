@@ -72,11 +72,11 @@ export default function Footer({ lang, baseURL }: { lang: Locale, baseURL: strin
                             <Link
                               href={
                                 item.clickType == "LINK"
-                                  ? item.link
+                                  ? `/${lang}${item.link}`
                                   : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined 
-                                    ? `/news/section-sidebar/${item.newsTypeId}`
+                                    ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
                                     : item.clickType == "REDIRECT"
-                                      ? `/news/section/${item.newsId}`
+                                      ? `/${lang}/news/section/${item.newsId}`
                                       : ""
                               }
                             >
@@ -120,7 +120,7 @@ export default function Footer({ lang, baseURL }: { lang: Locale, baseURL: strin
                             <ul className="footer-bottom-items float-left">
                                 <li className="nav-item">
                                     <div className="nav-item-inner">
-                                        Copyrights  © 2022 <a href="index.html">Erdebnes Mongol</a>. Designed by <a href="http://zozothemes.com/">Zozothemes</a><span className="heart-color">♥</span>
+                                        Copyrights  © 2022 <a href="#">Erdebnes Mongol</a>. Designed by <a href="http://zozothemes.com/">Zozothemes</a><span className="heart-color">♥</span>
                                     </div>
                                 </li>
                             </ul>

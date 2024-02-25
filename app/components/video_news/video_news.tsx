@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import axios from "axios";
+import Loader from "../Loader/Loader";
 
 interface videNewsItem {
   id: number;
@@ -35,6 +36,17 @@ const VideoNews = ({
     fetchData();
   }, [baseURL]);
 
+  if (!data) {
+    return (
+      <div className="page-wrapper">
+        <div className="row">
+          <div className="col-md-12">
+            <Loader />;
+          </div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="mt-5">
       <div className="container">

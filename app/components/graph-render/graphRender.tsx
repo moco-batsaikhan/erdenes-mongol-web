@@ -1,5 +1,4 @@
 'use client'
-
 import React, { useEffect, useState } from 'react';
 import DemoOrganizationGraph from '@/app/components/graph/organizationGraph';
 import { FlowAnalysisGraph } from '@ant-design/graphs';
@@ -12,43 +11,43 @@ import DemoGaugeGraph from '@/app/components/graph/caugeGraph';
 import DemoTreemapGraph from '@/app/components/graph/treeMapGraph';
 
 interface GraphRendererProps {
-    graphType: string;
-    graphData: any;
+  graphType: string;
+  graphData: any;
 }
 
 const GraphRenderer: React.FC<GraphRendererProps> = ({ graphType, graphData }) => {
-  const [data, setData] = useState<any>(null);
+  // const [data, setData] = useState<any>(null);
 
-  useEffect(() => {
-    switch (graphType) {
-      case 'DemoOrganizationGraph':
-        // setData(data);
-        break;
-      case 'DemoFlowAnalysisGraph':
-        // setData(data);
-        break;
-      default:
-        break;
-    }
-  }, [graphType]);
+  // useEffect(() => {
+  //   switch (graphType) {
+  //     case 'DemoOrganizationGraph':
+  //       // setData(data);
+  //       break;
+  //     case 'DemoFlowAnalysisGraph':
+  //       // setData(data);
+  //       break;
+  //     default:
+  //       break;
+  //   }
+  // }, [graphType]);
 
   switch (graphType) {
-    case 'OrganizationGraph':
-      return <DemoOrganizationGraph data={graphData} />;
-    case 'FlowAnalysisGraph':
-      return <DemoFlowAnalysisGraph data={graphData} />;
     case 'LineGraph':
       return <DemoLineGraph data={graphData} />;
+    // case 'OrganizationGraph':
+    //   return <DemoOrganizationGraph  />;
+    // case 'FlowAnalysisGraph':
+    //   return <DemoFlowAnalysisGraph />;
     case 'ColumnGraph':
       return <DemoColumnGraph data={graphData} />;
     case 'DonutGraph':
-      return <DemoPie  data={graphData}/>;
+      return <DemoPie data={graphData} />;
     case 'DemoDualAxesGraph':
       return <DemoDualAxesGraph data={graphData} />;
     case 'CaugeGraph':
-      return <DemoGaugeGraph  />;
+      return <DemoGaugeGraph />;
     case 'DemoTreemapGraph':
-      return <DemoTreemapGraph  />;
+      return <DemoTreemapGraph />;
     default:
       return null;
   }

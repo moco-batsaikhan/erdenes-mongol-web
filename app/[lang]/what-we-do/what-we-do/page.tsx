@@ -14,7 +14,7 @@ export default async function AboutWhat({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang}  title={page.about.title} />
+          <TitleBanner lang={lang} title={page.about.title} />
           <div className="content-inner">
             <section
               id="section-about"
@@ -68,7 +68,7 @@ export default async function AboutWhat({
                                     <div className="sermon-title">
                                       <h4 className="margin-bottom-10">
                                         <a
-                                          href="sermon-details.html"
+                                          href="#"
                                           className="sermon-name"
                                         >
                                           ЛОЖИСТИК
@@ -92,7 +92,7 @@ export default async function AboutWhat({
                                     <div className="sermon-link">
                                       <a
                                         target="_blank"
-                                        href="/what-we-do/logistic"
+                                        href={`/${lang}/what-we-do/logistic`}
                                         className="link theme-color"
                                       >
                                         Read More
@@ -123,7 +123,7 @@ export default async function AboutWhat({
                                     <div className="sermon-title">
                                       <h4 className="margin-bottom-10">
                                         <a
-                                          href="sermon-details.html"
+                                          href="#"
                                           className="sermon-name"
                                         >
                                           ЛОЖИСТИК
@@ -147,7 +147,7 @@ export default async function AboutWhat({
                                     <div className="sermon-link">
                                       <a
                                         target="_blank"
-                                        href="sermon-details.html"
+                                        href="#"
                                         className="link theme-color"
                                       >
                                         Read More

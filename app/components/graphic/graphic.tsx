@@ -1,9 +1,10 @@
+"use client"
 import "./graphic.css";
 import { Locale } from "@/i18n.config";
-import { getDictionary } from "@/lib/dictionary";
 import axios from "axios";
 import Loader from "../Loader/Loader";
 import GraphRenderer from "../graph-render/graphRender";
+import { useEffect, useState } from "react";
 
 interface graphItem {
   id: number;
@@ -12,21 +13,32 @@ interface graphItem {
   json: any;
 }
 
-const Graphic = async ({ lang, baseURL }: { lang: Locale, baseURL: string | undefined; }) => {
-  const { page } = await getDictionary(lang);
+const Graphic = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL: string | undefined; }) => {
+  const [data, setData] = useState<graphItem | null>(null);
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/home/graph?lang=${lang}`);
-  const data: any = res.data.data;
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `${baseURL}/api/home/graph?lang=${lang}`
+      );
+      setData(response.data.data);
+
+    };
+
+    fetchData();
+  }, [lang, baseURL]);
+
 
   if (!data) {
     return (
-        <div className="page-wrapper">
-            <div className="row">
-                <div className="col-md-12">
-                    <Loader/>;
-                </div>
-            </div>
+      <div className="page-wrapper">
+        <div className="row">
+          <div className="col-md-12">
+            <Loader />;
+          </div>
         </div>
+      </div>
     )
   }
 
@@ -61,7 +73,7 @@ const Graphic = async ({ lang, baseURL }: { lang: Locale, baseURL: string | unde
               </div>
             </div>
             <div className="col-xl-6 px-3 ps-xl-0">
-            <GraphRenderer graphType={data.graphType} graphData={data.json}/>
+              <GraphRenderer graphType={data.graphType} graphData={data.json} />
             </div>
           </div>
         </div>

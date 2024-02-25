@@ -1,13 +1,15 @@
 import React from 'react';
 import Link from 'next/link';
 import './style.css'
+import { Locale } from '@/i18n.config';
 
 interface PaginationProps {
   currentPage: number;
   totalPages: number;
+  lang: Locale
 }
 
-const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
+const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, lang }) => {
   const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
 
   return (
@@ -16,18 +18,18 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages }) => {
         <ul className="nav pagination post-pagination justify-content-center test-pagination">
           {pages.map((page) => (
             <li key={page} className={currentPage === page ? 'nav-item active' : 'nav-item'}>
-              <Link href={`/?page=${page}`}>
+              <Link href={`/${lang}/?page=${page}`}>
                 {page}
               </Link>
             </li>
           ))}
           <li className="nav-item">
-            <Link href={`/?page=${currentPage + 1}`} className="next-page" title="Next">
+            <Link href={`/${lang}/?page=${currentPage + 1}`} className="next-page" title="Next">
               Next
             </Link>
           </li>
           <li className="nav-item">
-            <Link href={`/?page=${totalPages}`} className="last-page" title="Last">
+            <Link href={`/${lang}/?page=${totalPages}`} className="last-page" title="Last">
               Last
             </Link>
           </li>

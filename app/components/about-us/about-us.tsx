@@ -6,7 +6,7 @@ import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 
 const AboutUs = async ({ lang }: { lang: Locale }) => {
-  const { page,buttons } = await getDictionary(lang);
+  const { page, buttons } = await getDictionary(lang);
   return (
     <div className="mb-5 container">
       <div className="row">
@@ -76,7 +76,7 @@ const AboutUs = async ({ lang }: { lang: Locale }) => {
           <div className="button-section margin-top-35">
             <a
               className="btn btn-default about-btn"
-              href="/about/about-company"
+              href={`/${lang}/about/about-company`}
               title="Learn More"
             >
               {buttons.more}

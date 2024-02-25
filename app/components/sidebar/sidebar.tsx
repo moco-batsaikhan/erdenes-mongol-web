@@ -9,7 +9,6 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ data, onItemClick }) => {
   const handleItemClick = (item: any) => {
-    console.log("item.detail", item)
     onItemClick(item); 
   };
 

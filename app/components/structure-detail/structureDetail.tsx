@@ -21,7 +21,7 @@ const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) =>  {
                             </div>
                             <div className="media-body align-self-center col-md-7">
                                 <div className="event-content">
-                                    <div className="event-title"><h5><a href="event-details.html">Хаяг</a></h5>
+                                    <div className="event-title"><h5><a href="#">Хаяг</a></h5>
                                     <span className="company-locate">{detail.address}</span>
                                     </div>
                                     <div className="contacts">

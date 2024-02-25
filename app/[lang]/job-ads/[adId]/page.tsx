@@ -44,10 +44,10 @@ export default async function JobAdsNews({
                                                         <div className="col-md-6">
                                                             <ul className="sermon-tool-list text-right">
                                                                 <li>
-                                                                    <a href="images/sermons/sample-audio.mp3" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>
+                                                                    <a href="#" className="sermon-audio-link"  download><i className="ti-facebook"></i></a>
                                                                 </li>
                                                                 <li>
-                                                                    <a href="images/sermons/sample-pdf.pdf" className="sermon-pdf-link" title="PDF" download><i className="ti-twitter"></i></a>
+                                                                    <a href="#" className="sermon-pdf-link"  download><i className="ti-twitter"></i></a>
                                                                 </li>
                                                             </ul>
                                                         </div>

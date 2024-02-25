@@ -10,9 +10,9 @@ import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
 
 export default async function Section({
-  params: {lang , newsTypeId}
+  params: { lang, newsTypeId }
 }: {
-  params: {  lang: Locale, newsTypeId: string }
+  params: { lang: Locale, newsTypeId: string }
 }) {
   const { page } = await getDictionary(lang)
 
@@ -21,56 +21,56 @@ export default async function Section({
 
   if (!data) {
     return (
-        <div className="page-wrapper">
-            <div className="row">
-                <div className="col-md-12">
-                    <Loader/>;
-                </div>
-            </div>
+      <div className="page-wrapper">
+        <div className="row">
+          <div className="col-md-12">
+            <Loader />;
+          </div>
         </div>
+      </div>
     )
   }
-  
+
 
   return (
     <>
-     <div className="page-wrapper">
+      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang}  title={page.about.title}/>
-            <div className="content-inner">
+          <TitleBanner lang={lang} title={page.about.title} />
+          <div className="content-inner">
             <div className="content-wrapper pad-none">
-                <div className="content-inner">					
-					<section id="blog-section" className="blog-section pad-bottom-70">                    
-                        <div className="container">
-							<div className="blog-main-wrap blog-grid masonry-grid-default">
-								<div className="row">									
-                                    
-									<div className="col-lg-12">
-										<div className="row">
-                    {data.map((item: any, index: Key | null | undefined) => (
-											<div className="col-md-4" key={index}>
-												<div className="isotope-grid zoom-gallery" data-gutter="30">
-													<NewsBox item={{
-                                  createdAt: `${item.createdDate}`,
-                                  mnTitle: `${item.title}`,
-                                  id: `${item.id}`,
-                                  mnHeadline: `${item.headLine}`,
-                                  image: `${item.imageUrl}`
-                                }}/>
-												</div>
-											</div>	
-                      ))}
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-                    </section>
-                </div>
+              <div className="content-inner">
+                <section id="blog-section" className="blog-section pad-bottom-70">
+                  <div className="container">
+                    <div className="blog-main-wrap blog-grid masonry-grid-default">
+                      <div className="row">
+
+                        <div className="col-lg-12">
+                          <div className="row">
+                            {data.map((item: any, index: Key | null | undefined) => (
+                              <div className="col-md-4" key={index}>
+                                <div className="isotope-grid zoom-gallery" data-gutter="30">
+                                  <NewsBox item={{
+                                    createdAt: `${item.createdDate}`,
+                                    mnTitle: `${item.title}`,
+                                    id: `${item.id}`,
+                                    mnHeadline: `${item.headLine}`,
+                                    image: `${item.imageUrl}`
+                                  }} lang={lang} />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
-            </div>		
+          </div>
         </div>
-    </div>
+      </div>
     </>
   )
 }

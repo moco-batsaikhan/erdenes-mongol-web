@@ -5,8 +5,9 @@ import "./job_ads.css";
 import jobAdsImage from "@/public/img/jobads.png";
 import jobAdsContactImage from "@/public/img/jobadsContact.png";
 import jobAdsContactImageBack from "@/public/img/jobadsContactback.png";
+import { Locale } from "@/i18n.config";
 
-const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
+const JobAds = ({ page, buttons, lang }: { page: any; buttons: any, lang: Locale }) => {
   return (
     <div className="mt-5">
       <section
@@ -29,7 +30,7 @@ const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
                       backgroundImage: `url(${jobAdsContactImage.src})`,
                       backgroundSize: "cover",
                       backgroundRepeat: "no-repeat",
-                      backgroundColor:"transparent"
+                      backgroundColor: "transparent"
                     }}
                   >
                     <div className="flip-box-icon margin-bottom-40">
@@ -98,7 +99,7 @@ const JobAds = ({ page,buttons }: { page: any; buttons: any }) => {
                   </div>
                 </div>
                 <div className="button-section margin-top-25">
-                  <Link className="btn btn-default ads-button" href="/job-ads" title="Learn More">
+                  <Link className="btn btn-default ads-button" href={`/${lang}/job-ads`} title="Learn More">
                     {buttons.more}
                   </Link>
                 </div>
