@@ -13,43 +13,39 @@ import DemoTreemapGraph from '@/app/components/graph/treeMapGraph';
 
 interface GraphRendererProps {
     graphType: string;
+    graphData: any;
 }
 
-const GraphRenderer: React.FC<GraphRendererProps> = ({ graphType }) => {
+const GraphRenderer: React.FC<GraphRendererProps> = ({ graphType, graphData }) => {
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
-    // Fetch or prepare data based on graphType
     switch (graphType) {
       case 'DemoOrganizationGraph':
-        // Example: Fetch data for DemoOrganizationGraph
         // setData(data);
         break;
       case 'DemoFlowAnalysisGraph':
-        // Example: Fetch data for DemoFlowAnalysisGraph
         // setData(data);
         break;
-      // Add cases for other content types as needed
       default:
         break;
     }
-  }, [graphType]); // Re-run effect if graphType changes
+  }, [graphType]);
 
-  // Render component based on graphType and data
   switch (graphType) {
-    case 'DemoOrganizationGraph':
-      return <DemoOrganizationGraph  />;
-    case 'DemoFlowAnalysisGraph':
-      return <DemoFlowAnalysisGraph  />;
-    case 'DemoLineGraph':
-      return <DemoLineGraph  />;
-    case 'DemoColumnGraph':
-      return <DemoColumnGraph  />;
-    case 'DemoPie':
-      return <DemoPie  />;
+    case 'OrganizationGraph':
+      return <DemoOrganizationGraph data={graphData} />;
+    case 'FlowAnalysisGraph':
+      return <DemoFlowAnalysisGraph data={graphData} />;
+    case 'LineGraph':
+      return <DemoLineGraph data={graphData} />;
+    case 'ColumnGraph':
+      return <DemoColumnGraph data={graphData} />;
+    case 'DonutGraph':
+      return <DemoPie  data={graphData}/>;
     case 'DemoDualAxesGraph':
-      return <DemoDualAxesGraph  />;
-    case 'DemoGaugeGraph':
+      return <DemoDualAxesGraph data={graphData} />;
+    case 'CaugeGraph':
       return <DemoGaugeGraph  />;
     case 'DemoTreemapGraph':
       return <DemoTreemapGraph  />;

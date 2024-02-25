@@ -11,7 +11,7 @@ export default function TitleBanner({
   return (
     <>
       <div className="page-title-wrap typo-white">
-        <div className="page-title-wrap-inner section-bg-img">
+        <div className="page-title-wrap-inner ">
           <div className="container">
             <div className="row text-center">
               <div className="col-md-12">

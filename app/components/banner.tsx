@@ -43,7 +43,7 @@ export default async function Banner({ lang }: { lang: Locale }) {
             </div>
             <p className="text-left">
               {data.news ? (
-                <a href="#" className="btn btn-primary btn-large mr-auto">
+                <a href="#" className="btn  btn-large mr-auto">
                   {buttons.more}
                 </a>
               ) : (

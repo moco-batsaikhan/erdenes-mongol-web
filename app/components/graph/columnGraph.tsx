@@ -2,21 +2,25 @@
 import React, { useState, useEffect } from 'react';
 import { Column } from '@ant-design/plots';
 
-const DemoColumnGraph: React.FC = () => {
-  const [data, setData] = useState<any[]>([]);
+interface GraphRendererProps {
+  data: any;
+}
 
-  useEffect(() => {
-    asyncFetch();
-  }, []);
+const DemoColumnGraph: React.FC<GraphRendererProps> =({data}) => {
+  // const [data, setData] = useState<any[]>([]);
 
-  const asyncFetch = () => {
-    fetch('https://gw.alipayobjects.com/os/antfincdn/PC3daFYjNw/column-data.json')
-      .then((response) => response.json())
-      .then((json) => setData(json))
-      .catch((error) => {
-        console.log('fetch data failed', error);
-      });
-  };
+  // useEffect(() => {
+  //   asyncFetch();
+  // }, []);
+
+  // const asyncFetch = () => {
+  //   fetch('https://gw.alipayobjects.com/os/antfincdn/PC3daFYjNw/column-data.json')
+  //     .then((response) => response.json())
+  //     .then((json) => setData(json))
+  //     .catch((error) => {
+  //       console.log('fetch data failed', error);
+  //     });
+  // };
 
   const config = {
     data,

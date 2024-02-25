@@ -4,6 +4,7 @@ import "./style.css";
 import React, { Key } from "react";
 import axios from "axios";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
+import Loader from "@/app/components/Loader/Loader";
 
 export default async function AboutTeam({
   params: { lang },
@@ -33,52 +34,48 @@ export default async function AboutTeam({
                     <div className="col-md-12">
                       <div className="team-main-wrapper team-grid team-style-1">
                         <div className="row">
-                          {data.map(
-                            (item: any, index: Key | null | undefined) => (
-                              <div key={index} className="col-md-4">
-                                <div className="team-inner mb-5">
-                                  <div className="team-thumb mb-0 relative">
-                                    <div className="team-overlay"></div>
-                                    {/* <Image
-															src={item.image}
-															className="img-fluid thumb w-100"
-															width="480" height="485" alt="team-img"
-															/> */}
-                                    <img
-                                      src="images/team/team-6.jpg"
-                                      className="img-fluid thumb w-100"
-                                      width="480"
-                                      height="485"
-                                      alt="team-img"
-                                    />
-                                    <div className="team-overlay-details top-left-overlay typo-white text-center">
-                                      <div className="social-icons">
-                                        <a href="#">
-                                          <span className="ti-facebook"></span>
-                                        </a>
-                                        <a href="#">
-                                          <span className="ti-twitter"></span>
-                                        </a>
-                                        <a href="#">
-                                          <span className="ti-instagram"></span>
-                                        </a>
-                                        <a href="#">
-                                          <span className="ti-linkedin"></span>
-                                        </a>
+                        {data ? (
+                            data.map(
+                              (item: any, index: Key | null | undefined) => (
+                                <div key={index} className="col-md-4">
+                                  <div className="team-inner mb-5">
+                                    <div className="team-thumb mb-0 relative">
+                                      <div className="team-overlay"></div>
+                                      <img
+                                        src={item.image}
+                                        className="img-fluid thumb w-100"
+                                        width="480"
+                                        height="485"
+                                        alt="team-img"
+                                      />
+                                      <div className="team-overlay-details top-left-overlay typo-white text-center">
+                                        <div className="social-icons">
+                                          <a href="#">
+                                            <span className="ti-facebook"></span>
+                                          </a>
+                                          <a href="#">
+                                            <span className="ti-twitter"></span>
+                                          </a>
+                                          <a href="#">
+                                            <span className="ti-email"></span>
+                                          </a>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="about-team-details pad-20">
+                                      <div className="team-name">
+                                        <h3 className="mb-0">{item.name}</h3>
+                                      </div>
+                                      <div className="team-designation">
+                                        <p className="mb-0">{item.division}</p>
                                       </div>
                                     </div>
                                   </div>
-                                  <div className="about-team-details pad-20">
-                                    <div className="team-name">
-                                      <h3 className="mb-0">{item.name}</h3>
-                                    </div>
-                                    <div className="team-designation">
-                                      <p className="mb-0">{item.division}</p>
-                                    </div>
-                                  </div>
                                 </div>
-                              </div>
+                              )
                             )
+                          ) : (
+                            <Loader/>
                           )}
                         </div>
                       </div>

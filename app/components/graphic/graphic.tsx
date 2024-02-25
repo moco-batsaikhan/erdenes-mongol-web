@@ -1,10 +1,35 @@
-import React, { useEffect, useState } from "react";
 import "./graphic.css";
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
+import axios from "axios";
+import Loader from "../Loader/Loader";
+import GraphRenderer from "../graph-render/graphRender";
 
-const Graphic = async ({ lang }: { lang: Locale }) => {
+interface graphItem {
+  id: number;
+  description: string;
+  graphType: string;
+  json: any;
+}
+
+const Graphic = async ({ lang, baseURL }: { lang: Locale, baseURL: string | undefined; }) => {
   const { page } = await getDictionary(lang);
+
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/home/graph?lang=${lang}`);
+  const data: any = res.data.data;
+
+  if (!data) {
+    return (
+        <div className="page-wrapper">
+            <div className="row">
+                <div className="col-md-12">
+                    <Loader/>;
+                </div>
+            </div>
+        </div>
+    )
+  }
+
   return (
     <div className="mb-5" style={{ backgroundColor: "#F9F9FB" }}>
       <div className="container">
@@ -26,7 +51,7 @@ const Graphic = async ({ lang }: { lang: Locale }) => {
                         </div>
                         <div className="pad-top-15">
                           <p className="margin-bottom-20 text-left">
-                            {page.home.graphic.description}
+                            {data.description}
                           </p>
                         </div>
                       </div>
@@ -35,7 +60,9 @@ const Graphic = async ({ lang }: { lang: Locale }) => {
                 </div>
               </div>
             </div>
-            <div className="col-xl-6 px-3 ps-xl-0">graphic haragdana</div>
+            <div className="col-xl-6 px-3 ps-xl-0">
+            <GraphRenderer graphType={data.graphType} graphData={data.json}/>
+            </div>
           </div>
         </div>
       </div>

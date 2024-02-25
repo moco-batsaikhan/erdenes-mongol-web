@@ -17,7 +17,7 @@ import Banner from "../components/banner";
 function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
   switch (code) {
     case "GRAPHIC":
-      return <Graphic lang={lang} />;
+      return <Graphic lang={lang} baseURL={process.env.BACKEND_URL} />;
     case "ABOUT_US":
       return <AboutUs lang={lang} />;
     case "SLOGAN":

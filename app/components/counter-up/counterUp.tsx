@@ -3,7 +3,14 @@
 import React from 'react';
 import CountUp from 'react-countup';
 
-const CounterSection: React.FC = () => {
+interface AboutProps {
+  item:{
+    firstNumber: number;
+  secondNumber: number
+  }
+}
+
+const CounterSection: React.FC<AboutProps> = ({item}) => {
 
   return (
     <section id="counter-section" className="counter-section pad-top-60 pad-bottom-20 bg-rc custom-br section-bg-img">                   
@@ -28,7 +35,7 @@ const CounterSection: React.FC = () => {
                   <div className="counter-value">
                     <h2 className="theme-color">
                       <span className="counter-suffix">+ 
-                      <CountUp end={500} duration={2} />
+                      <CountUp end={item.firstNumber} duration={2} />
                       
                       </span>
                     </h2>
@@ -45,7 +52,7 @@ const CounterSection: React.FC = () => {
                   <div className="counter-value">
                     <h2 className="theme-color">
                       <span className="counter-suffix">+
-                      <CountUp end={1588} duration={2} />
+                      <CountUp end={item.secondNumber} duration={2} />
                       </span>
                     </h2>
                   </div>

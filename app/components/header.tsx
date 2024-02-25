@@ -37,6 +37,7 @@ export default function Header({
         `${baseURL}/api/menu/header?lang=${lang}`
       );
       setData(response.data.data);
+
     };
 
     fetchData();
@@ -77,44 +78,31 @@ export default function Header({
                     </ul>
                     {data ? (
                       <ul className="nav navbar-items pull-right space-x-5 text-white">
-                        {data.map(
-                          (item: any, index: Key | null | undefined) => (
-                            <li
-                              key={index}
-                              className={
-                                "dropdown " +
-                                (item.clickType == "DROPDOWN"
-                                  ? "dropdown-sub"
-                                  : "")
-                              }
-                              style={{}}
-                            >
-                              <Link
-                                style={
-                                  whitePaths.includes(pathname)
-                                    ? { color: "white" }
-                                    : { color: "black" }
-                                }
-                                href={
-                                  item.clickType == "LINK"
-                                    ? item.link
-                                    : item.clickType == "THUMBNAIL"
-                                    ? `/news/section-sidebar?newsTypeId=${item.newsTypeId}`
+                        {data.map((item: any, index: Key | null | undefined) => (
+                          <li key={index} className={'dropdown ' + (item.clickType == "DROPDOWN" ? 'dropdown-sub' : '')} style={{}}>
+                            <Link
+                              style={whitePaths.includes(pathname) ? { color: 'white' } : { color: 'black' }}
+                              href={
+                                item.clickType == "LINK"
+                                  ? item.link
+                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined 
+                                    ? `/news/section-sidebar/${item.newsTypeId}`
                                     : item.clickType == "REDIRECT"
-                                    ? `/news/section?newsId=${item.newsId}`
-                                    : ""
-                                }
-                              >
-                                {item.name}
-                              </Link>
-                              {item.clickType == "DROPDOWN" ? (
-                                <ul className="dropdown-menu">
-                                  <SubMenu lang={lang} id={item.id} baseURL={baseURL}></SubMenu>
-                                </ul>
-                              ) : null}
-                            </li>
-                          )
-                        )}
+                                      ? `/news/section/${item.newsId}`
+                                      : ""
+                              }
+                            >
+                              {item.name}
+                            </Link>
+                            {item.clickType == "DROPDOWN" ? (
+                              <ul className="dropdown-menu">
+                                <SubMenu lang={lang} id={item.id} baseURL={baseURL}></SubMenu>
+                              </ul>
+                            ) : null}
+                          </li>
+                        ))
+                        }
+
                       </ul>
                     ) : (
                       <p className="text-dark"></p>

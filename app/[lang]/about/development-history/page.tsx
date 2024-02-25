@@ -10,28 +10,31 @@ export default async function DevelopmentHistory({
   }: {
     params: { lang: Locale }
   }) {
-    const { page } = await getDictionary(lang)
+  const { page } = await getDictionary(lang)
+  const baseURl = process.env.BACKEND_URL;
+
+
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-        <TitleBanner lang={lang}  title={page['about-team'].title}/>
+        <TitleBanner lang={lang}  title={page['development-history'].title}/>
 
-        <div className="content-wrapper pad-none">
-				<div className="content-inner">
-					<section id="team-section" className="team-section pad-top-120 pad-bottom-70">
-						<h2 className="screen-reader-text">Team</h2>
-						<div className="container">
-							<div className="row">
-								<div className="col-md-12">
-                  <div className='center'>
-                    <History />
+          <div className="content-wrapper pad-none">
+            <div className="content-inner">
+              <section id="team-section" className="team-section pad-top-120 pad-bottom-70">
+                <h2 className="screen-reader-text">Team</h2>
+                <div className="container">
+                  <div className="row">
+                    <div className="col-md-12">
+                      <div className='center'>
+                        <History baseURL={baseURl}/>
+                      </div>
+                    </div>
                   </div>
-								</div>
-							</div>
-						</div>
-					</section>
-				</div>
-			</div>
+                </div>
+              </section>
+            </div>
+          </div>
         </div>
     </div>
   );
