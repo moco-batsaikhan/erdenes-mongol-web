@@ -51,7 +51,7 @@ const News = ({
       <div className="page-wrapper">
         <div className="row">
           <div className="col-md-12">
-            <Loader />;
+            <Loader />
           </div>
         </div>
       </div>

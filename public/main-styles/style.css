@@ -80,7 +80,6 @@
 
 
 body {
-	font-family: 'Open Sans';
 	-webkit-font-smoothing: antialiased;
 	overflow-x: hidden;
 	font-size: 15px;
@@ -4148,7 +4147,6 @@ span.feature-count {
 }
 .styled-text {
     color: #8d9297;
-    font-family: "Damion", Sans-serif;
     font-size: 25px;
     font-weight: 400;
     text-decoration: none;
@@ -7757,7 +7755,6 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 
 .dancing-text {
     color: #ffffff;
-    font-family: "Dancing Script", Sans-serif;
     font-size: 25px;
     text-decoration: none;
     line-height: 34px;
@@ -8018,7 +8015,6 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 .form-title {
     font-size: 1.2em;
     font-weight: 700;
-    font-family: 'Open Sans';
 	margin-bottom: 14px;
 }
 .donation-fields label input {
@@ -8099,7 +8095,6 @@ padding-bottom: 20px;
 }
 .quoted-text p {
     color: #00162F;
-    font-family: "Barlow Condensed", Sans-serif;
     font-weight: 300;
     font-style: italic;
     font-size: 30px;
@@ -8184,7 +8179,6 @@ rs-slide .wpcf7 input[type=submit] {
     color: #444;
 }
 .offer-title-wrap .offer-title {
-    font-family: "Great Vibes", Sans-serif;
     font-size: 90px;
     font-weight: 300;
 }

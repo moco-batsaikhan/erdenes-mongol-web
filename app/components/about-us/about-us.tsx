@@ -3,10 +3,8 @@ import Image from "next/image";
 import AboutImage from "@/public/img/about.png";
 import "./about-us.css";
 import { Locale } from "@/i18n.config";
-import { getDictionary } from "@/lib/dictionary";
 
-const AboutUs = async ({ lang }: { lang: Locale }) => {
-  const { page, buttons } = await getDictionary(lang);
+const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, buttons:any }) => {
   return (
     <div className="mb-5 mt-2 container">
       <div className="row">

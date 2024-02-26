@@ -70,7 +70,6 @@ letter-spacing: 0em;
     width: 50%;
 }
 .contact-wrap>p{
-font-family: GIP;
 font-size: 16px;
 font-weight: 700;
 line-height: 24px;
@@ -78,7 +77,6 @@ color: #051C2C;
 }
 
 .contact-wrap>span{
-font-family: GIP;
 font-size: 14px;
 font-weight: 400;
 line-height: 24px;
@@ -94,7 +92,6 @@ color: #004242;
         width: 100%;
     }
     .contact-wrap>p{
-    font-family: GIP;
     font-size: 14px;
     font-weight: 500;
     line-height: 16px;
@@ -102,7 +99,6 @@ color: #004242;
     }
     
     .contact-wrap>span{
-    font-family: GIP;
     font-size: 12px;
     font-weight: 400;
     line-height: 12px;

@@ -35,7 +35,7 @@ const Graphic = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL: st
       <div className="page-wrapper">
         <div className="row">
           <div className="col-md-12">
-            <Loader />;
+            <Loader />
           </div>
         </div>
       </div>

@@ -1,0 +1,10 @@
+.subIcons {
+    filter: grayscale(100%);
+    -webkit-filter: grayscale(100%);
+    width: 100px;
+}
+
+.subIcons:hover {
+    filter: none;
+    -webkit-filter: grayscale(0);
+}
