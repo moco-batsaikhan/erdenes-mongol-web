@@ -5,6 +5,7 @@
     "contact": "Contact",
     "about-team": "about team",
     "logistic": "Logistic"
+
   },
   "banner":{
       "title": "TREND NEWS",
@@ -33,6 +34,10 @@
     "home": {
       "title": "Welcome to NextJs i18n",
       "description": "Internationalization in NextJs 13 App router",
+      "currency": {
+        "title": "Currency",
+        "title2": "Currency news"
+      },
       "about": {
         "title": "ABOUT US",
         "title2": "COMPANY OVERVIEW",
@@ -82,7 +87,11 @@
     },
     "about": {
       "title": "ABOUT US",
-      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
+      "titleService": "Scope",
+      "titleService2": "active deposits",
+      "serviceDescription": "MANAGING NATURAL RESOURCES, CREATING VALUE AND RESULTS.",
+      "numberTitle": "Number of active deposits",
+      "numberTitleSecond": "Types of minerals",
       "purpose": "Purpose",
       "vision": "Vision",
       "principles": "Principles",
@@ -112,5 +121,6 @@
 "job-ads": {
   "title": "Job ads"
 }
+
   }
 }

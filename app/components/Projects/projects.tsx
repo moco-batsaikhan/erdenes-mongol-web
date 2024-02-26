@@ -2,7 +2,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import MnMap from "../map/map";
-import { format } from "date-fns";
 import "./style.css";
 
 interface MapItem {
@@ -24,8 +23,7 @@ const Projects = ({
 }) => {
   const [filter, setFilter] = useState<string>("ALL");
   const [data, setData] = useState<MapItem[] | null>(null);
-  const currentDate = new Date();
-  const formattedDate = format(currentDate, 'yyyy-MM-dd');
+  
 
 
   useEffect(() => {

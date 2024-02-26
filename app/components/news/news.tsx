@@ -46,6 +46,7 @@ const News = ({
     fetchData();
   }, [lang, baseURL]);
 
+
   if (!data) {
     return (
       <div className="page-wrapper">

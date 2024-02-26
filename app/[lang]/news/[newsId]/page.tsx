@@ -26,6 +26,9 @@ export default async function SectionNews({
 
     const item: any = res.data.news;
 
+    console.log("news", res.data.news)
+
+
 
     if (!item) {
         return (
@@ -55,7 +58,7 @@ export default async function SectionNews({
                                     <div className="col-md-12">
                                         <div className="zoom-gallery">
                                             <div className="sermons-thumb relative">
-                                                <a className="popup-img" target='_blank' href={item.imageUrl} title="Single Sermon">
+                                                <a className="popup-img" target='_blank' href={item.bodyImageUrl} title="Single Sermon">
                                                     <img src={item.imageUrl} className="img-fluid single-sermon-img b-radius-10" width="1170" height="694" alt="sermons-img" />
                                                 </a>
                                             </div>

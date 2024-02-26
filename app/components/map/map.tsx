@@ -6,7 +6,6 @@ import am4geodata_mongoliaLow from "@amcharts/amcharts4-geodata/mongoliaLow";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 
 const MnMap = ({ data }: { data: any }) => {
-  console.log("data", data)
   useEffect(() => {
     am4core.useTheme(am4themes_animated);
 
@@ -47,7 +46,7 @@ const MnMap = ({ data }: { data: any }) => {
 
     const pin = pinSeries.mapImages.template.createChild(am4core.Circle);
     pin.radius = 10;
-    pin.fill = am4core.color("#00B0B0");
+    pin.fill = am4core.color("#D99029");
     pin.stroke = am4core.color("#FFFFFF");
     pin.strokeWidth = 4;
 

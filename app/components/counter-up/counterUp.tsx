@@ -8,9 +8,10 @@ interface AboutProps {
     firstNumber: number;
   secondNumber: number
   }
+  page: any
 }
 
-const CounterSection: React.FC<AboutProps> = ({item}) => {
+const CounterSection: React.FC<AboutProps> = ({item, page}) => {
 
   return (
     <section id="counter-section" className="counter-section pad-top-60 pad-bottom-20 bg-rc custom-br section-bg-img">                   
@@ -21,12 +22,12 @@ const CounterSection: React.FC<AboutProps> = ({item}) => {
               <div className="col-lg-6">
                 <div className="title-wrap mb-0">
                   <div className="section-title">
-                    <span className="sub-title theme-color text-uppercase">Core Services</span>
-                    <h2 className="section-title margin-top-5">Acceptional Services</h2>
+                    <span className="sub-title theme-color text-uppercase">{page.about.titleService}</span>
+                    <h2 className="section-title margin-top-5">{page.about.titleService2}</h2>
                     <span className="border-bottom"></span>                                            
                   </div>
                   <div className="pad-top-15">
-                    <p className="margin-bottom-20">Zegen is a holy place, where we connect with each other because of being a Christian. Love God! Love People!</p>
+                    <p className="margin-bottom-20">{page.about.serviceDescription}</p>
                   </div>
                 </div>
               </div>
@@ -42,7 +43,7 @@ const CounterSection: React.FC<AboutProps> = ({item}) => {
                   </div>
                   <div className="counter-details text-center">
                     <div className="counter-title">
-                      <p className="mb-0">Cool Number</p>
+                      <p className="mb-0">{page.about.numberTitle}</p>
                     </div>
                   </div>                                                
                 </div>
@@ -58,7 +59,7 @@ const CounterSection: React.FC<AboutProps> = ({item}) => {
                   </div>
                   <div className="counter-details text-center">
                     <div className="counter-title">
-                      <p className="mb-0">Countries Around</p>
+                      <p className="mb-0">{page.about.numberTitleSecond}</p>
                     </div>
                   </div>                                                
                 </div>
