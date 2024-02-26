@@ -2,14 +2,16 @@ import Image from "next/image";
 import AboutImage from "../../../public/img/logistic/logistic_2.png";
 export default function Logistic_2() {
   return (
-    <div className="l-box l-page typo-white">
-      <div className="feature-content grid-cols-2">
+    <div className="l-box l-page grid md:grid-cols-1">
+      <div className="">
         <div className="feature-title">
-          <h5 className="mb-2">Зам засвар, арчлалт, шуурхай бэлэн байдал:</h5>
+          <h5 className="mb-2  flex justify-center items-center md:justify-start md:items-start">
+            Зам засвар, арчлалт, шуурхай бэлэн байдал:
+          </h5>
         </div>
         <div className="">
-          <div className="sermons-thumb relative">
-            <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
+          <div className="sm:grid sm:grid-cols-1">
+            <div className="lg:flex">
               {/*Sermon Thumb*/}
               <div className="sermon-thumb pr-5 ">
                 <Image
@@ -22,7 +24,7 @@ export default function Logistic_2() {
               </div>
               <div className="media-body pad-tb-20 text-[#586772]">
                 <div className="sermon-details">
-                  <p>
+                  <p className="text-justify">
                     Жил бүр тухайн жилийн санхүүгийн нөхцөл байдлаас хамааран
                     төсөв гаргаж авто замын бэлэн байдлыг хангасаар ирсэн.
                     2014-2016 онд нүүрсний зах зээлийн үнэ унаж, замын орлого
@@ -33,7 +35,7 @@ export default function Logistic_2() {
                   <div className="sermon-info mt-2 pb-1">
                     <ul>
                       <li>
-                        <span className="title">
+                        <span className="title text-justify">
                           2016 оны 2-р улирлаас эхлэн нүүрсний зах зээл сэргэж,
                           тээвэрлэлт өссөнтэй холбоотойгоор 2017 оны зам
                           засварын ажлын төсвийг нэмсний зэрэгцээ богино

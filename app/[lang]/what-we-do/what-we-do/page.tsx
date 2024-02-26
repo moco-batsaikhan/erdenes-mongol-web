@@ -45,14 +45,11 @@ export default async function AboutWhat({
                     </div>
                     {/* Blog Main Wrap */}
 
-                    <div className="row">
+                    <div className="grid md:grid-cols-2">
                       {/* Col */}
                       {/* Col */}
                       {WhatInfoData?.map((item: any, index: any) => (
-                        <div
-                          className="
-                            col-6"
-                        >
+                        <div>
                           <WhatWeDo
                             title={item.title}
                             image={item.image}
@@ -65,26 +62,21 @@ export default async function AboutWhat({
                     </div>
 
                     {/* Container */}
-                    <section
-                      id="contact-section"
-                      className="contact-section pad-bottom-none"
-                    >
-                      <div className="flex justify-center items-center py-5">
-                        <h1>КОМПАНИЙН ҮЙЛ АЖИЛЛАГААНЫ ЧИГЛЭЛ</h1>
-                      </div>
 
-                      <div className=" container row py-2  ">
-                        {/* Col */}
-                        <div className="p-5">
-                          {WhatInfoDataList?.map((item: any, index) => (
-                            <WhatWeDo_2 name={item.name} des={item.des} />
-                          ))}
-                        </div>
+                    <div className="flex justify-center items-center pt-10">
+                      <h1>КОМПАНИЙН ҮЙЛ АЖИЛЛАГААНЫ ЧИГЛЭЛ</h1>
+                    </div>
 
-                        {/* Col */}
-                        {/* Col */}
-                      </div>
-                    </section>
+                    <div className="grid md:grid-cols-2   ">
+                      {/* Col */}
+
+                      {WhatInfoDataList?.map((item: any, index) => (
+                        <WhatWeDo_2 name={item.name} des={item.des} />
+                      ))}
+
+                      {/* Col */}
+                      {/* Col */}
+                    </div>
 
                     {/* Blog Main Wrap */}
                   </div>
@@ -99,7 +91,7 @@ export default async function AboutWhat({
                     </p>
                   </div>
                   <div className=" mt-20">
-                    <h2 className="pb-2 flex  justify-center items-center ">
+                    <h2 className="pb-2 flex justify-center items-center ">
                       ХӨРӨНГӨ ОРУУЛАЛТЫН СТРАТЕГИ
                     </h2>
                     <p className=" container-fluid grid !max-w-[880px] justify-center items-center">

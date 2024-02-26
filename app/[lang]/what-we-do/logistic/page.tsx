@@ -22,18 +22,18 @@ export default async function Logistic({
           <TitleBanner lang={lang} title={page.logistic.title} />
           <div className="content-inner">
             {/* begin */}
-            <section
-              id="contact-section"
-              className="contact-section pad-bottom-none container-fluid grid !max-w-[1270px]"
-            >
+            <section className="contact-section pad-bottom-none container-fluid grid !max-w-[1270px]">
               <div className=" py-2 ">
                 {/* Col */}
                 <div className=" ">
-                  <div className="sermons-thumb  relative ">
+                  <div className="">
                     <div className="contact-box p-4 b-radius-24">
                       {/* logictic */}
-                      <Logistic_1 />
-                      <Logistic_2 />
+                      <div className="grid grid-cols-1">
+                        <Logistic_1 />
+                        <Logistic_2 />
+                      </div>
+
                       <div className="l-box l-page">
                         <table className="table w-full table-bordered  text-center ">
                           <thead className="bg-[#4E4B66] ">

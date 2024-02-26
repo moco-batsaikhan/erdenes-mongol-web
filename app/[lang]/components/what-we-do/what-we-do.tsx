@@ -13,7 +13,7 @@ export default function whatWeDo({
         {/*Blog Inner*/}
         <div className="blog-inner ">
           {/*Media*/}
-          <div className="media  list-post border shadow-xl  rounded ">
+          <div className="media list-post border shadow-xl rounded ">
             <div className="blog-thumb ">
               <Image
                 src={image}
