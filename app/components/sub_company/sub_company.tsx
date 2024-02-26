@@ -1,14 +1,6 @@
 "use client";
-import React, { Key, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
-import Image from "next/image";
-import icon1 from "@/public/img/sub_comp/compIcon1.png";
-import icon2 from "@/public/img/sub_comp/compIcon2.png";
-import icon3 from "@/public/img/sub_comp/compIcon3.png";
-import icon4 from "@/public/img/sub_comp/compIcon4.png";
-import icon5 from "@/public/img/sub_comp/compIcon5.png";
-import icon6 from "@/public/img/sub_comp/compIcon6.png";
-import icon7 from "@/public/img/sub_comp/compIcon7.png";
 import "./sub_company.css";
 import axios from "axios";
 import { Locale } from "@/i18n.config";
@@ -53,7 +45,7 @@ const SubCompany = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL:
             </div>
             <div className="">
               <Marquee className="track">
-                {data.map((item: any, index: Key | null | undefined) => (<div>
+                {data.map((item: any, index: React.Key | null | undefined) => (
                   <div key={index} className="currency-container">
                     <img
                       src={item.icon}
@@ -61,7 +53,6 @@ const SubCompany = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL:
                       alt=""
                     />
                   </div>
-                </div>
                 ))}
               </Marquee>
             </div>
