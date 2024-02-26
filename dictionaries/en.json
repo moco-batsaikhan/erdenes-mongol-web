@@ -7,10 +7,27 @@
     "logistic": "Logistic"
   },
   "banner":{
-      "title": "TREND NEWS"
+      "title": "TREND NEWS",
+      "oldNews":"old news",
+      "minutsNews":"xxx minutes ago",
+      "hoursNews":"xxx hours ago",
+      "daysNews":"xxx days ago",
+      "weekNews":"xxx weeks ago"
   },
   "buttons": {
-    "more": "more"
+    "more": "MORE",
+    "signUp": "Sign Up"
+  },
+  "footer":{
+    "title":"About Us",
+    "links":"links",
+    "description":"\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
+    "emailTitle":"Register Email",
+    "emailDescription":"Sign up for our weekly newsletter to stay updated on all news and events at Zegen Church. Email updates on new product Announcements, Gift Ideas, Special Promotions and More.",
+    "emailPlaceholder":"Email Address",
+    "copyRight":"Copyrights © yyyy Erdenes Mongol LLC",
+    "privacy":"Privacy",
+    "contact":"Contact Us"
   },
   "page": {
     "home": {

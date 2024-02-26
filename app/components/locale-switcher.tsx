@@ -1,33 +1,44 @@
-'use client'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-import { i18n } from '@/i18n.config'
+import { i18n } from "@/i18n.config";
+
+const LocaleDisplay: any = {
+  en: "ENG",
+  mn: "MNG",
+  cn: "CHN",
+};
+
+const whitePaths = ["/mn", "/cn", "/en"];
 
 export default function LocaleSwitcher() {
-  const pathName = usePathname()
+  const pathName = usePathname();
 
   const redirectedPathName = (locale: string) => {
-    if (!pathName) return '/'
-    const segments = pathName.split('/')
-    segments[1] = locale
-    return segments.join('/')
-  }
+    if (!pathName) return "/";
+    const segments = pathName.split("/");
+    segments[1] = locale;
+    return segments.join("/");
+  };
 
   return (
-    <ul className='flex gap-x-3'>
-      {i18n.locales.map(locale => {
+    <ul className="flex gap-x-3">
+      {i18n.locales.map((locale) => {
         return (
           <li key={locale}>
             <Link
               href={redirectedPathName(locale)}
-              className='rounded-md border-right  px-2 text-white'
+              className="rounded-md border-right  px-2"
+              style={ pathName == `/${locale}`
+                ? { color: "#D99029" }
+                : { color: "white" }}
             >
-              {locale}
+              {LocaleDisplay[locale]}
             </Link>
           </li>
-        )
+        );
       })}
     </ul>
-  )
+  );
 }

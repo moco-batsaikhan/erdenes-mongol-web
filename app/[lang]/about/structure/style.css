@@ -3,7 +3,7 @@
     -moz-box-shadow: rgba(2, 2, 2, 0.06) 0px 0px 50px;
     box-shadow: rgb(2 2 2 / 6%) 0px 0px 50px;
     border-radius: 10px;
-    padding: 35px 30px;
+    padding: 25px 25px;
     overflow: hidden;
     position: relative;
     background: #fff;
@@ -12,7 +12,9 @@
 }
 
 .company-logo{
-    width: 30%;
+    max-width: 30%;
+    margin: 0;
+    margin-bottom: 1rem;
 }
 
 /* .events-inner::before {
@@ -27,16 +29,15 @@
     transform: rotate(-49deg);
 } */
 .events-item .event-date{
-    padding: 25px 15px 3px 15px;
     position: relative;
     font-weight: 400;
     font-size: 18px;
-    text-align: center;
     border-radius: 8px 8px 8px 8px;
 }
 
 .company-name{
-    font-size: 24px;
+    padding-top: 1rem;
+    font-size: 22px;
     font-weight: 700;
     line-height: 36px;
     letter-spacing: 0em;
@@ -60,7 +61,6 @@ letter-spacing: 0em;
     font-weight: 600;
     position: relative;
     padding-top: 15px;
-    font-family: "Roboto";
 }
 .contacts{
     display: flex;

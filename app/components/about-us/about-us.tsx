@@ -8,7 +8,7 @@ import { getDictionary } from "@/lib/dictionary";
 const AboutUs = async ({ lang }: { lang: Locale }) => {
   const { page, buttons } = await getDictionary(lang);
   return (
-    <div className="mb-5 container">
+    <div className="mb-5 mt-2 container">
       <div className="row">
         <div className="col-xl-6 align-self-center">
           <div className="about-wrap relative">

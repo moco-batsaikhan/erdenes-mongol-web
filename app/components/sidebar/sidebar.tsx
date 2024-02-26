@@ -14,10 +14,10 @@ const Sidebar: React.FC<SidebarProps> = ({ data, onItemClick }) => {
 
   return (
     <div className="widget category-widget">
-        <div className="widget-title">
-            <h3 className="title">Компанийн бүтэц</h3>
+        <div className="">
+            <h4 className="title">Компанийн бүтэц</h4>
         </div>
-      <ul className="category-list">
+      <ul className="category-list mt-3">
         {data.map((structureData: any, index: number) => (
           <li className="cat-item" key={index} onClick={() => handleItemClick(structureData)}>
             <p>{structureData.name}</p>

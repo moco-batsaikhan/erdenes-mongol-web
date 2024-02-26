@@ -74,7 +74,6 @@
   01. Global Style 
 *************************************/
 
-@import url('https://fonts.googleapis.com/css?family=Roboto:700,600,500,400|Open+Sans:800,700,600,400|Roboto:400|Great+Vibes:400|Barlow+Condensed:300|Damion:400|Dancing Script:400');
 
 
 
@@ -106,12 +105,7 @@ body {
 	z-index: 9999;
 	/* background: url(../images/page-loader.gif) 50% 50% no-repeat rgb(249,249,249); */
 }
-input,
-button,
-select,
-textarea {
-  font-family: 'Roboto';
-}
+
 select{
   width: 100%;
 }
@@ -223,7 +217,6 @@ iframe {
 /* Heading */
 h1, h2, h3, h4, h5, h6 {
 	font-weight: 700;
-	font-family: "Roboto";
 	color: #252525;
 }
 h1 {
@@ -524,7 +517,13 @@ section {
 /*Default Styles*/
 .basic-container {
     margin: 0 auto;
-    max-width: 1170px;
+    max-width: 1270px;
+    padding: 0 15px;
+	position: relative;
+    width: 100%;
+}
+.header-container {
+    margin: 0 auto;
     padding: 0 15px;
 	position: relative;
     width: 100%;
@@ -576,6 +575,9 @@ ul.nav.navbar-main > li:last-child > a {
 /*------------------------------------
 	03. Header Styles
 --------------------------------------*/
+.topbar{
+    background-color: "#00424266"
+}
 .logobar-items img, .topbar-items img, .navbar-items img {
     display: inline-block;
 }
@@ -613,7 +615,7 @@ ul.nav.navbar-main > li:last-child > a {
 }
 .page-wrapper {
 	margin: 0 auto;
-    padding-top: 8rem;
+    padding-top: 5rem;
 }
 .page-wrapper.boxed {
 	max-width: 1170px;
@@ -634,7 +636,6 @@ ul.nav.navbar-main > li:last-child > a {
 .header-address {
     font-size: 15px;
     font-weight: 400;
-    font-family: 'Roboto';
 }
 .header-address span {
     padding-right: 8px;
@@ -1712,7 +1713,6 @@ section.h-100 {
     -webkit-border-radius: 4px;
     -moz-border-radius: 4px;
     height: 50px;
-    font-family: "Roboto";
     font-weight: 400;
     margin-bottom: 13px;
     padding: 0 15px;
@@ -1889,7 +1889,6 @@ ul.nav.navbar-main > li > a {
 ul.nav.navbar-main > li > a {
     color: #000000;
     display: block;
-    font-family: Roboto;
     font-weight: 600;
     font-size: 14px;
 	letter-spacing: 1px;
@@ -1901,7 +1900,6 @@ ul.nav.navbar-main > li > a.full-view-switch {
 }
 /* Dropdown Menu */
 .dropdown-menu {
-	font-family: Roboto;
     border-radius: 0 0 5px 5px;
     -moz-border-radius: 0 0 5px 5px;
     -webkit-border-radius: 0 0 5px 5px;
@@ -1986,7 +1984,7 @@ ul.sub-nav {
     line-height: 45px;
 }
 .dropdown .dropdown-menu > li.dropdown > a:after {    
-    content: "\e61a";
+    content: "\e64b";
     font-family: themify;
     font-size: 10px;
     font-weight: 600;
@@ -1994,7 +1992,7 @@ ul.sub-nav {
     right: 20px;
 }
 .dropdown .dropdown-menu > li.dropdown:hover > a:after {
-    content: "\e61a";
+    content: "\e64b";
     font-family: themify;
     position: absolute;
     right: 20px;
@@ -6012,7 +6010,6 @@ span.form-bg {
     font-weight: 600;
     position: relative;
     padding-top: 15px;
-    font-family: Roboto;
 }
 .events-style-1 .events-item .read-more a,
 .events-style-2 .events-details .read-more a,
@@ -6741,7 +6738,7 @@ ul.list-post-content > li:last-child {
 	font-size: 15px;
     line-height: 28px;
     position: relative;   
-    padding: 10px 0 10px 25px;
+    padding: 0px 0 0px 12px;
     cursor: pointer;
 }
 .category-list > li:first-child > p {
@@ -6751,7 +6748,7 @@ ul.list-post-content > li:last-child {
     border: unset;
 }
 .category-list > li:last-child > p {
-    padding: 13px 0 0px 25px;
+    padding: 0 0 0px 12px;
 }
 /* Ministries Category Widget */
 .ministries-category-list a {
@@ -7326,7 +7323,7 @@ body.rtl.push-active .page-wrapper.right-push .sticky-nav-inner, body.rtl.overla
 ---------------------------------*/
 @media only screen and (min-width: 1025px) {
 	.dropdown-sub > a::after {
-		content: "\e61a";
+		content: "\e64b";
 		font-family: themify;
 		font-size: 10px;
 		font-weight: 600;
@@ -8194,7 +8191,6 @@ rs-slide .wpcf7 input[type=submit] {
 .offer-title-wrap p, .code-text p,
 .wish-text p {
     color: #777777;
-    font-family: "Roboto", Sans-serif;
     font-size: 18px;
 }
 .wish-text p {
@@ -8231,3 +8227,31 @@ rs-slide .wpcf7 input[type=submit] {
 .banner-btn{
     background: #004242;
 }
+
+.btn-transparent{
+    background: #ffffff33 !important;
+}
+
+.banner-title{
+    color:  #D99029;
+}
+
+.zmm-wrapper{
+    transition: 1s;
+}
+
+.sub-menus {
+    overflow: hidden;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 2rem;
+    max-height: 0;
+    -webkit-transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
+   transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
+
+  }
+  .sub-menus.show {
+    max-height: 400px;
+    -webkit-transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
+   transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
+  }

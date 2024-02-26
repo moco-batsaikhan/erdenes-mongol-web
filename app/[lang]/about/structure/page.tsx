@@ -12,7 +12,7 @@ export default async function Structure({
     params: { lang: Locale }
   }) {
     const { page } = await getDictionary(lang)
-    const res = await axios.get(`${process.env.BACKEND_URL}/api/company/structures/all`);
+    const res = await axios.get(`${process.env.BACKEND_URL}/api/company/structures/all?lang=${lang}`);
     const data: any = res.data.data;
   return (
     <div className="page-wrapper">

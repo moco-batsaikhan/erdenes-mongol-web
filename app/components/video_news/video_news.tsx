@@ -6,6 +6,7 @@ import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import axios from "axios";
 import Loader from "../Loader/Loader";
+import { Locale } from "../../../i18n.config";
 
 interface videNewsItem {
   id: number;
@@ -19,9 +20,11 @@ const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
 });
 
 const VideoNews = ({
+  lang,
   page,
   baseURL,
 }: {
+  lang:Locale
   page: any;
   baseURL: string | undefined;
 }) => {
@@ -29,7 +32,7 @@ const VideoNews = ({
 
   useEffect(() => {
     const fetchData = async () => {
-      const response = await axios.get(`${baseURL}/api/news/7`);
+      const response = await axios.get(`${baseURL}/api/news/7?lang=${lang}`);
       setData(response.data.data);
     };
 
@@ -45,7 +48,7 @@ const VideoNews = ({
           </div>
         </div>
       </div>
-    )
+    );
   }
   return (
     <div className="mt-5">
@@ -64,7 +67,14 @@ const VideoNews = ({
             </div>
             <div className="">
               {data ? (
-                <OwlCarousel className="blog-main-wrapper blog-style-1">
+                <OwlCarousel
+                  className="blog-main-wrapper blog-style-1"
+                  responsive={{
+                    0: { items: 1, nav: false },
+                    600: { items: 2, nav: false },
+                    1000: { items: 3, nav: false },
+                  }}
+                >
                   {data.map((item: any, index: Key | null | undefined) => (
                     <div key={index} className="item ">
                       <div className="blog-inner">

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import axios from "axios";
-import Link from 'next/link';
+import Link from "next/link";
 import { Locale } from "@/i18n.config";
 import { format } from "date-fns";
 import Loader from "../Loader/Loader";
@@ -55,7 +55,7 @@ const News = ({
           </div>
         </div>
       </div>
-    )
+    );
   }
   return (
     <div className="container mt-5">
@@ -73,7 +73,14 @@ const News = ({
           </div>
           <div className="">
             {data ? (
-              <OwlCarousel className="blog-main-wrapper blog-style-1">
+              <OwlCarousel
+                className="blog-main-wrapper blog-style-1"
+                responsive={{
+                  0: { items: 1, nav: false },
+                  600: { items: 2, nav: false },
+                  1000: { items: 3, nav: false },
+                }}
+              >
                 {data.map((item: any, index: Key | null | undefined) => (
                   <div key={index} className="item ">
                     <div className="blog-inner">
@@ -102,7 +109,10 @@ const News = ({
                       <div className="blog-details">
                         <div className="blog-title">
                           <h4 className="margin-bottom-10">
-                            <Link href={`/${lang}/news/${item.id}`} className="blog-name">
+                            <Link
+                              href={`/${lang}/news/${item.id}`}
+                              className="blog-name"
+                            >
                               {item.title}
                             </Link>
                           </h4>

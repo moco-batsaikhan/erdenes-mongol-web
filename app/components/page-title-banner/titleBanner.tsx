@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
+import { getDictionary } from "../../../lib/dictionary";
 
-export default function TitleBanner({
+export default async function TitleBanner({
   title,
   lang,
 }: {
   title: string;
   lang: Locale;
 }) {
+  const { navigation } = await getDictionary(lang);
   return (
     <>
       <div className="page-title-wrap typo-white">
@@ -17,7 +19,7 @@ export default function TitleBanner({
               <div className="col-md-12">
                 <div className="page-title-inner">
                   <div id="breadcrumb" className="breadcrumb">
-                    <Link href={`/${lang}`}>Home</Link>
+                    <Link href={`/${lang}`}>{navigation.home}</Link>
                     <span>{title}</span>
                   </div>
                   <h1 className="page-title mb-0">{title}</h1>

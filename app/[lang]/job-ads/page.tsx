@@ -17,7 +17,7 @@ export default async function JobAds({
 }) {
 	const { page } = await getDictionary(lang)
 	const PageSize = parseInt(process.env.PAGE_SIZE || '1', 10);
-	const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads`);
+	const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads?lang=${lang}`);
 	const data: any = res.data.data;
 	return (
 		<div className="page-wrapper">
