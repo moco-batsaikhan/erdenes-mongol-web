@@ -1,36 +1,44 @@
 import { Locale, i18n } from "@/i18n.config";
-import MnMap from "./components/map/map";
 import "bootstrap/dist/css/bootstrap.css";
-import Currency from "./components/currency/currency";
+import Currency from "../components/currency/currency";
 import { Key, useEffect, useState } from "react";
 import axios from "axios";
-import Graphic from "./components/graphic/graphic";
-import AboutUs from "./components/about-us/about-us";
-import Slogan from "./components/slogan/slogan";
-import JobAds from "./components/job_ads/job_ads";
-import VideoNews from "./components/video_news/video_news";
-import News from "./components/news/news";
-import SubCompany from "./components/sub_company/sub_company";
-import { getDictionary } from "../../lib/dictionary";
+import Graphic from "../components/graphic/graphic";
+import AboutUs from "../components/about-us/about-us";
+import Slogan from "../components/slogan/slogan";
+import JobAds from "../components/job_ads/job_ads";
+import VideoNews from "../components/video_news/video_news";
+import News from "../components/news/news";
+import SubCompany from "../components/sub_company/sub_company";
+import { getDictionary } from "@/lib/dictionary";
+import Projects from "../components/Projects/projects";
+import Banner from "../components/banner";
 
-function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
+function getSectionContainer(code: any, lang: Locale, page: any, buttons: any) {
   switch (code) {
     case "GRAPHIC":
       return <Graphic lang={lang} />;
     case "ABOUT_US":
       return <AboutUs lang={lang} />;
     case "SLOGAN":
-      return <Slogan />;
+      return <Slogan page={page} />;
     case "JOB_ADS":
-      return <JobAds page={page} buttons={buttons}/>;
+      return <JobAds page={page} buttons={buttons} />;
     case "VIDEO_NEWS":
-      return <VideoNews page={page}/>;
+      return <VideoNews page={page} baseURL={process.env.BACKEND_URL} />;
     case "NEWS":
-      return <News page={page} />;
+      return (
+        <News
+          page={page}
+          lang={lang}
+          button={buttons}
+          baseURL={process.env.BACKEND_URL}
+        />
+      );
     case "SUBSIDIARY_COMPANY":
-      return <SubCompany page={page}/>;
+      return <SubCompany page={page} />;
     case "MAP":
-      return <MnMap />;
+      return <Projects page={page} baseURL={process.env.BACKEND_URL} />;
     case "CURRENCY":
       return <Currency />;
     default:
@@ -41,28 +49,38 @@ function getSectionContainer(code: any, lang: Locale, page: any,buttons:any) {
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }
+
 export default async function Home({ params }: { params: { lang: Locale } }) {
-  const { page,buttons } = await getDictionary(params.lang);
-  const res = await axios.get("http://localhost:3000/api/api/section");
+  const { page, buttons } = await getDictionary(params.lang);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/section`);
+  console.log(" ========+>" + res);
   const data: any = res.data.data;
 
   return (
-    <section className="py-24">
-      {
-        <div>
-          {data && data.length > 0 ? (
-            <div>
-              {data.map(
-                (item: { code: any }, index: Key | null | undefined) => (
-                  <div key={index}>
-                    {getSectionContainer(item.code, params.lang, page,buttons)}
-                  </div>
-                )
-              )}
-            </div>
-          ) : null}
-        </div>
-      }
-    </section>
+    <div>
+      <Banner lang={params.lang} />
+      <section className="py-24">
+        {
+          <div>
+            {data && data.length > 0 ? (
+              <div>
+                {data.map(
+                  (item: { code: any }, index: Key | null | undefined) => (
+                    <div key={index}>
+                      {getSectionContainer(
+                        item.code,
+                        params.lang,
+                        page,
+                        buttons
+                      )}
+                    </div>
+                  )
+                )}
+              </div>
+            ) : null}
+          </div>
+        }
+      </section>
+    </div>
   );
 }

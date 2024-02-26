@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
-import LocaleSwitcher from "./locale-switcher";
 import axios from "axios";
 import Image from "next/image";
 import logo from "../../../public/img/logo.png";
+import LocaleSwitcher from "@/app/components/locale-switcher";
 
 export default async function Header({ lang }: { lang: Locale }) {
   const { navigation } = await getDictionary(lang);
@@ -50,50 +50,6 @@ export default async function Header({ lang }: { lang: Locale }) {
   console.log("=====+>" + data);
   return (
     <header>
-      {/*Mobile Header*/}
-      {/* <div className="mobile-header bg-white typo-dark">
-          <div className="mobile-header-inner">
-            <div className="sticky-outer">
-              <div className="sticky-head">
-                <div className="basic-container clearfix">
-                  <ul className="nav mobile-header-items pull-left">
-                    <li className="nav-item">
-                      <a href="#" className="zmm-toggle img-before">
-                        <i className="ti-menu" />
-                      </a>
-                    </li>
-                  </ul>
-                  <ul className="nav mobile-header-items pull-center">
-                    <li>
-                      <a href="index.html" className="img-before">
-                        <img
-                          src="images/logo-dark.png"
-                          className="img-fluid"
-                          width={149}
-                          height={45}
-                          alt="Logo"
-                        />
-                      </a>
-                    </li>
-                  </ul>
-                  <ul className="nav mobile-header-items pull-right">
-                    <li className="nav-item">
-                      <a href="#" className="img-before overlay-search-switch">
-                        <i className="icon-magnifier icons" />
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div> */}
-      {/* .mobile-header */}
-      {/*Header*/}
       <div className="header-inner header-1 ">
         {/*Topbar*/}
         <div className="topbar">

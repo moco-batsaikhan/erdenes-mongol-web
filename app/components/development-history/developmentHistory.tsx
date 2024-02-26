@@ -1,0 +1,57 @@
+'use client'
+
+import axios from "axios";
+import { Key, useEffect, useState } from "react";
+
+
+const History: React.FC = () =>{
+
+  const [data, setData] = useState<any | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `http://localhost:3000/api/api/development-history`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+
+  console.log("set", data)
+
+
+    return  (
+        <>
+        <div className="timeline">
+        <div className="timeline-line"></div>
+        {data ? (
+        <div>
+          {data.map((item: any) => (
+          <div className="timeline-item" key={item.id}>
+            <div className="pin">
+                 <div className="hole"></div>
+            </div>
+            <div className="timeline-content">
+              <div className="timeline-year">{item.year}</div>
+              {item.file.map((file: any, index: number) =>(
+                <div className="mt-3" key={index}>
+                    <div className="timeline-month">{file.Month} сар</div>
+                    <div className="timeline-description">{file.description}.</div>
+                </div>
+                
+              ))}
+            </div>
+          </div>
+        ))}
+        </div>
+        ) : (
+          <p></p>
+        )}
+      </div>
+
+      </>
+    ) 
+}
+export default History;

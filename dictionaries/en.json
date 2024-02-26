@@ -6,6 +6,9 @@
     "about-team": "about team",
     "logistic": "Logistic"
   },
+  "banner":{
+      "title": "TREND NEWS"
+  },
   "buttons": {
     "more": "more"
   },
@@ -39,6 +42,10 @@
         "title": "MEDIA",
         "title2": "VIDEO NEWS"
       },
+      "projects": {
+        "title": "TRANSPARENT",
+        "title2": "PROJECTS"
+      },
       "jobAds": {
         "title": "TRANSPARENCY",
         "title2": "VIEW JOB INFORMATION",
@@ -53,7 +60,8 @@
       "subCompany": {
         "title": "SUBSIDIARY",
         "title2": "COMPANIES"
-      }
+      },
+      "slogan":"MANAGING NATURAL RESOURCES, CREATING VALUE AND RESULTS."
     },
     "about": {
       "title": "ABOUT US",
@@ -70,6 +78,9 @@
     "about-team": {
       "title": "About Us",
       "description": "This is the about page"
-    }
+    },
+    "about-structure": {
+      "title": "Company structure"
+  }
   }
 }

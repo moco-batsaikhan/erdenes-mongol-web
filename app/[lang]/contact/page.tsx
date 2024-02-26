@@ -1,15 +1,12 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../main-styles/style.css'
-import '../main-styles/color-styles.css'
 import Image from 'next/image';
-import Link from 'next/link';
-import banner from '../../../public/img/cover.png'
+import banner from '@/public/img/cover.png'
 import React from 'react';
-import GoogleMap from '../components/google-map/google-map';
-import TitleBanner from '../components/page-title-banner/titleBanner';
-import ContactForm from '../components/contact-form/ContactForm';
+import GoogleMap from '@/app/components/google-map/google-map';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner';
+import ContactForm from '@/app/components/contact-form/ContactForm';
 
 export default async function ContactUs({
   params: { lang }
@@ -28,7 +25,7 @@ export default async function ContactUs({
                 <div className="content-inner">
                     <section id="contact-section" className="contact-section pad-bottom-none">
                         <div className="container">
-                            <div className="row">
+                            <div className="row margin-bottom-30">
                                 <div className="col-lg-4 mb-lg-0 mb-4">
 									<div className="contact-box b-radius-24">
 										<div className="f-box c-page text-center typo-white">

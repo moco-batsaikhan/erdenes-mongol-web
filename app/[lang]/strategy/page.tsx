@@ -1,11 +1,9 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../main-styles/style.css'
-import '../main-styles/color-styles.css'
 import React from 'react';
-import TitleBanner from '../components/page-title-banner/titleBanner';
-import AboutBox from '../components/about-box/aboutBox';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner';
+import AboutBox from '@/app/components/about-box/aboutBox';
 
 export default async function Strategy({
   params: { lang }

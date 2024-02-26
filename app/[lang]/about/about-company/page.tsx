@@ -1,17 +1,14 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import Image from 'next/image';
 import React from 'react';
-import AboutImage from '../../../../public/img/about.png'
-import AboutImage2 from '../../../../public/img/about-2.png'
-import TitleBanner from '../../components/page-title-banner/titleBanner'
-import Cover from '../../../../public/img/cover.png'
-import CounterSection from '../../components/counter-up/counterUp'
-import AboutBox from '../../components/about-box/aboutBox'
+import AboutImage from '@/public/img/about.png'
+import AboutImage2 from '@/public/img/about-2.png'
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import CounterSection from '@/app/components/counter-up/counterUp'
+import AboutBox from '@/app/components/about-box/aboutBox'
 
 
 export default async function About({
@@ -25,7 +22,7 @@ export default async function About({
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang} bgImage={Cover} title={page.about.title}/>
+            <TitleBanner lang={lang}  title={page.about.title}/>
             <div className="content-inner">
             <section id="section-about" className="section-about pad-bottom-none">
                         <div className="container">

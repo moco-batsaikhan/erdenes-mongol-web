@@ -1,12 +1,9 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import '../../main-styles/style.css'
-import '../../main-styles/color-styles.css'
 import './style.css'
 import React from 'react';
-import Cover from '../../../../public/img/cover.png'
-import History from '../../components/development-history/developmentHistory';
-import TitleBanner from '../../components/page-title-banner/titleBanner'
+import History from '@/app/components/development-history/developmentHistory';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 
 export default async function DevelopmentHistory({
     params: { lang }
@@ -17,7 +14,7 @@ export default async function DevelopmentHistory({
   return (
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-        <TitleBanner lang={lang} bgImage={Cover} title={page['about-team'].title}/>
+        <TitleBanner lang={lang}  title={page['about-team'].title}/>
 
         <div className="content-wrapper pad-none">
 				<div className="content-inner">
@@ -26,10 +23,9 @@ export default async function DevelopmentHistory({
 						<div className="container">
 							<div className="row">
 								<div className="col-md-12">
-                                    <div className='center'>
-                                <History />
-
-                                    </div>
+                  <div className='center'>
+                    <History />
+                  </div>
 								</div>
 							</div>
 						</div>

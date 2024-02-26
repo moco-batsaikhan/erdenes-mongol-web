@@ -5,6 +5,9 @@
     "contact": "关于",
     "about-team": "关于"
   },
+  "banner":{
+      "title": "趋势新闻"
+  },
   "buttons": {
     "more": "更"
   },
@@ -38,6 +41,10 @@
         "title": "媒体",
         "title2": "视频新闻"
       },
+      "projects": {
+        "title": "透明的",
+        "title2": "项目和计划"
+      },
       "jobAds": {
         "title": "透明度",
         "title2": "查看职位信息",
@@ -52,11 +59,16 @@
       "subCompany": {
         "title": "子公司",
         "title2": "子公司"
-      }
+      },
+      "slogan":"管理自然资源，创造价值和成果。"
     },
     "about": {
       "title": "关于我们",
       "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。"
+    },
+    "logistic": {
+      "title": "Logistic",
+      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
     },
     "contact": {
       "title": "关于我们",
@@ -65,6 +77,9 @@
     "about-team": {
       "title": "关于我们",
       "description": "这是关于页面"
-    }
+    },
+    "about-structure": {
+      "title": "关于我们"
+  }
   }
 }

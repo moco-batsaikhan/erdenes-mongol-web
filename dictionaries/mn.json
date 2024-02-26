@@ -5,6 +5,9 @@
         "contact": "холбоо барих",
         "about-team": "Удирдлагын баг"
     },
+    "banner":{
+        "title": "ОНЦЛОХ МЭДЭЭ"
+    },
     "buttons": {
         "more": "Дэлгэрэнгүй"
     },
@@ -52,11 +55,20 @@
             "subCompany": {
                 "title": "ОХИН",
                 "title2": "КОМПАНИУД"
-            }
+            },
+            "projects": {
+                "title": "NЛ ТОД",
+                "title2": "ТӨСӨЛ ХӨТӨЛБӨРҮҮД"
+            },
+            "slogan":"БАЙГАЛИЙН БАЯЛГИЙГ УДИРДАЖ, ҮНЭ ЦЭНЭ, ҮР ӨГӨӨЖИЙГ БИЙ БОЛГОНО."
         },
         "about": {
             "title": "БИДНИЙ ТУХАЙ",
             "description": "“Эрдэнэс Монгол” ХХК нь 2007 оны 2 дугаар сарын 22-ны өдөр Монгол Улсын стратегийн ач холбогдол бүхий ашигт малтмалын орд болон стратегийн ач холбогдол бүхий эрдэс баялгийн ордыг ашиглахтай холбоотой харилцаанд төрийн төлөөллийг хэрэгжүүлэх зорилгоор үүсгэн байгуулагдсан."
+        },
+        "logistic": {
+          "title": "Logistic",
+          "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
         },
         "contact": {
             "title": "Холбоо барих",
@@ -65,6 +77,9 @@
         "about-team": {
             "title": "Удирдлагын баг",
             "description": "Бидний тухай тайлбар"
+        },
+        "about-structure": {
+            "title": "Компанийн бүтэц"
         }
     }
 }
