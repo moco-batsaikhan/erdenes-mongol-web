@@ -20,7 +20,7 @@ export default function Logistic_1() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
+              <div className="media-body pad-tb-20 text-[#586772]">
                 <div className="sermon-details">
                   <p>
                     Монгол Улсын Засгийн газрын 2013 оны “Нүүрсний экспортыг

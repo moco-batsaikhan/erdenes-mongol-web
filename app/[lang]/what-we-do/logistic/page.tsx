@@ -19,7 +19,7 @@ export default async function Logistic({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang}  title={page.about.title} />
+          <TitleBanner lang={lang} title={page.logistic.title} />
           <div className="content-inner">
             {/* begin */}
             <section
@@ -28,15 +28,15 @@ export default async function Logistic({
             >
               <div className=" py-2 ">
                 {/* Col */}
-                <div className=" pt-5">
+                <div className=" ">
                   <div className="sermons-thumb  relative ">
-                    <div className="contact-box b-radius-24">
+                    <div className="contact-box p-4 b-radius-24">
                       {/* logictic */}
                       <Logistic_1 />
                       <Logistic_2 />
                       <div className="l-box l-page">
-                        <table className="table table-bordered  text-center">
-                          <thead>
+                        <table className="table w-full table-bordered  text-center ">
+                          <thead className="bg-[#4E4B66] ">
                             <tr>
                               <th scope="col" colSpan={2}>
                                 2015
@@ -49,7 +49,7 @@ export default async function Logistic({
                               </th>
                             </tr>
                           </thead>
-                          <tbody>
+                          <tbody className="text-[#051C2C]">
                             <tr>
                               <td>Төсөв</td>
                               <td>Гүйцэтгэл</td>
@@ -74,15 +74,15 @@ export default async function Logistic({
 
                         <Logistic_3 />
                         <div className="l-box l-page">
-                          <table className="table table-bordered  text-center">
-                            <thead>
+                          <table className="table w-full table-bordered  text-center">
+                            <thead className="">
                               <tr>
                                 <th scope="col">Д/Д</th>
                                 <th scope="col">Он</th>
                                 <th scope="col">Нүүрсний жин /тонн/</th>
                               </tr>
                             </thead>
-                            <tbody>
+                            <tbody className="text-[#051C2C]">
                               <tr>
                                 <td>1</td>
                                 <td>2014</td>
@@ -116,12 +116,12 @@ export default async function Logistic({
                         {/* tr */}
                       </>
                     </div>
-                    <div className="pt-20">
-                      <div className="contact-box  b-radius-24">
+                    <div className="pt-20 ">
+                      <div className="contact-box  b-radius-24 p-4">
                         <div className="l-box l-page typo-white">
                           <div className="feature-content grid-cols-2">
                             <div className="feature-title">
-                              <h5 className="mb-2">АВТО ЗАМЫН ТАНИЛЦУУЛГА</h5>
+                              <h5 className="mb-4">АВТО ЗАМЫН ТАНИЛЦУУЛГА</h5>
                             </div>
                             <div className="">
                               <div className="sermons-thumb relative">
@@ -141,12 +141,12 @@ export default async function Logistic({
                         </div>
                       </div>
                     </div>
-                    <div className="pt-20">
-                      <div className="contact-box  b-radius-24">
+                    <div className="py-20">
+                      <div className="contact-box p-4  b-radius-24">
                         <div className="l-box l-page typo-white">
                           <div className="feature-content grid-cols-2">
                             <div className="feature-title">
-                              <h5 className="mb-2">АВТО ЗАМЫН ТАНИЛЦУУЛГА</h5>
+                              <h5 className="mb-4">ӨНӨӨГИЙН БАЙДАЛ</h5>
                             </div>
                             <div className="">
                               <div className="sermons-thumb relative">

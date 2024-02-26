@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AboutImage from "../../../../public/img/logistic/logistic_3.png";
+import AboutImage from "@/public/img/logistic/logistic_3.png";
 export default function Logistic_3() {
   return (
     <div className="l-box l-page typo-white">
@@ -20,7 +20,7 @@ export default function Logistic_3() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
+              <div className="media-body pad-tb-20 text-[#586772]">
                 <div className="sermon-details">
                   <p>
                     Тус авто замаар тээвэрлэлт хийх нүүрсний хэмжээ нь олон

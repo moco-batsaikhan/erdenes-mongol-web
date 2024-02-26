@@ -1,5 +1,5 @@
 import Image from "next/image";
-import AboutImage from "../../../../public/img/logistic/logistic_2.png";
+import AboutImage from "../../../public/img/logistic/logistic_2.png";
 export default function Logistic_2() {
   return (
     <div className="l-box l-page typo-white">
@@ -20,7 +20,7 @@ export default function Logistic_2() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
+              <div className="media-body pad-tb-20 text-[#586772]">
                 <div className="sermon-details">
                   <p>
                     Жил бүр тухайн жилийн санхүүгийн нөхцөл байдлаас хамааран

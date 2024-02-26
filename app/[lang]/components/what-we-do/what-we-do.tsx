@@ -13,7 +13,7 @@ export default function whatWeDo({
         {/*Blog Inner*/}
         <div className="blog-inner ">
           {/*Media*/}
-          <div className="media  list-post border  rounded ">
+          <div className="media  list-post border shadow-xl  rounded ">
             <div className="blog-thumb ">
               <Image
                 src={image}
@@ -29,9 +29,7 @@ export default function whatWeDo({
               </div>
               <div className="blog-title">
                 <p className="margin-bottom-10">
-                  <a href="blog-single.html" className="blog-name">
-                    {description}
-                  </a>
+                  <p className="blog-name text-[#586772]">{description}</p>
                 </p>
               </div>
               <div className="post-meta bottom-meta ">
@@ -39,7 +37,7 @@ export default function whatWeDo({
                   <a
                     target="_blank"
                     href="sermon-details.html"
-                    className="link theme-color"
+                    className="link theme-color underline underline-offset-4 "
                   >
                     {button}
                   </a>
