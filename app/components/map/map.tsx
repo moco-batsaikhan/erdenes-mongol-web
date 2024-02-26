@@ -6,6 +6,7 @@ import am4geodata_mongoliaLow from "@amcharts/amcharts4-geodata/mongoliaLow";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 
 const MnMap = ({ data }: { data: any }) => {
+  console.log("data", data)
   useEffect(() => {
     am4core.useTheme(am4themes_animated);
 
@@ -79,7 +80,7 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.label.maxWidth = 350;
     pinTooltip.label.truncate = false;
 
-    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{information}</p><br><b style="color: #00B0B0">Details</b>`;
+    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{description}</p><br><b style="color: #00B0B0">Details</b>`;
 
     pin.events.on("over", () => {
       pinTooltip.hide(0);
