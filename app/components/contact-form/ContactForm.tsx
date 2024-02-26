@@ -34,7 +34,7 @@ const ContactForm = () => {
         email: '',
         message: ''
       });
-      console.log(formData)
+     
     } catch (error) {
       console.error('Error submitting form:', error);
     }

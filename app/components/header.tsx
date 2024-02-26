@@ -65,7 +65,7 @@ export default function Header({
                   <div className="navbar-inner">
                     <ul className="nav navbar-items pull-left">
                       <li className="list-item">
-                        <a href="/" className="logo-general">
+                        <a href={`/${lang}`} className="logo-general">
                           <Image
                             src={logo}
                             className="img-fluid"
@@ -84,11 +84,11 @@ export default function Header({
                               style={whitePaths.includes(pathname) ? { color: 'white' } : { color: 'black' }}
                               href={
                                 item.clickType == "LINK"
-                                  ? item.link
-                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined 
-                                    ? `/news/section-sidebar/${item.newsTypeId}`
+                                  ? `/${lang}${item.link}`
+                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined
+                                    ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
                                     : item.clickType == "REDIRECT"
-                                      ? `/news/section/${item.newsId}`
+                                      ? `/${lang}/news/section/${item.newsId}`
                                       : ""
                               }
                             >

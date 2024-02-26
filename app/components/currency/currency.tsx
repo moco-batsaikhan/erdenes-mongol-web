@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Marquee from "react-fast-marquee";
 import axios from "axios";
 import "./currency.css";
+import Loader from "../Loader/Loader";
 
 interface CurrencyItem {
   name: string;
@@ -22,7 +23,6 @@ const Currency = () => {
           "https://monxansh.appspot.com/xansh.json?currency=USD|EUR|JPY|GBP|RUB|CNY|KRW"
         );
         setData(response.data);
-        console.log("data", response.data);
       } catch (error: any) {
         setError(error);
       } finally {
@@ -33,6 +33,17 @@ const Currency = () => {
     fetchData();
   }, []);
 
+  if (!data) {
+    return (
+        <div className="page-wrapper">
+            <div className="row">
+                <div className="col-md-12">
+                    <Loader/>;
+                </div>
+            </div>
+        </div>
+    )
+  }
   return (
     <div className="marquee">
       <div className="container">

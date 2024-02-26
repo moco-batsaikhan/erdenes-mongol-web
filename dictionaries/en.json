@@ -65,7 +65,11 @@
     },
     "about": {
       "title": "ABOUT US",
-      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources."
+      "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
+      "purpose": "Purpose",
+      "vision": "Vision",
+      "principles": "Principles",
+      "slogan": "Slogan"
     },
     "logistic": {
       "title": "Logistic",
@@ -76,11 +80,20 @@
       "description": "This is the about page"
     },
     "about-team": {
-      "title": "About Us",
+      "title": "About Team",
       "description": "This is the about page"
     },
     "about-structure": {
       "title": "Company structure"
-  }
+  },
+    "development-history": {
+      "title": "development history"
+  },
+  "about-employees": {
+    "title": "Employees"
+},
+"job-ads": {
+  "title": "Job ads"
+}
   }
 }

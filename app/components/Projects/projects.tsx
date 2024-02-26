@@ -26,13 +26,11 @@ const Projects = ({
   useEffect(() => {
     const fetchData = async () => {
       try {
-        console.log("filter map", filter);
         const response = await axios.get(
           `${baseURL}/api/map-data/all/${filter}`
         );
         if (response.data && response.data.data) {
           setData(response.data.data);
-          console.log("response", data);
         } else {
           console.error("API response data is null");
         }

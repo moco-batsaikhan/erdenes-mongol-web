@@ -1,25 +1,29 @@
 'use client'
-
 import axios from "axios";
-import { Key, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import Loader from "../Loader/Loader";
 
 
-const History: React.FC = () =>{
+export default function History({
+  baseURL
+}: {
+  baseURL: string | undefined;
+}) 
+
+{
 
   const [data, setData] = useState<any | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
-        `http://localhost:3000/api/api/development-history`
+        `${baseURL}/api/development-history`
       );
       setData(response.data.data);
     };
 
     fetchData();
   }, []);
-
-  console.log("set", data)
 
 
     return  (
@@ -47,11 +51,10 @@ const History: React.FC = () =>{
         ))}
         </div>
         ) : (
-          <p></p>
+          <Loader/>
         )}
       </div>
 
       </>
     ) 
 }
-export default History;

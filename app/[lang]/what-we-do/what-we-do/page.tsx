@@ -20,7 +20,7 @@ export default async function AboutWhat({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang}  title={page.about.title} />
+          <TitleBanner lang={lang} title={page.about.title} />
           <div className="content-inner">
             <section
               id="section-about"

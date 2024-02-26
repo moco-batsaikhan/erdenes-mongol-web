@@ -4,7 +4,7 @@
 
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-rgb: 0, 0, 0; /* Use a single variable for background color */
+  --background-rgb: white; /* Use a single variable for background color */
 }
 
 @media (prefers-color-scheme: dark) {

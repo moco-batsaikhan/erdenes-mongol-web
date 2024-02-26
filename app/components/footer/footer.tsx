@@ -1,10 +1,35 @@
+"use client";
+import { Key, useEffect, useState } from "react";
 import Link from 'next/link'
+import axios from "axios";
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import './footer.css'
 
-export default async function Footer({ lang }: { lang: Locale }) {
-  const { navigation } = await getDictionary(lang)
+interface footerItem {
+  id: number;
+  name: string;
+  type: string;
+  clickType: string;
+  active: boolean;
+  link: string;
+  newsTypeId: number;
+  newsId: number;
+}
+
+export default function Footer({ lang, baseURL }: { lang: Locale, baseURL: string | undefined; }) {
+
+  const [data, setData] = useState<footerItem[] | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `${baseURL}/api/menu/footer?lang=${lang}`
+      );
+      setData(response.data.data);
+    };
+    fetchData();
+  }, [lang, baseURL]);
 
   return (
     <footer id="footer" className="footer footer-1 footer-bg-img" >
@@ -13,12 +38,12 @@ export default async function Footer({ lang }: { lang: Locale }) {
         <div className="color-overlay"></div>
         <div className="container">
           <div className="row">
-            <div className="col-lg-4 widget text-widget">
+            <div className="col-lg-4 text-widget">
               <div className="widget-title">
-                <h3 className="title typo-white">About Zegen</h3>
+                <h3 className="title typo-white">КОМПАНИЙН ТАНИЛЦУУЛГА</h3>
               </div>
               <div className="widget-text margin-bottom-30">
-                <p>Zegen Church WordPress Theme is professionally designed for non-profit church, modern church, prayer group, Christian, charity, non-profit organization. Grab it soon!</p>
+                <p>“Эрдэнэс Монгол” ХХК нь 2007 оны 2 дугаар сарын 22-ны өдөр Монгол Улсын стратегийн ач холбогдол бүхий ашигт малтмалын орд болон стратегийн ач холбогдол бүхий эрдэс баялгийн ордыг ашиглахтай холбоотой харилцаанд төрийн төлөөллийг хэрэгжүүлэх зорилгоор үүсгэн байгуулагдсан.</p>
               </div>
               <div className="social-icons">
                 <a href="#" className="social-fb"><span className="ti-facebook"></span></a>
@@ -28,23 +53,47 @@ export default async function Footer({ lang }: { lang: Locale }) {
                 <a href="#" className="social-youtube"><span className="ti-youtube"></span></a>
             </div>
             </div>
-            <div className="col-lg-2 widget text-widget">
+            <div className="col-lg-2 text-widget">
               <div className="widget-title">
-                <h3 className="title typo-white">Quick Links</h3>
+                <h3 className="title typo-white">ХОЛБООС</h3>
               </div>
               <div className="menu-quick-links">
-                <ul className="menu">
+                {/* <ul className="menu">
                   <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
                   <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
                   <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
                   <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
                   <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                </ul>
+                </ul> */}
+                {data ? (
+                      <ul className="menu">
+                        {data.map((item: any, index: Key | null | undefined) => (
+                          <li key={index} className={'menu-item dropdown ' + (item.clickType == "DROPDOWN" ? 'dropdown-sub' : '')} style={{}}>
+                            <Link
+                              href={
+                                item.clickType == "LINK"
+                                  ? `/${lang}${item.link}`
+                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined 
+                                    ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+                                    : item.clickType == "REDIRECT"
+                                      ? `/${lang}/news/section/${item.newsId}`
+                                      : ""
+                              }
+                            >
+                              {item.name}
+                            </Link>
+                          </li>
+                        ))
+                        }
+                      </ul>
+                    ) : (
+                      <p className="text-dark"></p>
+                    )}
               </div>
             </div>
-            <div className="col-lg-6 widget contact-info-widget">
+            <div className="col-lg-6 contact-info-widget">
               <div className="widget-title">
-                <h3 className="title typo-white">Newsletter</h3>
+                <h3 className="title typo-white">ИМЭЙЛ ХОЛБОХ</h3>
               </div>
               <p>Sign up for our weekly newsletter to stay updated on all news and events at Zegen Church. Email updates on new product Announcements, Gift Ideas, Special Promotions and More.</p>
               <div className="mailchimp-widget-wrap">
@@ -71,7 +120,7 @@ export default async function Footer({ lang }: { lang: Locale }) {
                             <ul className="footer-bottom-items float-left">
                                 <li className="nav-item">
                                     <div className="nav-item-inner">
-                                        Copyrights  © 2022 <a href="index.html">Zegen</a>. Designed by <a href="http://zozothemes.com/">Zozothemes</a><span className="heart-color">♥</span>
+                                        Copyrights  © 2022 <a href="#">Erdebnes Mongol</a>. Designed by <a href="http://zozothemes.com/">Zozothemes</a><span className="heart-color">♥</span>
                                     </div>
                                 </li>
                             </ul>

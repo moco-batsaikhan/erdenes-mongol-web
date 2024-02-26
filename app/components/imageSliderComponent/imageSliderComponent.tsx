@@ -9,7 +9,6 @@ import "owl.carousel/dist/assets/owl.theme.default.css";
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
-
 const ImageSliderComponent = (imageURLs: { imageURLs: string[] }) => {
   return (
     <div className="container mt-5">

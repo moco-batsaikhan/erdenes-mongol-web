@@ -64,7 +64,12 @@
     },
     "about": {
       "title": "关于我们",
-      "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。"
+      "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。",
+      "purpose": "关于我们",
+      "vision": "关于我们",
+      "principles": "关于我们",
+      "slogan": "关于我们"
+
     },
     "logistic": {
       "title": "Logistic",
@@ -80,6 +85,15 @@
     },
     "about-structure": {
       "title": "关于我们"
-  }
+  },
+  "development-history": {
+    "title": "发展历程"
+},
+"about-employees": {
+  "title": "发展历程"
+},
+"job-ads": {
+  "title": "发展历程"
+}
   }
 }

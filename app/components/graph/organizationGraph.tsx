@@ -1,44 +1,115 @@
 "use client";
+import React from "react";
 import { OrganizationGraph } from "@ant-design/graphs";
 
 interface GraphRendererProps {
   data: any;
 }
 
-const DemoOrganizationGraph : React.FC<GraphRendererProps> = ({data}) => {
-  
-  return (
-    <OrganizationGraph
-      data={data}
-      nodeCfg={{
-        style: (node: any) => {
-          return node.id === "joel"
-            ? {
-                fill: "#91d5ff",
-                stroke: "#91d5ff",
-              }
-            : {};
+const DemoOrganizationGraph: React.FC = () => {
+  const data = {
+    id: 'root',
+    value: {
+      name: '股东会',
+    },
+    children: [
+      {
+        id: 'joel',
+        value: {
+          name: 'Joel Alan',
         },
-        label: {
-          style: (node: any, group: any, type: any) => {
-            const styles: any = {
-              icon: {
-                width: 32,
-                height: 32,
+        children: [
+          {
+            id: 'c1',
+            value: {
+              name: 'c1',
+            },
+            children: [
+              {
+                id: 'c1-1',
+                value: {
+                  name: 'c1-1',
+                },
               },
-              title: {
-                fill: "#fff",
+              {
+                id: 'c1-2',
+                value: {
+                  name: 'c1-2',
+                },
+                children: [
+                  {
+                    id: 'c1-2-1',
+                    value: {
+                      name: 'c1-2-1',
+                    },
+                  },
+                  {
+                    id: 'c1-2-2',
+                    value: {
+                      name: 'c1-2-2',
+                    },
+                  },
+                ],
               },
-              name: {
-                fill: "#fff",
-              },
-            };
-            return node.id === "joel" ? styles[type] : {};
+            ],
           },
-        },
-      }}
-    />
-  );
+          {
+            id: 'c2',
+            value: {
+              name: 'c2',
+            },
+          },
+          {
+            id: 'c3',
+            value: {
+              name: 'c3',
+            },
+            children: [
+              {
+                id: 'c3-1',
+                value: {
+                  name: 'c3-1',
+                },
+              },
+              {
+                id: 'c3-2',
+                value: {
+                  name: 'c3-2',
+                },
+                children: [
+                  {
+                    id: 'c3-2-1',
+                    value: {
+                      name: 'c3-2-1',
+                    },
+                  },
+                  {
+                    id: 'c3-2-2',
+                    value: {
+                      name: 'c3-2-2',
+                    },
+                  },
+                  {
+                    id: 'c3-2-3',
+                    value: {
+                      name: 'c3-2-3',
+                    },
+                  },
+                ],
+              },
+              {
+                id: 'c3-3',
+                value: {
+                  name: 'c3-3',
+                },
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  };
+  return <OrganizationGraph data={data} behaviors={['drag-canvas', 'zoom-canvas', 'drag-node']} />;
 };
 
 export default DemoOrganizationGraph;

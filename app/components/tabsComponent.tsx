@@ -9,7 +9,7 @@ interface TabsComponentProps {
 }
 
 const TabsComponent: React.FC<TabsComponentProps> = ({ data }) => {
-  const [selectedDetail, setSelectedDetail] = useState<any>(data[0]); // State to hold selected detail
+  const [selectedDetail, setSelectedDetail] = useState<any>(data[0]); 
 
   const handleItemClick = (detail: any) => {
     setSelectedDetail(detail); 

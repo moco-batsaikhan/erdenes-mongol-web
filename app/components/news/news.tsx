@@ -5,8 +5,10 @@ import dynamic from "next/dynamic";
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 import axios from "axios";
+import Link from 'next/link';
 import { Locale } from "@/i18n.config";
 import { format } from "date-fns";
+import Loader from "../Loader/Loader";
 
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
@@ -44,6 +46,17 @@ const News = ({
     fetchData();
   }, [lang, baseURL]);
 
+  if (!data) {
+    return (
+      <div className="page-wrapper">
+        <div className="row">
+          <div className="col-md-12">
+            <Loader />;
+          </div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className="container mt-5">
       <div className="row">
@@ -89,9 +102,9 @@ const News = ({
                       <div className="blog-details">
                         <div className="blog-title">
                           <h4 className="margin-bottom-10">
-                            <a href="#" className="blog-name">
+                            <Link href={`/${lang}/news/${item.id}`} className="blog-name">
                               {item.title}
-                            </a>
+                            </Link>
                           </h4>
                         </div>
                       </div>
