@@ -15,7 +15,14 @@ const ImageSliderComponent = (imageURLs: { imageURLs: string[] }) => {
       <div className="row">
         <div className="col-md-12">
           <div className="">
-            <OwlCarousel className="blog-main-wrapper blog-style-1">
+            <OwlCarousel
+              className="blog-main-wrapper blog-style-1"
+              responsive={{
+                0: { items: 1, nav: false },
+                600: { items: 2, nav: false },
+                1000: { items: 3, nav: false },
+              }}
+            >
               {imageURLs.imageURLs.map((item, index) => (
                 <div key={index} className="item ">
                   <div className="blog-inner only-image">

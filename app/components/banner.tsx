@@ -20,18 +20,19 @@ export default async function Banner({ lang }: { lang: Locale }) {
         backgroundAttachment: "fixed",
       }}
     >
-      <div className="basic-container">
+      <div className="container">
         <div className="">
           <div className="col-9 text-center " style={{ marginTop: "10rem" }}>
             <div className="section-title typo-white mb-0 text-left">
-              <span className="sub-title theme-color text-uppercase">
+              <span className="sub-title  banner-title text-uppercase">
                 {data.news ? banner.title : ""}
               </span>
-              <h2 className="section-title text-white margin-top-5 mb-4">
+              <h2 className="section-title text-white margin-top-5 mb-4 text-uppercase">
                 {data.news ? data.news.title : ""}
               </h2>
               <p
                 style={{
+                  color:"rgb(255 255 255 / 74%)",
                   maxWidth: "170ch",
                   overflow: "hidden",
                   textOverflow: "ellipsis",
@@ -43,7 +44,7 @@ export default async function Banner({ lang }: { lang: Locale }) {
             </div>
             <p className="text-left">
               {data.news ? (
-                <a href={`${lang}/news/5`} className="btn  btn-large mr-auto">
+                <a href={`${lang}/news/5`} className="btn btn-large btn-transparent mr-auto">
                   {buttons.more}
                 </a>
               ) : (

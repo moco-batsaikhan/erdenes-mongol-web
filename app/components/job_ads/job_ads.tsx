@@ -34,9 +34,9 @@ const JobAds = ({ page, buttons, lang }: { page: any; buttons: any, lang: Locale
                     }}
                   >
                     <div className="flip-box-icon margin-bottom-40">
-                      <span className="text-center flip-icon-middle ti-headphone-alt"></span>
+                      <span className="text-center text-white flip-icon-middle ti-headphone-alt"></span>
                     </div>
-                    <h3 className="flip-box-title text-white margin-bottom-30">
+                    <h3 className="flip-box-title text-white margin-bottom-30 pl-4 pr-4">
                       {page.home.jobAds.contact.title}
                     </h3>
                     <div className="flip-content text-white pl-3 pr-3">
@@ -84,16 +84,16 @@ const JobAds = ({ page, buttons, lang }: { page: any; buttons: any, lang: Locale
             <div className="col-xl-8 ps-xl-4">
               <div className="section-title-wrapper">
                 <div className="title-wrap mb-0">
-                  <div className="section-title">
+                  <div className="section-title mb-0">
                     <span className="sub-title theme-color text-uppercase">
                       {page.home.jobAds.title}
                     </span>
-                    <h2 className="section-title margin-top-5 text-white">
+                    <h2 className="section-title mb-0 margin-top-5 text-white">
                       {page.home.jobAds.title2}
                     </h2>
                   </div>
                   <div className="pad-top-15">
-                    <p className="margin-bottom-10 text-white">
+                    <p className="margin-bottom-10 text-white" style={{color:"rgb(255 255 255 / 74%) !important"}}>
                       {page.home.jobAds.description}
                     </p>
                   </div>

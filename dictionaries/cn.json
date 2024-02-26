@@ -5,11 +5,28 @@
     "contact": "关于",
     "about-team": "关于"
   },
-  "banner":{
-      "title": "趋势新闻"
+  "banner": {
+    "title": "趋势新闻",
+    "oldNews": "旧闻",
+    "minutsNews": "xxx 几分钟前",
+    "hoursNews": "xxx 几小时前",
+    "daysNews": "xxx 几天前",
+    "weekNews": "xxx 几周前"
   },
   "buttons": {
-    "more": "更"
+    "more": "更",
+    "signUp": "报名"
+  },
+  "footer": {
+    "title": "关于我们",
+    "links":"链接",
+    "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。",
+    "emailTitle": "注册邮件",
+    "emailDescription": "订阅我们的每周通讯，随时了解泽根教堂的所有新闻和活动。 有关新产品公告、礼品创意、特别促销等的电子邮件更新。",
+    "emailPlaceholder": "电子邮件地址",
+    "copyRight": "版权所有 © yyyy Erdenes Mongol LLC",
+    "privacy": "隐私",
+    "contact": "联系我们"
   },
   "page": {
     "home": {
@@ -60,7 +77,7 @@
         "title": "子公司",
         "title2": "子公司"
       },
-      "slogan":"管理自然资源，创造价值和成果。"
+      "slogan": "管理自然资源，创造价值和成果。"
     },
     "about": {
       "title": "关于我们",
@@ -69,7 +86,6 @@
       "vision": "关于我们",
       "principles": "关于我们",
       "slogan": "关于我们"
-
     },
     "logistic": {
       "title": "Logistic",
@@ -85,15 +101,15 @@
     },
     "about-structure": {
       "title": "关于我们"
-  },
-  "development-history": {
-    "title": "发展历程"
-},
-"about-employees": {
-  "title": "发展历程"
-},
-"job-ads": {
-  "title": "发展历程"
-}
+    },
+    "development-history": {
+      "title": "发展历程"
+    },
+    "about-employees": {
+      "title": "发展历程"
+    },
+    "job-ads": {
+      "title": "发展历程"
+    }
   }
 }

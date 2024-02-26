@@ -8,6 +8,7 @@ import logo from "@/public/img/Logo.png";
 import { Key, useEffect, useState } from "react";
 import SubMenu from "./subMenu";
 import { usePathname } from "next/navigation";
+import Loader from "./Loader/Loader";
 
 interface headerItem {
   id: number;
@@ -30,6 +31,8 @@ export default function Header({
   baseURL: string | undefined;
 }) {
   const [data, setData] = useState<headerItem[] | null>(null);
+  const [showBar, setShowBar] = useState(false);
+  const [subNav, setSubNav] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -37,9 +40,8 @@ export default function Header({
         `${baseURL}/api/menu/header?lang=${lang}`
       );
       setData(response.data.data);
-
     };
-
+  
     fetchData();
   }, [lang, baseURL]);
   // const data = response.data.data;
@@ -48,9 +50,16 @@ export default function Header({
   return (
     <div>
       <header>
-        <div className="header-inner header-1 header-absolute">
-          <div className="topbar" style={{ backgroundColor: "#00424266" }}>
-            <div className="basic-container clearfix">
+        <div className="header-inner  header-1 header-absolute">
+          <div
+            className="topbar"
+            style={
+              whitePaths.includes(pathname)
+                ? { display: "block" }
+                : { display: "none" }
+            }
+          >
+            <div className="container clearfix">
               <ul className="nav topbar-items pull-right">
                 <li>
                   <LocaleSwitcher />
@@ -76,40 +85,149 @@ export default function Header({
                         </a>
                       </li>
                     </ul>
-                    {data ? (
-                      <ul className="nav navbar-items pull-right space-x-5 text-white">
-                        {data.map((item: any, index: Key | null | undefined) => (
-                          <li key={index} className={'dropdown ' + (item.clickType == "DROPDOWN" ? 'dropdown-sub' : '')} style={{}}>
-                            <Link
-                              style={whitePaths.includes(pathname) ? { color: 'white' } : { color: 'black' }}
-                              href={
-                                item.clickType == "LINK"
-                                  ? `/${lang}${item.link}`
-                                  : item.clickType == "THUMBNAIL" && item.newsTypeId !== undefined
-                                    ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
-                                    : item.clickType == "REDIRECT"
-                                      ? `/${lang}/news/section/${item.newsId}`
-                                      : ""
-                              }
-                            >
-                              {item.name}
-                            </Link>
-                            {item.clickType == "DROPDOWN" ? (
-                              <ul className="dropdown-menu">
-                                <SubMenu lang={lang} id={item.id} baseURL={baseURL}></SubMenu>
-                              </ul>
-                            ) : null}
-                          </li>
-                        ))
-                        }
-
-                      </ul>
-                    ) : (
-                      <p className="text-dark"></p>
-                    )}
+                    <ul
+                      className="nav d-md-block navbar-items pull-right space-x-5 text-white "
+                      style={{ display: "none" }}
+                    >
+                      {data?.map((item: any, index: Key | null | undefined) => (
+                        <li
+                          key={index}
+                          className={
+                            "dropdown " +
+                            (item.clickType == "DROPDOWN" ? "dropdown-sub" : "")
+                          }
+                          style={{}}
+                        >
+                          <Link
+                            style={
+                              whitePaths.includes(pathname)
+                                ? { color: "white" }
+                                : { color: "black" }
+                            }
+                            href={
+                              item.clickType == "LINK"
+                                ? `/${lang}${item.link}`
+                                : item.clickType == "THUMBNAIL" &&
+                                  item.newsTypeId !== undefined
+                                ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+                                : item.clickType == "REDIRECT"
+                                ? `/${lang}/news/section/${item.newsId}`
+                                : ""
+                            }
+                            
+                          >
+                            {item.name}
+                          </Link>
+                          {item.clickType == "DROPDOWN" ? (
+                            <ul className="dropdown-menu">
+                              <SubMenu
+                                lang={lang}
+                                id={item.id}
+                                baseURL={baseURL}
+                              ></SubMenu>
+                            </ul>
+                          ) : null}
+                        </li>
+                      ))}
+                    </ul>
+                    <ul className="nav d-md-none navbar-items pull-right space-x-5 text-white ">
+                      <li>
+                        <a
+                          href="#"
+                          className="zmm-toggle img-before"
+                          style={
+                            whitePaths.includes(pathname)
+                              ? { color: "white" }
+                              : { color: "black" }
+                          }
+                          onClick={() => {
+                            setShowBar((oldVal) => !oldVal);
+                          }}
+                        >
+                          <i className="ti-menu"></i>
+                        </a>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </nav>
+            </div>
+          </div>
+          <div
+            className="zmm-wrapper"
+            style={showBar == true ? { left: "0" } : { left: "-100%" }}
+          >
+            <a
+              href="#"
+              className="zmm-close close"
+              onClick={() => {
+                setShowBar((oldVal) => !oldVal);
+              }}
+            ></a>
+            <div className="zmm-inner bg-white typo-dark mt-3">
+              <div className="zmm-main-nav">
+                <ul className="navbar-main text-dark theme-mobile-menu">
+                  {data?.map((item: any, index: Key | null | undefined) => (
+                    <li
+                      key={index}
+                      className={
+                        "dropdown " +
+                        (item.clickType == "DROPDOWN" ? "dropdown-sub" : "")
+                      }
+                      onClick={() => {
+                        if (subNav == index) {
+                          setSubNav(null);
+                        } else {
+                          setSubNav(index);
+                        }
+                      }}
+                      style={{}}
+                    >
+                      <Link
+                        href={
+                          item.clickType == "LINK"
+                            ? `/${lang}${item.link}`
+                            : item.clickType == "THUMBNAIL" &&
+                              item.newsTypeId !== undefined
+                            ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+                            : item.clickType == "REDIRECT"
+                            ? `/${lang}/news/section/${item.newsId}`
+                            : ""
+                        }
+                        onClick={() => {
+                          if (item.clickType!="DROPDOWN") {
+                            setShowBar((oldVal) => !oldVal);
+                          }
+                        }}
+                        data-toggle="collapse"
+                        data-target={`#collapseExample${index}`}
+                        aria-expanded="false"
+                        aria-controls={`collapseExample${index}`}
+                      >
+                        {item.name}
+                      </Link>
+                      {item.clickType == "DROPDOWN" ? (
+                        <>
+                          <ul
+                            className={`sub-menus ${
+                              subNav == index ? " show " : ""
+                            }`}
+                            id={`collapseExample${index}`}
+                          >
+                            <SubMenu
+                              lang={lang}
+                              id={item.id}
+                              baseURL={baseURL}
+                            ></SubMenu>
+                          </ul>
+                          <span className="zmm-dropdown-toggle ti-angle-down"></span>
+                        </>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="search-form-wrapper margin-top-30"></div>
             </div>
           </div>
         </div>

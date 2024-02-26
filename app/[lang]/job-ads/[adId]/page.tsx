@@ -13,7 +13,7 @@ export default async function JobAdsNews({
 }) {
     let item = null;
     try {
-        const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads/${adId}`);
+        const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads/${adId}?lang=${lang}`);
         item = res.data.data;
     } catch (error) {
         console.error("Error fetching item:", error);

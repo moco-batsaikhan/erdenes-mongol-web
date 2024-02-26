@@ -13,7 +13,7 @@ export default async function AboutTeam({
 }) {
   const { page } = await getDictionary(lang);
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/1`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/1?lang=${lang}`);
   const data: any = res.data.data;
 
   return (
