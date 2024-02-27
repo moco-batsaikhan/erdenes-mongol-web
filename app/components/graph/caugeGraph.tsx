@@ -2,12 +2,17 @@
 import { useEffect } from "react";
 import { Gauge } from "@ant-design/plots";
 
-const DemoGaugeGraph = () => {
+
+interface GraphRendererProps {
+  data: any;
+}
+
+const DemoGaugeGraph: React.FC<GraphRendererProps> = ({data}) => {
   useEffect(() => {
     const container = document.getElementById("container");
     if (container) {
       const config = {
-        percent: 0.75,
+        percent: `${data.percent}`,
         range: {
           ticks: [0, 1 / 3, 2 / 3, 1],
           color: ["#F4664A", "#FAAD14", "#30BF78"],
