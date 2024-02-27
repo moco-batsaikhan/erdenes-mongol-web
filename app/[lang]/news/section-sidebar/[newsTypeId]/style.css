@@ -1,0 +1,12 @@
+.blog-inner {
+    min-height: 440px;
+}
+
+.blog-link {
+    position: absolute;
+    bottom: 30px;
+
+}
+.blog-designation{
+    margin-bottom: 2rem;
+}

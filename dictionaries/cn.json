@@ -15,7 +15,9 @@
   },
   "buttons": {
     "more": "更",
-    "signUp": "报名"
+    "signUp": "报名",
+    "next":"下一个",
+    "last":"最后的"
   },
   "footer": {
     "title": "关于我们",

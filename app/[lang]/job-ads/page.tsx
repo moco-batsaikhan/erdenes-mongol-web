@@ -10,15 +10,21 @@ import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import Pagination from '@/app/components/pagination/pagination'
 import Loader from '@/app/components/Loader/Loader';
 
-export default async function JobAds({
-	params: { lang }
-}: {
-	params: { lang: Locale }
-}) {
-	const { page } = await getDictionary(lang)
-	const PageSize = parseInt(process.env.PAGE_SIZE || '1', 10);
-	const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads?lang=${lang}`);
+// app/posts/page.ts
+type Props = {
+	params: { lang: Locale },
+	searchParams: { [key: string]: string | string[] | undefined },
+}
+
+
+export default async function JobAds(props: Props) {
+	const searchParams = props.searchParams;
+	const lang = props.params.lang;
+	const currentPage = searchParams.page ? searchParams.page as any : 1;
+	const { page, buttons } = await getDictionary(lang)
+	const res = await axios.get(`${process.env.BACKEND_URL}/api/job-ads?page=${currentPage}&lang=${lang}`);
 	const data: any = res.data.data;
+	const PageSize = Math.ceil(res.data.count / res.data.pagesize);
 	return (
 		<div className="page-wrapper">
 			<div className="page-wrapper-inner">
@@ -60,7 +66,7 @@ export default async function JobAds({
 																					</div>
 																					<div className="post-meta bottom-meta margin-top-20">
 																						<div className="sermon-link">
-																							<Link href={`/${lang}/job-ads/${item.id}`} className="link theme-color">Read More</Link>
+																							<Link href={`/${lang}/job-ads/${item.id}`} className="link theme-color">{buttons.more}</Link>
 																						</div>
 																					</div>
 																				</div>
@@ -73,7 +79,7 @@ export default async function JobAds({
 																<Loader />
 															}
 														</div>
-														<Pagination currentPage={1} totalPages={PageSize} lang={lang} />
+														<Pagination currentPage={currentPage} totalPages={PageSize} buttons={buttons} />
 													</div>
 												</div>
 											</div>

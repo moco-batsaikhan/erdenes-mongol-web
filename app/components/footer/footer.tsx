@@ -46,7 +46,7 @@ export default function Footer({
           <div className="color-overlay"></div>
           <div className="container">
             <div className="row">
-              <div className="col-lg-4 text-widget">
+              <div className="col-lg-7 text-widget">
                 <div className="widget-title">
                   <h3 className="title typo-white">{footer.title}</h3>
                 </div>
@@ -62,29 +62,13 @@ export default function Footer({
                   <a href="#" className="social-twitter">
                     <span className="ti-twitter"></span>
                   </a>
-                  <a href="#" className="social-instagram">
-                    <span className="ti-instagram"></span>
-                  </a>
-                  <a href="#" className="social-pinterest">
-                    <span className="ti-pinterest"></span>
-                  </a>
-                  <a href="#" className="social-youtube">
-                    <span className="ti-youtube"></span>
-                  </a>
                 </div>
               </div>
-              <div className="col-lg-2 text-widget">
+              <div className="col-lg-5 text-widget">
                 <div className="widget-title">
                   <h3 className="title typo-white">{footer.links}</h3>
                 </div>
                 <div className="menu-quick-links">
-                  {/* <ul className="menu">
-                  <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                  <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                  <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                  <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                  <li className="menu-item"><Link href={`/${lang}`}>Home</Link></li>
-                </ul> */}
                   {data ? (
                     <ul className="menu">
                       {data.map((item: any, index: Key | null | undefined) => (
@@ -118,36 +102,6 @@ export default function Footer({
                   )}
                 </div>
               </div>
-              <div className="col-lg-6 contact-info-widget">
-                <div className="widget-title">
-                  <h3 className="title typo-white">{footer.emailTitle}</h3>
-                </div>
-                <p>{footer.emailDescription}</p>
-                <div className="mailchimp-widget-wrap">
-                  <form
-                    id="subscribe-form-1"
-                    className="subscribe-form"
-                    action="inc/function.php"
-                  >
-                    <div className="input-group add-on">
-                      <input
-                        type="text"
-                        className="form-control"
-                        name="mcemail"
-                        autoComplete="off"
-                        id="mcemail-1"
-                        placeholder={footer.emailPlaceholder}
-                      />
-                      <div className="input-group-btn">
-                        <button className="subscribe-btn" type="submit">
-                          {buttons.signUp}
-                        </button>
-                      </div>
-                    </div>
-                    <p className="subscribe-status-msg hide"></p>
-                  </form>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -166,14 +120,6 @@ export default function Footer({
                       )}
                       .
                     </div>
-                  </li>
-                </ul>
-                <ul className="footer-bottom-items footer-menu float-right">
-                  <li className="nav-item">
-                    <a href="#">{footer.privacy}</a>
-                  </li>
-                  <li className="nav-item">
-                    <a href="#">{footer.contact}</a>
                   </li>
                 </ul>
               </div>

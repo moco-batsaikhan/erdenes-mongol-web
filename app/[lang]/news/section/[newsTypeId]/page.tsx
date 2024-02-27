@@ -3,8 +3,6 @@ import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import React, { Key } from 'react';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
-import Search from '@/app/components/search-form/search'
-import Sidebar from '@/app/components/sidebar/sidebar'
 import NewsBox from '@/app/components/news-box/newsBox'
 import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
@@ -14,7 +12,7 @@ export default async function Section({
 }: {
   params: { lang: Locale, newsTypeId: string }
 }) {
-  const { page } = await getDictionary(lang)
+  const { page, buttons } = await getDictionary(lang)
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}?lang=${lang}`);
   const data: any = res.data.data;
@@ -56,7 +54,7 @@ export default async function Section({
                                     id: `${item.id}`,
                                     mnHeadline: `${item.headLine}`,
                                     image: `${item.imageUrl}`
-                                  }} lang={lang} />
+                                  }} lang={lang} buttons={buttons} />
                                 </div>
                               </div>
                             ))}

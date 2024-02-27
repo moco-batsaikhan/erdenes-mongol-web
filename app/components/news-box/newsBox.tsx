@@ -13,11 +13,12 @@ interface NewsBoxProps {
         mnHeadline: string;
         image: string
     };
-    lang: Locale
+    lang: Locale,
+    buttons: any
 }
 
 
-const NewsBox: React.FC<NewsBoxProps> = ({ item, lang }) => {
+const NewsBox: React.FC<NewsBoxProps> = ({ item, lang, buttons }) => {
 
     return (
         <div className="isotope-item">
@@ -38,11 +39,16 @@ const NewsBox: React.FC<NewsBoxProps> = ({ item, lang }) => {
                     </div>
                     <div className="blog-details">
                         <div className="blog-title">
-                            <h4 className="margin-bottom-10">{item.mnTitle}</h4>
+                            <h5 className="margin-bottom-10">{item.mnTitle}</h5>
                         </div>
                         <div className="post-desc mt-2">
+
+                            <div className="blog-designation">
+                                <p className="mb-0">{item.mnHeadline}</p>
+                            </div>
+
                             <div className="blog-link">
-                                <Link href={`/${lang}/news/${item.id}`} className="link font-w-500">Read More</Link>
+                                <Link href={`/${lang}/news/${item.id}`} className="link font-w-500">{buttons.more}</Link>
                             </div>
                         </div>
                     </div>

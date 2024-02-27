@@ -1,46 +1,57 @@
-
 /*-------------------------------
 	31. Footer Styles
 ---------------------------------*/
 footer {
     color: #FFFFFF;
     background: #F9F9FB;
-	position: relative;
+    position: relative;
 }
+
 .footer-bg-img {
     background-repeat: no-repeat;
     background-position: 100% 0%;
     /* background-size: cover; */
     background-image: url('../../../public//img/footer-bg.png');
 }
+
 .footer .widget {
     padding-left: 15px;
     padding-right: 15px;
 }
+
 .footer-middle-wrap {
     padding-top: 80px;
     padding-bottom: 80px;
 }
+
 .footer-top-wrap {
     padding: 50px 0;
 }
+
 .footer-bottom-wrap {
     padding-bottom: 30px;
     padding-top: 30px;
 }
-.footer-top-wrap, .footer-middle-wrap, .footer-bottom-wrap {
-	position: relative;
+
+.footer-top-wrap,
+.footer-middle-wrap,
+.footer-bottom-wrap {
+    position: relative;
 }
+
 .footer-bottom-wrap {
     background: #002424;
 }
+
 .footer-bottom-wrap .social-icons a {
     height: auto;
     line-height: 1;
 }
+
 ul.footer-bottom-items {
     margin-bottom: 0;
 }
+
 .footer-middle-wrap .widget-title .title,
 .v-sticky-main-wrapper .widget-title .title {
     border-bottom: unset;
@@ -60,6 +71,7 @@ ul.footer-bottom-items {
     left: 8px;
     top: 9px;
 }
+
 .v-sticky-main-wrapper .widget-title .title::before {
     content: "";
     width: 31px;
@@ -70,13 +82,16 @@ ul.footer-bottom-items {
     left: 0;
     top: 15px;
 }
+
 .menu-quick-links ul li:first-of-type {
     padding-top: 0;
 }
-.menu-quick-links ul{
+
+.menu-quick-links ul {
     display: inline-block;
     list-style: none;
 }
+
 .menu-quick-links ul li {
     text-transform: capitalize;
     padding: 6px 0;
@@ -85,7 +100,7 @@ ul.footer-bottom-items {
 .menu-quick-links a {
     color: #051C2C;
     text-decoration: none;
-  }
+}
 
 footer .social-icons a {
     width: 40px;
@@ -101,40 +116,51 @@ footer .social-icons a {
     padding: 0;
     border-radius: 4px;
 }
+
 footer .social-icons a:hover {
     background-color: #333;
     color: #fff;
 }
+
 footer .social-icons a.social-fb {
     background: #3b5999;
 }
+
 footer .social-icons a.social-twitter {
     background: #55acee;
 }
+
 footer .social-icons a.social-instagram {
     background: #e4405f;
 }
+
 footer .social-icons a.social-pinterest {
     background: #bd081c;
 }
+
 footer .social-icons a.social-youtube {
     background: #cd201f;
 }
+
 .footer-list-posts li {
     display: flex;
     align-items: center;
 }
-.recent-posts .footer-list-posts > li:last-of-type {
+
+.recent-posts .footer-list-posts>li:last-of-type {
     padding-top: 10px;
 }
-.recent-posts .footer-list-posts > li:not(:last-of-type) {
+
+.recent-posts .footer-list-posts>li:not(:last-of-type) {
     padding: 10px 0 22px;
     border-bottom: solid 1px rgba(255, 255, 255, 0.17) !important;
     margin-bottom: 13px;
 }
+
 .footer-list-posts .side-image {
     float: left;
 }
+
 .footer-list-posts .side-image img {
     max-width: 70px;
     margin: 0 14px 5px 0;
@@ -144,9 +170,11 @@ footer .social-icons a.social-youtube {
     -moz-border-radius: 4px;
     border-radius: 4px;
 }
+
 .footer-list-posts .side-item-text {
     display: table-cell;
 }
+
 .footer-list-posts .side-item-text a {
     margin-bottom: 5px;
     display: block;
@@ -157,14 +185,17 @@ footer .social-icons a.social-youtube {
 .footer-menu li {
     display: inline-block;
 }
+
 .footer-menu li a {
     padding-right: 4px;
-	font-size: 13px;
+    font-size: 13px;
 }
+
 .footer-menu li:not(:last-of-type) a::after {
     content: "/";
     margin-left: 10px;
 }
+
 .footer-bottom-items {
     font-size: 12px;
     line-height: 16px;
@@ -172,65 +203,83 @@ footer .social-icons a.social-youtube {
 }
 
 /*Footer Light*/
-footer a, footer.bg-light a, footer.bg-overlay-light a {
+footer a,
+footer.bg-light a,
+footer.bg-overlay-light a {
     color: #9c9c9c;
 }
+
 /*Footer Dark*/
-footer a, footer.bg-dark a, footer.bg-overlay-dark a {
+footer a,
+footer.bg-dark a,
+footer.bg-overlay-dark a {
     color: #f7f7f7;
 }
-.bg-dark .latest-posts .footer-list-posts > li,
-.bg-dark-overlay-dark .latest-posts .footer-list-posts > li {
+
+.bg-dark .latest-posts .footer-list-posts>li,
+.bg-dark-overlay-dark .latest-posts .footer-list-posts>li {
     border-bottom: solid 1px #4b5258;
 }
-.bg-dark .widget-title .title, .bg-overlay-dark .widget-title .title {
+
+.bg-dark .widget-title .title,
+.bg-overlay-dark .widget-title .title {
     color: #fff;
 }
 
 /*Footer Overlay*/
-.bg-overlay-dark, .bg-overlay-light {
+.bg-overlay-dark,
+.bg-overlay-light {
     position: relative;
 }
+
 .section-bg-img,
 .div-bg-img {
     background-repeat: no-repeat;
     background-position: center center;
     background-size: cover;
 }
+
 .section-bg-img.bg-align-left {
     background-position: -800px 0px;
     background-repeat: no-repeat;
     background-size: cover;
 }
+
 .div-bg-img.bg-align-left2 {
     background-position: 258px 195px;
     background-repeat: no-repeat;
     background-size: 54% auto;
 }
+
 .div-bg-img.bg-align-top {
     background-position: 0px -76px;
     background-repeat: no-repeat;
     background-size: 100% auto;
 }
+
 .section-bg-img.bg-rc {
     background-repeat: repeat;
     background-size: contain;
 }
+
 .div-bg-img {
     margin: 0 0px;
 }
+
 .bg-overlay-dark .black-overlay {
     background: rgba(0, 0, 0, 0.87);
 }
-.bg-overlay-dark .latest-posts .footer-list-posts > li {
+
+.bg-overlay-dark .latest-posts .footer-list-posts>li {
     border-color: #515151;
 }
 
 .bg-overlay-light .white-overlay {
     background: rgba(255, 255, 255, 0.87);
 }
+
 .footer-overlay-dark .color-overlay {
-    background: rgba(0,22,47,0.92);
+    background: rgba(0, 22, 47, 0.92);
     z-index: 0;
     position: absolute;
     top: 0;
@@ -238,31 +287,44 @@ footer a, footer.bg-dark a, footer.bg-overlay-dark a {
     left: 0;
     right: 0;
 }
+
 .footer-overlay-dark .container {
     z-index: 1;
     position: relative;
 }
+
 .footer-1 .b-top {
     border-top: solid 1px #222222;
 }
-.subscribe-btn{
+
+.subscribe-btn {
     font-size: 15px;
     font-weight: 500;
     padding: 11px 30px;
-	color: #FFFFFF;
+    color: #FFFFFF;
     border-radius: 0px 4px 4px 0px;
-	border: unset;
+    border: unset;
     box-shadow: -3px 9px 16px -4px rgb(0 0 0 / 26%);
-	position: relative;
+    position: relative;
 }
-.widget-text{
+
+.widget-text {
     color: #051C2C;
 }
-.contact-info-widget>p{
+
+.contact-info-widget>p {
     color: #051C2C;
-    
+
 }
+
 /* .input-group-btn{
     background: #00B0B0;
     border-radius: 5px;
 } */
+
+
+ul {
+    display: grid;
+    grid-template-rows: repeat(5, min-content);
+    grid-auto-flow: column;
+}

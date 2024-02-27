@@ -46,7 +46,7 @@ const SubCompany = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL:
             <div className="">
               <Marquee className="track">
                 {data.map((item: any, index: React.Key | null | undefined) => (
-                  <div key={index} className="currency-container">
+                  <div key={index} className="">
                     <img
                       src={item.icon}
                       className="icon-img subIcons"
