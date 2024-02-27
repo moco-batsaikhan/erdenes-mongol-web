@@ -35,7 +35,7 @@ export default async function SectionNews({
             <div className="page-wrapper">
                 <div className="row">
                     <div className="col-md-12">
-                        <Loader />;
+                        <Loader />
                     </div>
                 </div>
             </div>
