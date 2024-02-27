@@ -112,13 +112,13 @@ export default async function AboutWhat({
                               </div>
                               <div className="post-meta bottom-meta ">
                                 <div className="sermon-link ">
-                                  <a
-                                    target="_blank"
-                                    href="sermon-details.html"
-                                    className="link theme-color underline underline-offset-4 "
+                                  <Link
+                                    href={`/${lang}/news/section/5 `}
+                                    as={`/${lang}/news/section/5 `}
+                                    className="link theme-color underline underline-offset-4"
                                   >
                                     {page.what.logistic_2.button}
-                                  </a>
+                                  </Link>
                                 </div>
                               </div>
                             </div>
@@ -155,13 +155,13 @@ export default async function AboutWhat({
                               </div>
                               <div className="post-meta bottom-meta ">
                                 <div className="sermon-link ">
-                                  <a
-                                    target="_blank"
-                                    href="sermon-details.html"
-                                    className="link theme-color underline underline-offset-4 "
+                                  <Link
+                                    href={`/${lang}/news/section/8 `}
+                                    as={`/${lang}/news/section/8`}
+                                    className="link theme-color underline underline-offset-4"
                                   >
-                                    {page.what.logistic_3.button}
-                                  </a>
+                                    {page.what.logistic_2.button}
+                                  </Link>
                                 </div>
                               </div>
                             </div>
@@ -198,13 +198,13 @@ export default async function AboutWhat({
                               </div>
                               <div className="post-meta bottom-meta ">
                                 <div className="sermon-link ">
-                                  <a
-                                    target="_blank"
-                                    href="sermon-details.html"
-                                    className="link theme-color underline underline-offset-4 "
+                                  <Link
+                                    href={`/${lang}/news/section/9 `}
+                                    as={`/${lang}/news/section/9 `}
+                                    className="link theme-color underline underline-offset-4"
                                   >
-                                    {page.what.logistic_4.button}
-                                  </a>
+                                    {page.what.logistic_2.button}
+                                  </Link>
                                 </div>
                               </div>
                             </div>
@@ -241,13 +241,13 @@ export default async function AboutWhat({
                               </div>
                               <div className="post-meta bottom-meta ">
                                 <div className="sermon-link ">
-                                  <a
-                                    target="_blank"
-                                    href="sermon-details.html"
-                                    className="link theme-color underline underline-offset-4 "
+                                  <Link
+                                    href={`/${lang}/news/section/10 `}
+                                    as={`/${lang}/news/section/10 `}
+                                    className="link theme-color underline underline-offset-4"
                                   >
-                                    {page.what.logistic_5.button}
-                                  </a>
+                                    {page.what.logistic_2.button}
+                                  </Link>
                                 </div>
                               </div>
                             </div>
