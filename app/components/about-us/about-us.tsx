@@ -11,7 +11,6 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
   
   const data: any = res.data.data;
 
-  console.log("data", data.description)
   return (
     <div className="mb-5 mt-2 container">
       <div className="row">

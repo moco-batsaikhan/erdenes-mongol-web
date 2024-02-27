@@ -83,16 +83,10 @@
     height: 70%;
   }
 
-  /* .change-green>p{
-    padding-top: 10px;
-  } */
   .change-green>span{
     margin-top: 5px;
   }
 
-  /* .change-red>p{
-    margin-top: 10px;
-  } */
   .change-red>span{
     margin-top: 5px;
   }
@@ -100,23 +94,57 @@
   .currency-en{
     display: flex;
     padding: 10px 0;
+    gap: 15px;
+  }
+
+  .currency-en-head{
+    display: flex;
     gap: 8px;
   }
 
   .exchange-red{
     display: flex;
-    margin-left: 5%;
     gap: 5px;
     color: #E82A00;
+    margin-top: 5px;
   }
 
   .exchange-green{
     display: flex;
-    margin-left: 5%;
     gap: 5px;
     color: #12BA7E;
+    margin-top: 5px;
+  }
+
+  .exchange-text{
+font-family: GIP;
+font-size: 15px;
+font-weight: 500;
+line-height: 24px;
+color: #051C2C;
+  }
+
+  .blog-main-wrapper{
+    margin-top: 15px;
   }
 
 .exchange>span{
-  margin-top: 15%;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.20000000298023224px;
 }
+
+.exchange>p{
+  font-family: GIP;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.20000000298023224px;
+  
+
+}
+
+
+
+

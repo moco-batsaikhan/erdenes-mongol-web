@@ -30,6 +30,7 @@ const Projects = ({
   const [filter, setFilter] = useState<string>("ALL");
   const [data, setData] = useState<MapItem[] | null>(null);
   const [isMobile, setIsMobile] = useState<boolean>(false);
+  const [activeButton, setActiveButton] = useState<string>("ALL");
 
 
   useEffect(() => {
@@ -66,6 +67,8 @@ const Projects = ({
 
   const handleFilterClick = (dataType: string) => {
     setFilter(dataType);
+    setActiveButton(dataType);
+    
   };
 
   return (
@@ -85,10 +88,10 @@ const Projects = ({
                 </div>
               </div>
               <div className="button-group">
-                <button onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
-                <button onClick={() => handleFilterClick("ORE")}>{page.home.projects.filterOre}</button>
-                <button onClick={() => handleFilterClick("STEEL")}>{page.home.projects.filterSteel}</button>
-                <button onClick={() => handleFilterClick("ALL")}>{page.home.projects.filterAll}</button>
+              <button className={activeButton === "IRON" ? "activeButton" : ""} onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
+                <button className={activeButton === "ORE" ? "activeButton" : ""} onClick={() => handleFilterClick("ORE")}>{page.home.projects.filterOre}</button>
+                <button className={activeButton === "STEEL" ? "activeButton" : ""} onClick={() => handleFilterClick("STEEL")}>{page.home.projects.filterSteel}</button>
+                <button className={activeButton === "ALL" ? "activeButton" : ""} onClick={() => handleFilterClick("ALL")}>{page.home.projects.filterAll}</button>
               </div>
             </div>
 

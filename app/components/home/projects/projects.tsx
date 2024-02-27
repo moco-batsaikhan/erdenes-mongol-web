@@ -17,7 +17,9 @@ import {
 import Loader from "../../Loader/Loader";
 import { enUS, mn, zhCN } from "date-fns/locale";
 
-
+const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
+  ssr: false,
+});
 
 interface newsItem {
   id: number;
