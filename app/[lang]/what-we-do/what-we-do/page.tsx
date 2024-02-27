@@ -17,7 +17,7 @@ export default async function AboutWhat({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title="Бид юу хийдэг вэ?" />
+          <TitleBanner lang={lang} title={page.what.title} />
           <div className="content-inner">
             <section id="" className="">
               <div className="content-wrapper pad-none">
@@ -27,20 +27,10 @@ export default async function AboutWhat({
                   <div className="container">
                     <div className="containers  justify-center items-center">
                       <p className="  container-fluid grid !max-w-[850px]  ">
-                        "Эрдэнэс Монгол" ХХК нь 2007 онд байгуулагдаж, уул
-                        уурхайн стратегийн ач холбогдол бүхий “Эрдэнэс Оюу
-                        Толгой” ХХК, “Эрдэнэс Таван толгой” ХК, “Багануур” ХК,
-                        “Шивээ Овоо” ХК болон бусад охин компаниудад төрийн
-                        төлөөллийг хэрэгжүүлэн ажиллаж байна.
+                        {page.what.description_1}
                       </p>
                       <p className="pb-10  container-fluid grid !max-w-[850px] ">
-                        Монгол Улсын байгалийн нөөцийг үр ашигтай ашиглаж, уул
-                        уурхай, дэд бүтэц, эрчим хүчний салбарт урт хугацааны
-                        хөрөнгө оруулалт хийх, бизнесийн үнэ цэнийг нэмэгдүүлж,
-                        хувьцаа эзэмшигч иргэдэд бодит үр ашгийг хүртээх, эдийн
-                        засгийн тогтвортой өсөлтийг хангах үндэсний хөрөнгө
-                        оруулалтын компани болох нь “Эрдэнэс Монгол” компанийн
-                        эрхэм зорилго юм.
+                        {page.what.description_2}
                       </p>
                     </div>
                     {/* Blog Main Wrap */}
@@ -64,7 +54,7 @@ export default async function AboutWhat({
                     {/* Container */}
 
                     <div className="flex justify-center items-center pt-10">
-                      <h1>КОМПАНИЙН ҮЙЛ АЖИЛЛАГААНЫ ЧИГЛЭЛ</h1>
+                      <h1>{page.what.companyActivity.title}</h1>
                     </div>
 
                     <div className="grid md:grid-cols-2   ">
@@ -82,25 +72,18 @@ export default async function AboutWhat({
                   </div>
                   <div className="mt-20">
                     <h2 className=" pb-2 flex  justify-center items-center ">
-                      АМЖИЛТЫН ХӨТӨЧ
+                      {page.what.success.titie}
                     </h2>
                     <p className=" pb-10  container-fluid grid !max-w-[880px] justify-center items-center">
-                      Бид хөрөнгө оруулалт болон санхүүгийн өндөр мэдлэгтэй,
-                      мэргэжилдээ чадварлаг, шилдэг хүний нөөцийг бүрдүүлэх
-                      замаар зорилгодоо хүрэх болно.
+                      {page.what.success.description}
                     </p>
                   </div>
                   <div className=" mt-20">
                     <h2 className="pb-2 flex justify-center items-center ">
-                      ХӨРӨНГӨ ОРУУЛАЛТЫН СТРАТЕГИ
+                      {page.what.strategy.title}
                     </h2>
                     <p className=" container-fluid grid !max-w-[880px] justify-center items-center">
-                      Тэргүүлэх технологи, дэлхийд хүлээн зөвшөөрөгдсөн
-                      стандартын дагуу чанартай, урт хугацааны хөрөнгө оруулалт
-                      хийнэ. Нөөцийг ухаалгаар удирдаж, санхүүгийн найдвартай эх
-                      үүсвэрийг бий болгож, өсөлтийг хангана. Охин болон
-                      бүрэлдэхүүн компаниудын өрсөлдөх чадварыг нэмэгдүүлэх цогц
-                      удирдлагын системийг нэвтрүүлж хөгжүүлнэ.
+                      {page.what.strategy.description}
                     </p>
                   </div>
                   {/* Container */}
