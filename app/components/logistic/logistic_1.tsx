@@ -2,14 +2,16 @@ import Image from "next/image";
 import AboutImage from "@/public/img/logistic/logistic_1.png";
 export default function Logistic_1() {
   return (
-    <div className="l-box l-page typo-white">
-      <div className="feature-content grid-cols-2">
-        <div className="feature-title">
-          <h5 className="mb-2">ДЭД БҮТЭЦ БА ТЭЭВЭР</h5>
+    <div className="l-box l-page grid md:grid-cols-1">
+      <div className="">
+        <div className="feature-title ">
+          <h5 className="mb-2 flex justify-center items-center md:justify-start md:items-start">
+            ДЭД БҮТЭЦ БА ТЭЭВЭР
+          </h5>
         </div>
         <div className="">
-          <div className="sermons-thumb relative">
-            <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
+          <div className="sm:grid sm:grid-cols-1">
+            <div className="lg:flex ">
               {/*Sermon Thumb*/}
               <div className="sermon-thumb pr-5 ">
                 <Image
@@ -20,8 +22,8 @@ export default function Logistic_1() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
-                <div className="sermon-details">
+              <div className="media-body pad-tb-20 text-[#586772]">
+                <div className="sermon-details text-justify">
                   <p>
                     Монгол Улсын Засгийн газрын 2013 оны “Нүүрсний экспортыг
                     дэмжих талаар авах зарим арга хэмжээний тухай” 299 дүгээр
@@ -32,7 +34,7 @@ export default function Logistic_1() {
                   <div className="sermon-info mt-2 pb-1">
                     <ul>
                       <li>
-                        <span className="title">
+                        <span className="title text-justify">
                           Тус авто зам нь хоёр урсгалтай, нэг тэнхлэг дэх голын
                           даралт 18 тн. бүхий хүнд даацын 2000автомашин хоногт
                           явж өнгөрөх зориулалттай ба 186 цэгт ус зайлуулах

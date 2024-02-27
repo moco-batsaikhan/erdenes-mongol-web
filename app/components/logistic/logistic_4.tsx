@@ -1,15 +1,17 @@
 import Image from "next/image";
-import AboutImage from "@/public/img/logistic/logistic_1.png";
+import AboutImage from "@/public/img/logistic/logistic_4.png";
 export default function Logistic_4() {
   return (
-    <div className="l-box l-page typo-white">
-      <div className="feature-content grid-cols-2">
+    <div className="l-box l-page grid md:grid-cols-1">
+      <div className="">
         <div className="feature-title">
-          <h5 className="mb-2">ДЭД БҮТЭЦ БА ТЭЭВЭР</h5>
+          <h5 className="mb-2 flex justify-center items-center md:justify-start md:items-start">
+            Эрчим хүч
+          </h5>
         </div>
         <div className="">
-          <div className="sermons-thumb relative">
-            <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
+          <div className="sm:grid sm:grid-cols-1">
+            <div className="lg:flex">
               {/*Sermon Thumb*/}
               <div className="sermon-thumb pr-5 ">
                 <Image
@@ -20,28 +22,24 @@ export default function Logistic_4() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
-                <div className="sermon-details">
+              <div className="media-body pad-tb-20 text-[#586772]">
+                <div className="sermon-details text-justify">
                   <p>
-                    Монгол Улсын Засгийн газрын 2013 оны “Нүүрсний экспортыг
-                    дэмжих талаар авах зарим арга хэмжээний тухай” 299 дүгээр
-                    тогтоолоор Тавантолгой-Гашуунсухайт чиглэлийн 239 км хатуу
-                    хучилттай авто замын өмчлөлийг “Эрдэнэс Монгол” ХХК-ийн
-                    мэдэлд шилжүүлсэн.
+                    Тавантолгой-Гашуун сухайт чиглэлийн зам дагуу байрлах шалган
+                    нэвтрүүлэх цэгүүд нь эрчим хүчний системээс алслагдмал
+                    байрладаг тул цахилгааны хэрэглээг дизель генератораар
+                    шийдвэрлэж байгаа бөгөөд үүнд их хэмжээний түлш зарцуулдаг.
                   </p>
                   <div className="sermon-info mt-2 pb-1">
                     <ul>
                       <li>
-                        <span className="title">
-                          Тус авто зам нь хоёр урсгалтай, нэг тэнхлэг дэх голын
-                          даралт 18 тн. бүхий хүнд даацын 2000автомашин хоногт
-                          явж өнгөрөх зориулалттай ба 186 цэгт ус зайлуулах
-                          байгууламж, зам дагуу долоон амрах талбай, түр зогсоол
-                          70, шалган нэвтрүүлэх дөрвөн цэгтэй бөгөөд автозамын
-                          мeнeжмeнт, ашиглалт, үйлчилгээ, засвар арчлалт,
-                          хамгаалалт, байнгын бэлэн байдал, аюулгүй найдвартай
-                          үйл ажиллагаа, удирдлага зохион байгуулалтыг “Гашуун
-                          сухайт авто зам” ХХК хариуцан ажиллаж байна.
+                        <span className="title  text-justify">
+                          Энэхүү түлшний зардлыг хэмнэх, байгаль орчинд үзүүлэх
+                          сөрөг нөлөөг арилгах үүднээс эхний ээлжинд Шалган
+                          нэвтрүүлэх цэг 1 болон 3-ын цахилгаан хэрэгцээг
+                          сэргээгдэх эрчим хүчээр хангах төслийн ТЭЗҮ-ийг 2017
+                          оны эхний хагаст боловсруулсан баэнэ онд багтаан
+                          хэрэгжүүлэхээр ажиллаж байна.
                         </span>{" "}
                       </li>
                     </ul>

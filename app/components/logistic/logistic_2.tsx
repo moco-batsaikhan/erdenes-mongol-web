@@ -1,15 +1,17 @@
 import Image from "next/image";
-import AboutImage from "@/public/img/logistic/logistic_1.png";
+import AboutImage from "../../../public/img/logistic/logistic_2.png";
 export default function Logistic_2() {
   return (
-    <div className="l-box l-page typo-white">
-      <div className="feature-content grid-cols-2">
+    <div className="l-box l-page grid md:grid-cols-1">
+      <div className="">
         <div className="feature-title">
-          <h5 className="mb-2">ДЭД БҮТЭЦ БА ТЭЭВЭР</h5>
+          <h5 className="mb-2  flex justify-center items-center md:justify-start md:items-start">
+            Зам засвар, арчлалт, шуурхай бэлэн байдал:
+          </h5>
         </div>
         <div className="">
-          <div className="sermons-thumb relative">
-            <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
+          <div className="sm:grid sm:grid-cols-1">
+            <div className="lg:flex">
               {/*Sermon Thumb*/}
               <div className="sermon-thumb pr-5 ">
                 <Image
@@ -20,28 +22,27 @@ export default function Logistic_2() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
+              <div className="media-body pad-tb-20 text-[#586772]">
                 <div className="sermon-details">
-                  <p>
-                    Монгол Улсын Засгийн газрын 2013 оны “Нүүрсний экспортыг
-                    дэмжих талаар авах зарим арга хэмжээний тухай” 299 дүгээр
-                    тогтоолоор Тавантолгой-Гашуунсухайт чиглэлийн 239 км хатуу
-                    хучилттай авто замын өмчлөлийг “Эрдэнэс Монгол” ХХК-ийн
-                    мэдэлд шилжүүлсэн.
+                  <p className="text-justify">
+                    Жил бүр тухайн жилийн санхүүгийн нөхцөл байдлаас хамааран
+                    төсөв гаргаж авто замын бэлэн байдлыг хангасаар ирсэн.
+                    2014-2016 онд нүүрсний зах зээлийн үнэ унаж, замын орлого
+                    буурснаар зам засварын ажилд төсөвлөсөн хөрөнгө нь үүссэн
+                    эвдрэлүүдийг засварлахад хүрэлцэхгүй, санхүүжилт дутуу
+                    хийгдэж байсан.
                   </p>
                   <div className="sermon-info mt-2 pb-1">
                     <ul>
                       <li>
-                        <span className="title">
-                          Тус авто зам нь хоёр урсгалтай, нэг тэнхлэг дэх голын
-                          даралт 18 тн. бүхий хүнд даацын 2000автомашин хоногт
-                          явж өнгөрөх зориулалттай ба 186 цэгт ус зайлуулах
-                          байгууламж, зам дагуу долоон амрах талбай, түр зогсоол
-                          70, шалган нэвтрүүлэх дөрвөн цэгтэй бөгөөд автозамын
-                          мeнeжмeнт, ашиглалт, үйлчилгээ, засвар арчлалт,
-                          хамгаалалт, байнгын бэлэн байдал, аюулгүй найдвартай
-                          үйл ажиллагаа, удирдлага зохион байгуулалтыг “Гашуун
-                          сухайт авто зам” ХХК хариуцан ажиллаж байна.
+                        <span className="title text-justify">
+                          2016 оны 2-р улирлаас эхлэн нүүрсний зах зээл сэргэж,
+                          тээвэрлэлт өссөнтэй холбоотойгоор 2017 оны зам
+                          засварын ажлын төсвийг нэмсний зэрэгцээ богино
+                          хугацаанд чанартай хийлгэх үүднээс 4 компаниар зэрэг
+                          гүйцэтгүүлж байна. Мөн зам арчлалтын 2 компани,
+                          тусгаарлах зурвас, тэмдэг тэмдэглэгээ хийх 1
+                          компанитай хамтран ажиллаж байна.
                         </span>{" "}
                       </li>
                     </ul>

@@ -91,7 +91,7 @@ body {
     --bs-gutter-x: 1.7rem;
 }
 .row>* {
-    padding-left: 15px;
+    padding-left: 10px;
     padding-right: 15px;
 }
 /* Page Loader */
