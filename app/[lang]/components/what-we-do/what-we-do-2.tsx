@@ -27,9 +27,6 @@ export default function WhatWeDo_2({ name, des }: WhatInfoType_2) {
           </div>
         </div>
       </div>
-      {/*  */}
-
-      {/*  */}
     </div>
   );
 }

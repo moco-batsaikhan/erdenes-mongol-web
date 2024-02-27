@@ -10,9 +10,7 @@ export default function whatWeDo({
   return (
     <div>
       <div className="item container row rounded  ">
-        {/*Blog Inner*/}
         <div className="blog-inner ">
-          {/*Media*/}
           <div className="media list-post border shadow-xl rounded ">
             <div className="blog-thumb ">
               <Image
@@ -28,9 +26,9 @@ export default function whatWeDo({
                 <h6 className="margin-bottom-10">{title}</h6>
               </div>
               <div className="blog-title">
-                <p className="margin-bottom-10">
+                <div className="margin-bottom-10">
                   <p className="blog-name text-[#586772]">{description}</p>
-                </p>
+                </div>
               </div>
               <div className="post-meta bottom-meta ">
                 <div className="sermon-link ">
@@ -46,7 +44,6 @@ export default function whatWeDo({
             </div>
           </div>
         </div>
-        {/*Blog Inner Ends*/}
       </div>
     </div>
   );
