@@ -1,8 +1,10 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
-import Image from "next/image";
-import AboutImage from "@/public/img/about.png";
+
+import { WhatInfoData, WhatInfoDataList } from "./data";
+import WhatWeDo from "@/app/components/what-we-do/what-we-do";
+import WhatWeDo_2 from "@/app/components/what-we-do/what-we-do-2";
 export default async function AboutWhat({
   params: { lang },
 }: {
@@ -11,294 +13,74 @@ export default async function AboutWhat({
   const { page } = await getDictionary(lang);
 
   return (
-    <>
-      <div className="page-wrapper">
-        <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title={page.about.title} />
-          <div className="content-inner">
-            <section
-              id="section-about"
-              className="section-about pad-bottom-none"
-            >
-              <div className="content-wrapper pad-none">
-                <div className="content-inner">
-                  {/* Blog Section */}
-                  <section
-                    id="blog-section"
-                    className="blog-section pad-bottom-70"
-                  >
-                    <div className="container">
-                      <div className="containers  justify-center items-center">
-                        <p className="pb-10  container-fluid grid !max-w-[880px] ">
-                          "Эрдэнэс Монгол" ХХК нь 2007 онд байгуулагдаж, уул
-                          уурхайн стратегийн ач холбогдол бүхий “Эрдэнэс Оюу
-                          Толгой” ХХК, “Эрдэнэс Таван толгой” ХК, “Багануур” ХК,
-                          “Шивээ Овоо” ХК болон бусад охин компаниудад төрийн
-                          төлөөллийг хэрэгжүүлэн ажиллаж байна.
-                        </p>
-                        <p className="pb-10  container-fluid grid !max-w-[880px] ">
-                          Монгол Улсын байгалийн нөөцийг үр ашигтай ашиглаж, уул
-                          уурхай, дэд бүтэц, эрчим хүчний салбарт урт хугацааны
-                          хөрөнгө оруулалт хийх, бизнесийн үнэ цэнийг
-                          нэмэгдүүлж, хувьцаа эзэмшигч иргэдэд бодит үр ашгийг
-                          хүртээх, эдийн засгийн тогтвортой өсөлтийг хангах
-                          үндэсний хөрөнгө оруулалтын компани болох нь “Эрдэнэс
-                          Монгол” компанийн эрхэм зорилго юм.
-                        </p>
+    <div className="page-wrapper">
+      <div className="page-wrapper-inner">
+        <TitleBanner lang={lang} title={page.what.title} />
+        <div className="content-inner">
+          <section id="" className="">
+            <div className="content-wrapper pad-none">
+              <div className="content-inner">
+
+                <div className="container">
+                  <div className="containers  justify-center items-center">
+                    <p className="  container-fluid grid !max-w-[850px]  ">
+                      {page.what.description_1}
+                    </p>
+                    <p className="pb-10  container-fluid grid !max-w-[850px] ">
+                      {page.what.description_2}
+                    </p>
+                  </div>
+
+                  <div className="grid md:grid-cols-2">
+
+                    {WhatInfoData?.map((item: any, index: any) => (
+                      <div key={index}>
+                        <WhatWeDo
+                          title={item.title}
+                          image={item.image}
+                          description={item.description}
+                          button={item.button}
+                        />
                       </div>
-                      {/* Blog Main Wrap */}
-                      <section id="section-sermon" className="sermon-section">
-                        <div className="row">
-                          {/* Col */}
-                          <div className="col-md-6 ">
-                            <div className="sermons-thumb relative contact-box">
-                              <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
-                                {/*Sermon Thumb*/}
-                                <div className="sermon-thumb ">
-                                  <Image
-                                    src={AboutImage}
-                                    className="img-fluid"
-                                    alt="sermon-img"
-                                    width={160}
-                                    height={260}
-                                  />
-                                </div>
-                                <div className="media-body pad-tb-20">
-                                  <div className="sermon-details">
-                                    <div className="sermon-title">
-                                      <h4 className="margin-bottom-10">
-                                        <a
-                                          href="#"
-                                          className="sermon-name"
-                                        >
-                                          ЛОЖИСТИК
-                                        </a>
-                                      </h4>
-                                    </div>
-                                    <div className="sermon-info mt-2 pb-1">
-                                      <ul>
-                                        <li>
-                                          <span className="title">
-                                            Монгол Улсын Засгийн газрын 2013 оны
-                                            “Нүүрсний экспортыг дэмжих талаар
-                                            авах зарим арга хэмжээний тухай” 299
-                                            дүгээр...
-                                          </span>{" "}
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  </div>
-                                  <div className="post-meta bottom-meta margin-top-20">
-                                    <div className="sermon-link">
-                                      <a
-                                        target="_blank"
-                                        href={`/${lang}/what-we-do/logistic`}
-                                        className="link theme-color"
-                                      >
-                                        Read More
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                          {/* Col */}
-                          {/* Col */}
-                          <div className="col-md-6 ">
-                            <div className="sermons-thumb relative contact-box">
-                              <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
-                                {/*Sermon Thumb*/}
-                                <div className="sermon-thumb ">
-                                  <Image
-                                    src={AboutImage}
-                                    className="img-fluid"
-                                    alt="sermon-img"
-                                    width={160}
-                                    height={260}
-                                  />
-                                </div>
-                                <div className="media-body pad-tb-20">
-                                  <div className="sermon-details">
-                                    <div className="sermon-title">
-                                      <h4 className="margin-bottom-10">
-                                        <a
-                                          href="#"
-                                          className="sermon-name"
-                                        >
-                                          ЛОЖИСТИК
-                                        </a>
-                                      </h4>
-                                    </div>
-                                    <div className="sermon-info mt-2 pb-1">
-                                      <ul>
-                                        <li>
-                                          <span className="title">
-                                            Монгол Улсын Засгийн газрын 2013 оны
-                                            “Нүүрсний экспортыг дэмжих талаар
-                                            авах зарим арга хэмжээний тухай” 299
-                                            дүгээр...
-                                          </span>{" "}
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  </div>
-                                  <div className="post-meta bottom-meta margin-top-20">
-                                    <div className="sermon-link">
-                                      <a
-                                        target="_blank"
-                                        href="#"
-                                        className="link theme-color"
-                                      >
-                                        Read More
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
+                    ))}
+                  </div>
 
-                        {/* Container */}
-                        <section
-                          id="contact-section"
-                          className="contact-section pad-bottom-none"
-                        >
-                          <div className="flex justify-center items-center py-5">
-                            <h1>КОМПАНИЙН ҮЙЛ АЖИЛЛАГААНЫ ЧИГЛЭЛ</h1>
-                          </div>
 
-                          <div className="row py-2 ">
-                            {/* Col */}
-                            <div className="col-md-6 pt-5">
-                              <div className="sermons-thumb  relative ">
-                                <div className="contact-box b-radius-24">
-                                  <div className="f-box c-page typo-white">
-                                    <div className="feature-icon margin-bottom-10">
-                                      <i className="ti-email"></i>
-                                    </div>
-                                    <div className="feature-content">
-                                      <div className="feature-title">
-                                        <h5 className="mb-2">
-                                          Төрийн төлөөллийг хэрэгжүүлэх талаар:
-                                        </h5>
-                                      </div>
-                                      <ul>
-                                        <li>
-                                          Стратегийн ач холбогдол бүхий ашигт
-                                          малтмалын ордыг төрийн эзэмшлийн
-                                          хувьцаа эзэмших эрх эдлэх
-                                        </li>
-                                        <li>
-                                          Төрийн эзэмшлийн хувьцааны ногдол
-                                          ашиг, хувьцаа борлуулсны орлого
-                                        </li>
-                                        <li>
-                                          Стратегийн ач холбогдол бүхий ашигт
-                                          малтмалын ордыг ашиглах урьдчилгааны
-                                          орлогыг төвлөрүүлэх
-                                        </li>
-                                      </ul>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                            {/* Col */}
-                            {/* Col */}
-                            <div className="col-md-6 pt-5">
-                              <div className="sermons-thumb relative">
-                                <div className="contact-box b-radius-24">
-                                  <div className="f-box c-page typo-white">
-                                    <div className="feature-icon margin-bottom-10">
-                                      <i className="ti-email"></i>
-                                    </div>
-                                    <div className="feature-content">
-                                      <div className="feature-title">
-                                        <h5 className="mb-2">
-                                          Төрийн төлөөллийг хэрэгжүүлэх талаар:
-                                        </h5>
-                                      </div>
-                                      <ul>
-                                        <li>
-                                          Стратегийн ач холбогдол бүхий ашигт
-                                          малтмалын ордыг төрийн эзэмшлийн
-                                          хувьцаа эзэмших эрх эдлэх
-                                        </li>
-                                        <li>Second item</li>
-                                        <li>Third item</li>
-                                      </ul>
 
-                                      <a href="mailto:info@zegen.com">
-                                        info@zegen.com
-                                      </a>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </section>
-                      </section>
+                  <div className="flex justify-center items-center pt-10">
+                    <h1>{page.what.companyActivity.title}</h1>
+                  </div>
 
-                      {/* Blog Main Wrap */}
-                    </div>
-                    <div className="">
-                      <h2 className="pb-10 flex  justify-center items-center ">
-                        АМЖИЛТЫН ХӨТӨЧ
-                      </h2>
-                      <p className=" pb-10  container-fluid grid !max-w-[880px] justify-center items-center">
-                        Бид хөрөнгө оруулалт болон санхүүгийн өндөр мэдлэгтэй,
-                        мэргэжилдээ чадварлаг, шилдэг хүний нөөцийг бүрдүүлэх
-                        замаар зорилгодоо хүрэх болно.
-                      </p>
-                    </div>
-                    <div className="">
-                      <h2 className="pb-10 flex  justify-center items-center ">
-                        ХӨРӨНГӨ ОРУУЛАЛТЫН СТРАТЕГИ
-                      </h2>
-                      <p className=" container-fluid grid !max-w-[880px] justify-center items-center">
-                        Тэргүүлэх технологи, дэлхийд хүлээн зөвшөөрөгдсөн
-                        стандартын дагуу чанартай, урт хугацааны хөрөнгө
-                        оруулалт хийнэ. Нөөцийг ухаалгаар удирдаж, санхүүгийн
-                        найдвартай эх үүсвэрийг бий болгож, өсөлтийг хангана.
-                        Охин болон бүрэлдэхүүн компаниудын өрсөлдөх чадварыг
-                        нэмэгдүүлэх цогц удирдлагын системийг нэвтрүүлж
-                        хөгжүүлнэ.
-                      </p>
-                    </div>
-                    {/* Container */}
-                  </section>
-                  {/* Blog Section End */}
+                  <div className="grid md:grid-cols-2   ">
+                    {WhatInfoDataList?.map((item: any, index) => (
+                      <div key={index}>
+                        <WhatWeDo_2 name={item.name} des={item.des} />
+                      </div>
+                    ))}
+                  </div>
+
+                </div>
+                <div className="mt-20">
+                  <h2 className=" pb-2 flex  justify-center items-center ">
+                    {page.what.success.titie}
+                  </h2>
+                  <p className=" pb-10  container-fluid grid !max-w-[880px] justify-center items-center">
+                    {page.what.success.description}
+                  </p>
+                </div>
+                <div className=" mt-20">
+                  <h2 className="pb-2 flex justify-center items-center ">
+                    {page.what.strategy.title}
+                  </h2>
+                  <p className=" container-fluid grid !max-w-[880px] justify-center items-center">
+                    {page.what.strategy.description}
+                  </p>
                 </div>
               </div>
-            </section>
-            {/* <CounterSection />
-            <section
-              id="feature-section"
-              className="feature-section pad-top-50"
-            >
-              <div className="container">
-                <div className="row">
-                  <div className="col-lg-4">
-                    <AboutBox />
-                  </div>
-                  <div className="col-lg-4">
-                    <AboutBox />
-                  </div>
-                  <div className="col-lg-4">
-                    <AboutBox />
-                  </div>
-                  <div className="col-lg-12">
-                    <AboutBox />
-                  </div>
-                </div>
-              </div>
-            </section> */}
-          </div>
+            </div>
+          </section>
         </div>
       </div>
-    </>
+    </div>
   );
 }

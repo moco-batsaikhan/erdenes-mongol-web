@@ -85,32 +85,21 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
             options={options}
           >
             <HTMLFlipBook
-              width={
-                containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth
-              }
+              width={containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth}
               style={{ padding: 0 }}
               height={getHeight(containerWidth)}
               maxHeight={maxHeight}
               minHeight={minHeight}
-              maxWidth={maxWidth}
-              minWidth={0}
-              startPage={0}
-              size={"fixed"}
-              drawShadow={false}
-              flippingTime={0}
-              usePortrait={false}
-              startZIndex={0}
-              autoSize={false}
-              maxShadowOpacity={0}
-              showCover={false}
-              mobileScrollSupport={false}
-              clickEventForward={false}
-              useMouseEvents={false}
-              swipeDistance={0}
-              showPageCorners={false}
-              disableFlipByClick={false}
-              className={""}
-            >
+              maxWidth={maxWidth} className={""} 
+               startPage={0}
+               size={"fixed"} minWidth={0} 
+               drawShadow={true} flippingTime={600} 
+               usePortrait={containerWidth<769} startZIndex={0}
+                autoSize={true} maxShadowOpacity={1}
+                showCover={false} mobileScrollSupport={true}
+                 clickEventForward={true} useMouseEvents={true} 
+                 swipeDistance={5} showPageCorners={true}
+                  disableFlipByClick={true}            >
               {Array.from(new Array(numPages), (el, index) => (
                 <Page
                   key={`page_${index + 1}`}

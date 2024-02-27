@@ -1,15 +1,17 @@
 import Image from "next/image";
-import AboutImage from "@/public/img/logistic/logistic_1.png";
+import AboutImage from "@/public/img/logistic/logistic_3.png";
 export default function Logistic_3() {
   return (
-    <div className="l-box l-page typo-white">
-      <div className="feature-content grid-cols-2">
+    <div className="l-box l-page grid md:grid-cols-1">
+      <div className="">
         <div className="feature-title">
-          <h5 className="mb-2">ДЭД БҮТЭЦ БА ТЭЭВЭР</h5>
+          <h5 className="mb-2 flex justify-center items-center md:justify-start md:items-start">
+            Тээвэрлэлт:
+          </h5>
         </div>
         <div className="">
-          <div className="sermons-thumb relative">
-            <div className="media sermon-inner  margin-bottom-40 pad-tb-none relative">
+          <div className="sm:grid sm:grid-cols-1">
+            <div className="lg:flex">
               {/*Sermon Thumb*/}
               <div className="sermon-thumb pr-5 ">
                 <Image
@@ -20,28 +22,23 @@ export default function Logistic_3() {
                   height={460}
                 />
               </div>
-              <div className="media-body pad-tb-20">
-                <div className="sermon-details">
+              <div className="media-body pad-tb-20 text-[#586772]">
+                <div className="sermon-details text-justify">
                   <p>
-                    Монгол Улсын Засгийн газрын 2013 оны “Нүүрсний экспортыг
-                    дэмжих талаар авах зарим арга хэмжээний тухай” 299 дүгээр
-                    тогтоолоор Тавантолгой-Гашуунсухайт чиглэлийн 239 км хатуу
-                    хучилттай авто замын өмчлөлийг “Эрдэнэс Монгол” ХХК-ийн
-                    мэдэлд шилжүүлсэн.
+                    Тус авто замаар тээвэрлэлт хийх нүүрсний хэмжээ нь олон
+                    улсын зах зээл дээрх нүүрсний үнэ болон эрэлт нийлүүлэлттэй
+                    шууд холбоотой байдаг. 2014 онд 6.5 сая тонн, 2015 онд 5.3
+                    сая тонн нүүрс тээвэрлэлт хийгдсэн бол 2016 оны 2 дугаар
+                    хагасаас нүүрсний эрэлт нэмэгдэж тухайн жилд 14.9 сая тонн
+                    нүүрс тээвэрлэсэн. 2017 оны 7 дугаар сарын байдлаар 14.4 сая
+                    тонн нүүрс тээвэрлээд байна.
                   </p>
                   <div className="sermon-info mt-2 pb-1">
                     <ul>
                       <li>
                         <span className="title">
-                          Тус авто зам нь хоёр урсгалтай, нэг тэнхлэг дэх голын
-                          даралт 18 тн. бүхий хүнд даацын 2000автомашин хоногт
-                          явж өнгөрөх зориулалттай ба 186 цэгт ус зайлуулах
-                          байгууламж, зам дагуу долоон амрах талбай, түр зогсоол
-                          70, шалган нэвтрүүлэх дөрвөн цэгтэй бөгөөд автозамын
-                          мeнeжмeнт, ашиглалт, үйлчилгээ, засвар арчлалт,
-                          хамгаалалт, байнгын бэлэн байдал, аюулгүй найдвартай
-                          үйл ажиллагаа, удирдлага зохион байгуулалтыг “Гашуун
-                          сухайт авто зам” ХХК хариуцан ажиллаж байна.
+                          *Тээвэрлэлт хийсэн нүүрсний хэмжээг он тус бүрээр
+                          доорх хүснэгтээр болон графикаар харуулав.
                         </span>{" "}
                       </li>
                     </ul>

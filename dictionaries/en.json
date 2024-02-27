@@ -87,7 +87,7 @@
         "title": "SUBSIDIARY",
         "title2": "COMPANIES"
       },
-      "slogan":"MANAGING NATURAL RESOURCES, CREATING VALUE AND RESULTS."
+      "slogan": "MANAGING NATURAL RESOURCES, CREATING VALUE AND RESULTS."
     },
     "about": {
       "title": "ABOUT US",
@@ -100,6 +100,76 @@
       "vision": "Vision",
       "principles": "Principles",
       "slogan": "Slogan"
+    },
+    "what": {
+      "title": "What do we do?",
+      "description_1": "'Erdenes Mongolia' LLC was established in 2007, and is working as a state representative in strategic mining companies 'Erdenes Oyu Tolgoi' LLC, 'Erdenes Tavan Tolgoi' LLC, 'Baganuur' LLC, 'Shivee Owoo' LLC and other subsidiary companies.",
+      "description_2": "'Erdenes Mongolia' is a national investment company that uses Mongolia's natural resources efficiently, makes long-term investments in the mining, infrastructure, and energy sectors, increases business value, provides tangible benefits to shareholders, and ensures sustainable economic growth. ” is the mission of the company.",
+      "logistic": {
+        "title": "LOGISTIC",
+        "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
+        "button": "More"
+      },
+      "companyActivity": {
+        "title": "DIRECTION OF THE COMPANY'S ACTIVITIES"
+      },
+      "success": {
+        "titie": "GUIDE TO SUCCESS",
+        "description": "We will achieve our goals by creating the best human resources with high investment and financial knowledge, skilled in their professions."
+      },
+      "strategy": {
+        "title": "INVESTMENT STRATEGY",
+        "description": "Quality and long-term investment will be made according to leading technology and globally recognized standards. Manage resources wisely, create a reliable source of finance and ensure growth. A comprehensive management system will be introduced and developed to increase the competitiveness of subsidiary and component companies."
+      }
+    },
+    "whatLogistic": {
+      "title": "Logistic",
+      "transportation": {
+        "title": "INFRASTRUCTURE AND TRANSPORT",
+        "description_1": "According to Resolution No. 299 of 2013 of the Government of Mongolia 'On Certain Measures to Support Coal Export', the ownership of 239 km of paved road in the Tavantolgoi-Gashuunsuhait direction was transferred to 'Erdenes Mongolia' LLC.",
+        "description_2": "The highway is two-lane, the main pressure on one axis is 18 tons. 2,000 heavy-duty vehicles with 186 drainage facilities, 7 rest areas along the road, 70 temporary parking lots, 4 checkpoints, and highway management, operation, service, repair and maintenance, protection, constant readiness, safe and reliable operation. 'Gashun Suhait Auto Zam' LLC is responsible for management and organization."
+      },
+      "RoadRepair": {
+        "title": "Road repair, maintenance, emergency preparedness:",
+        "description_1": "Every year, depending on the financial situation of the year, a budget has been prepared to ensure road readiness. In 2014-2016, due to the drop in the market price of coal and the decrease in road revenue, the budgeted funds for road repair work were not enough to repair the damage caused, and the funding was insufficient.",
+        "description_2": "Since the second quarter of 2016, due to the recovery of the coal market and the increase in transportation, the budget for road repair work in 2017 has been increased, and 4 companies are simultaneously executing it in order to ensure quality in a short time. We are also cooperating with 2 road maintenance companies and 1 company for the construction of separation strips and signs."
+      },
+      "tableInfo_1": {
+        "info_1": {
+          "Budget": "Budget",
+          "Performance": "Performance",
+          "totel_1": "5.5 billion",
+          "totel_2": "3.2 billion"
+        },
+        "info_2": {
+          "Budget": "Budget",
+          "Performance": "Performance",
+          "totel_1": "5.6 billion",
+          "totel_2": "5.1 billion"
+        },
+        "info_3": {
+          "Budget": "Budget",
+          "Performance": "Performance",
+          "totel_1": "12.7 billion",
+          "totel_2": "-"
+        }
+      },
+      "Shipping": {
+        "title": "Transportation:",
+        "description_1": "The amount of coal to be transported by the road is directly related to the price of coal on the international market and supply and demand. 6.5 million tons of coal were transported in 2014 and 5.3 million tons in 2015, but the demand for coal increased in the second half of 2016, and 14.9 million tons of coal were transported that year. As of July 2017, 14.4 million tons of coal have been transported.",
+        "description_2": "The amount of coal transported by year is shown in the table and graph below."
+      },
+      "Energy": {
+        "title": "Energy",
+        "description_1": "Checkpoints located along Tavantolgoi-Gashuun Sukhait road are located far from the power system, so electricity consumption is solved by diesel generators, which consumes a lot of fuel.",
+        "description_2": "In order to save fuel costs and eliminate the negative impact on the environment, we are working to implement the feasibility study of the project to supply the electricity needs of Checkpoints 1 and 3 with renewable energy, which was developed in the first half of 2017 and will be implemented within this year."
+      },
+      "road": {
+        "title": "INTRODUCTION TO HIGHWAYS"
+      },
+      "nowInfo": {
+        "title": "CURRENT SITUATION"
+      }
     },
     "logistic": {
       "title": "Logistic",
@@ -115,7 +185,7 @@
     },
     "about-structure": {
       "title": "Company structure"
-  },
+    },
     "development-history": {
       "title": "development history"
   },

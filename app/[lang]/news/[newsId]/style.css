@@ -1,15 +1,24 @@
-.contentContainer{
-    overflow: hidden;
+.contentContainer {
     margin: 0 50px;
 }
-.newsDate{
+
+.newsDate {
     color: #FFF;
-font-size: 18px;
-font-weight: 600;
-line-height: 24px;
-margin: 15px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    margin: 15px 0;
 }
 
-.single-sermon-loader{
+.single-sermon-loader {
     margin-top: 80px;
+}
+
+.full-page {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    right: 50%;
+    margin-left: -50vw;
+    margin-right: -50vw;
 }
