@@ -13,6 +13,7 @@ interface MapItem {
   longitude: number;
 }
 
+
 const Projects = ({
   page,
   baseURL,
@@ -22,6 +23,8 @@ const Projects = ({
 }) => {
   const [filter, setFilter] = useState<string>("ALL");
   const [data, setData] = useState<MapItem[] | null>(null);
+  
+
 
   useEffect(() => {
     const fetchData = async () => {

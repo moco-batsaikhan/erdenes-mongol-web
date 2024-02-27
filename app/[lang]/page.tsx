@@ -10,7 +10,6 @@ const SectionRender = dynamic(() => import('../components/home/sectionRender'), 
 });
 
 
-
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
 }

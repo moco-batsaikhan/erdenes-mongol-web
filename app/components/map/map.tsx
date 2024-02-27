@@ -46,7 +46,7 @@ const MnMap = ({ data }: { data: any }) => {
 
     const pin = pinSeries.mapImages.template.createChild(am4core.Circle);
     pin.radius = 10;
-    pin.fill = am4core.color("#00B0B0");
+    pin.fill = am4core.color("#D99029");
     pin.stroke = am4core.color("#FFFFFF");
     pin.strokeWidth = 4;
 
@@ -79,7 +79,7 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.label.maxWidth = 350;
     pinTooltip.label.truncate = false;
 
-    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{information}</p><br><b style="color: #00B0B0">Details</b>`;
+    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{description}</p><br><b style="color: #00B0B0">Details</b>`;
 
     pin.events.on("over", () => {
       pinTooltip.hide(0);

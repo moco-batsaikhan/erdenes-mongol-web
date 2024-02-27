@@ -32,6 +32,10 @@
     "home": {
       "title": "欢迎来到 NextJs i18n",
       "description": "NextJs 13 应用程序路由器中的国际化",
+      "currency": {
+        "title": "发展历程",
+        "title2": "视频新闻"
+      },
       "about": {
         "title": "关于我们",
         "title2": "公司简介",
@@ -81,7 +85,11 @@
     },
     "about": {
       "title": "关于我们",
-      "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。",
+      "titleService": "范围",
+      "titleService2": "活跃存款",
+      "serviceDescription": "管理自然资源，创造价值和成果。",
+      "numberTitle": "活跃存款",
+      "numberTitleSecond": "矿物质种类",
       "purpose": "关于我们",
       "vision": "关于我们",
       "principles": "关于我们",
@@ -111,5 +119,6 @@
     "job-ads": {
       "title": "发展历程"
     }
+    
   }
 }

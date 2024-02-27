@@ -1,8 +1,14 @@
+.currency-section{
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
 .marquee{
     width: 100%;
     background: #E6ECEC;
   }
-  
+  .content{
+    padding: 35px 0;
+  }  
   .track{
     width: 100%;
     display: flex;
@@ -15,6 +21,7 @@
   
   .currency-container{
     width: 100%;
+    display: flex;
     background: #FFFFFF;
     border: 1px;
     border-radius: 8px;
@@ -24,11 +31,80 @@
   
   .currency-name{
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 600;
+    color: #000;
   }
   
   .currency-rate{
     font-size: 16px;
-    font-weight: 600;
-    color: #00B0B0;;
+    font-weight: 500;
+    color: #000;
   }
+
+  .change-green{
+    background: #12BA7E;
+    margin-left: 10%;
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    border-radius: 5px;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    margin-top: 10%;
+    padding: 0px 10px;
+    color: #FFFFFF;
+  }
+
+  .change-red{
+    background: #E82A00;
+    margin-left: 10%;
+    display: flex;
+    justify-content: center;
+    justify-content: space-between;
+    border-radius: 5px;
+    gap: 5px;
+    width: 100%;
+    height: 100%;
+    margin-top: 10%;
+    padding: 0px 10px;
+    color: #FFFFFF;
+  }
+
+  .change-green>p{
+    margin-top: 10px;
+  }
+  .change-green>span{
+    margin-top: 13px;
+  }
+
+  .change-red>p{
+    margin-top: 10px;
+  }
+  .change-red>span{
+    margin-top: 13px;
+  }
+
+  .currency-en{
+    display: flex;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .exchange-red{
+    display: flex;
+    margin-left: 5%;
+    gap: 5px;
+    color: #E82A00;
+  }
+
+  .exchange-green{
+    display: flex;
+    margin-left: 5%;
+    gap: 5px;
+    color: #12BA7E;
+  }
+
+.exchange>span{
+  margin-top: 15%;
+}

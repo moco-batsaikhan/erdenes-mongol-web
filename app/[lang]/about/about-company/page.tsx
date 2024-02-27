@@ -65,11 +65,10 @@ export default async function About({
                                     <div className="title-wrap margin-bottom-25">
                                         <div className="section-title">
                                             <span className="sub-title theme-color text-uppercase">{page.about.title}</span>
-                                            <h2 className="section-title margin-top-5">We are Taking Small Steps to Make Earth Better Planet</h2>
                                             <span className="border-bottom"></span>
                                         </div>
                                         <div className="pad-top-15">
-                                            <p className="margin-bottom-20">We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs. We are Zegen the holy place. We have churches in Six more locations. We invite you all to praise the Lord Jesus. Our Zegen Church Website Theme has all features that your church website needs.</p>
+                                            <p className="margin-bottom-20">{data.description}</p>
 										</div>
 										
 
@@ -79,7 +78,7 @@ export default async function About({
                             </div>
                         </div>
                     </section>
-              <CounterSection item={data} />
+              <CounterSection item={data} page={page}/>
                     <section id="feature-section" className="feature-section pad-top-50">
                         <div className="container">
                             <div className="row">
