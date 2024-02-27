@@ -2,10 +2,9 @@ import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 
-import { WhatInfoData, WhatInfoDataList } from "../what-we-do/data";
-import WhatWeDo from "../../components/what-we-do/what-we-do";
-import WhatWeDo_2 from "../../components/what-we-do/what-we-do-2";
-// import whatWeDo_2 from "../../components/what-we-do/what-we-do-2";
+import { WhatInfoData, WhatInfoDataList } from "./data";
+import WhatWeDo from "@/app/components/what-we-do/what-we-do";
+import WhatWeDo_2 from "@/app/components/what-we-do/what-we-do-2";
 export default async function AboutWhat({
   params: { lang },
 }: {
