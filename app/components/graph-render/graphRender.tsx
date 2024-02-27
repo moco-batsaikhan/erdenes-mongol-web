@@ -42,12 +42,12 @@ const GraphRenderer: React.FC<GraphRendererProps> = ({ graphType, graphData }) =
       return <DemoColumnGraph data={graphData} />;
     case 'DonutGraph':
       return <DemoPie data={graphData} />;
-    case 'DemoDualAxesGraph':
+    case 'DualAxesGraph':
       return <DemoDualAxesGraph data={graphData} />;
     case 'CaugeGraph':
-      return <DemoGaugeGraph />;
-    case 'DemoTreemapGraph':
-      return <DemoTreemapGraph />;
+      return <DemoGaugeGraph data={graphData}/>;
+    case 'TreemapGraph':
+      return <DemoTreemapGraph item={graphData}/>;
     default:
       return null;
   }
