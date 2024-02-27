@@ -8,9 +8,9 @@ import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
 
 export default async function Section({
-  params: { lang, newsTypeId }
+  params: { lang, newsTypeId },
 }: {
-  params: { lang: Locale, newsTypeId: string }
+  params: { lang: Locale; newsTypeId: string };
 }) {
   const { page, buttons } = await getDictionary(lang)
 
@@ -26,9 +26,8 @@ export default async function Section({
           </div>
         </div>
       </div>
-    )
+    );
   }
-
 
   return (
     <>
@@ -38,11 +37,13 @@ export default async function Section({
           <div className="content-inner">
             <div className="content-wrapper pad-none">
               <div className="content-inner">
-                <section id="blog-section" className="blog-section pad-bottom-70">
+                <section
+                  id="blog-section"
+                  className="blog-section pad-bottom-70"
+                >
                   <div className="container">
                     <div className="blog-main-wrap blog-grid masonry-grid-default">
                       <div className="row">
-
                         <div className="col-lg-12">
                           <div className="row">
                             {data.map((item: any, index: Key | null | undefined) => (
@@ -57,7 +58,8 @@ export default async function Section({
                                   }} lang={lang} buttons={buttons} />
                                 </div>
                               </div>
-                            ))}
+                            )
+                            )}
                           </div>
                         </div>
                       </div>
@@ -70,5 +72,5 @@ export default async function Section({
         </div>
       </div>
     </>
-  )
+  );
 }
