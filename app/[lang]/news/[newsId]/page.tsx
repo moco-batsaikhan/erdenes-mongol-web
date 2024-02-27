@@ -92,7 +92,7 @@ export default async function SectionNews({
                                                         {item.type == "CK_EDITOR"
                                                             ? <div dangerouslySetInnerHTML={{ __html: item.body }} />
                                                             : item.type == "PDF"
-                                                                ? <div className='full-width'><FlipBook pdfURL={item.pdfFileUrl} /></div>
+                                                                ? <div className=''><FlipBook pdfURL={item.pdfFileUrl} /></div>
                                                                 : item.type == "SLIDE"
                                                                     ? <ImageSliderComponent imageURLs={item.file} />
                                                                     : item.type == "JSON"

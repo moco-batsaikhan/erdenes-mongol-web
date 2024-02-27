@@ -47,7 +47,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, b
         case "MAP":
             return <Projects page={page} baseURL={baseURL} />;
         case "CURRENCY":
-            return <Currency />;
+            return <Currency page={page} baseURL={baseURL} />;
         default:
             return <div>Error: Invalid section code</div>;
     }
