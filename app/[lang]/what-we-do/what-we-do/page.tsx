@@ -1,10 +1,12 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
-
 import { WhatInfoData, WhatInfoDataList } from "../what-we-do/data";
-import WhatWeDo from "../../components/what-we-do/what-we-do";
 import WhatWeDo_2 from "../../components/what-we-do/what-we-do-2";
+import what_1 from "@/public/img/what-we-do/whatWeDo.png";
+import Image from "next/image";
+import Link from "next/link";
+
 // import whatWeDo_2 from "../../components/what-we-do/what-we-do-2";
 export default async function AboutWhat({
   params: { lang },
@@ -38,31 +40,345 @@ export default async function AboutWhat({
                     <div className="grid md:grid-cols-2">
                       {/* Col */}
                       {/* Col */}
-                      {WhatInfoData?.map((item: any, index: any) => (
-                        <div>
-                          <WhatWeDo
-                            title={item.title}
-                            image={item.image}
-                            description={item.description}
-                            button={item.button}
-                          />
+                      <div className="p-3 ">
+                        {/*Blog Inner*/}
+                        <div className=" ">
+                          {/*Media*/}
+                          <div className="media list-post border shadow-xl rounded ">
+                            <div className="blog-thumb ">
+                              <Image
+                                src={what_1}
+                                className="img-fluid  rounded"
+                                width={210}
+                                height={310}
+                                alt="blog-img"
+                              />
+                            </div>
+                            <div className="media-body pad-tb-20 p-4 ">
+                              <div className="top-meta mb-2">
+                                <h6 className="margin-bottom-10">
+                                  {page.what.logistic_1.title}
+                                </h6>
+                              </div>
+                              <div className="blog-title">
+                                <p className="margin-bottom-10">
+                                  <p className="blog-name text-[#586772]">
+                                    {page.what.logistic_1.description}
+                                  </p>
+                                </p>
+                              </div>
+                              <div className="post-meta bottom-meta ">
+                                <div className="sermon-link ">
+                                  <Link
+                                    href={`/${lang}/what-we-do/logistic`}
+                                    as={`/${lang}/what-we-do/logistic`}
+                                    className="link theme-color underline underline-offset-4"
+                                  >
+                                    {page.what.logistic_1.button}
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                      ))}
+                        {/*Blog Inner Ends*/}
+                      </div>
+                      <div className="p-3 ">
+                        {/*Blog Inner*/}
+                        <div className=" ">
+                          {/*Media*/}
+                          <div className="media list-post border shadow-xl rounded ">
+                            <div className="blog-thumb ">
+                              <Image
+                                src={what_1}
+                                className="img-fluid  rounded"
+                                width={210}
+                                height={310}
+                                alt="blog-img"
+                              />
+                            </div>
+                            <div className="media-body pad-tb-20 p-4 ">
+                              <div className="top-meta mb-2">
+                                <h6 className="margin-bottom-10">
+                                  {page.what.logistic_2.title}
+                                </h6>
+                              </div>
+                              <div className="blog-title">
+                                <p className="margin-bottom-10">
+                                  <p className="blog-name text-[#586772]">
+                                    {page.what.logistic_2.description}
+                                  </p>
+                                </p>
+                              </div>
+                              <div className="post-meta bottom-meta ">
+                                <div className="sermon-link ">
+                                  <a
+                                    target="_blank"
+                                    href="sermon-details.html"
+                                    className="link theme-color underline underline-offset-4 "
+                                  >
+                                    {page.what.logistic_2.button}
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {/*Blog Inner Ends*/}
+                      </div>
+                      <div className="p-3 ">
+                        {/*Blog Inner*/}
+                        <div className=" ">
+                          {/*Media*/}
+                          <div className="media list-post border shadow-xl rounded ">
+                            <div className="blog-thumb ">
+                              <Image
+                                src={what_1}
+                                className="img-fluid  rounded"
+                                width={210}
+                                height={310}
+                                alt="blog-img"
+                              />
+                            </div>
+                            <div className="media-body pad-tb-20 p-4 ">
+                              <div className="top-meta mb-2">
+                                <h6 className="margin-bottom-10">
+                                  {page.what.logistic_3.title}
+                                </h6>
+                              </div>
+                              <div className="blog-title">
+                                <p className="margin-bottom-10">
+                                  <p className="blog-name text-[#586772]">
+                                    {page.what.logistic_3.description}
+                                  </p>
+                                </p>
+                              </div>
+                              <div className="post-meta bottom-meta ">
+                                <div className="sermon-link ">
+                                  <a
+                                    target="_blank"
+                                    href="sermon-details.html"
+                                    className="link theme-color underline underline-offset-4 "
+                                  >
+                                    {page.what.logistic_3.button}
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {/*Blog Inner Ends*/}
+                      </div>
+                      <div className="p-3 ">
+                        {/*Blog Inner*/}
+                        <div className=" ">
+                          {/*Media*/}
+                          <div className="media list-post border shadow-xl rounded ">
+                            <div className="blog-thumb ">
+                              <Image
+                                src={what_1}
+                                className="img-fluid  rounded"
+                                width={210}
+                                height={310}
+                                alt="blog-img"
+                              />
+                            </div>
+                            <div className="media-body pad-tb-20 p-4 ">
+                              <div className="top-meta mb-2">
+                                <h6 className="margin-bottom-10">
+                                  {page.what.logistic_4.title}
+                                </h6>
+                              </div>
+                              <div className="blog-title">
+                                <p className="margin-bottom-10">
+                                  <p className="blog-name text-[#586772]">
+                                    {page.what.logistic_4.description}
+                                  </p>
+                                </p>
+                              </div>
+                              <div className="post-meta bottom-meta ">
+                                <div className="sermon-link ">
+                                  <a
+                                    target="_blank"
+                                    href="sermon-details.html"
+                                    className="link theme-color underline underline-offset-4 "
+                                  >
+                                    {page.what.logistic_4.button}
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {/*Blog Inner Ends*/}
+                      </div>
+                      <div className="p-3 ">
+                        {/*Blog Inner*/}
+                        <div className=" ">
+                          {/*Media*/}
+                          <div className="media list-post border shadow-xl rounded ">
+                            <div className="blog-thumb ">
+                              <Image
+                                src={what_1}
+                                className="img-fluid  rounded"
+                                width={210}
+                                height={310}
+                                alt="blog-img"
+                              />
+                            </div>
+                            <div className="media-body pad-tb-20 p-4 ">
+                              <div className="top-meta mb-2">
+                                <h6 className="margin-bottom-10">
+                                  {page.what.logistic_5.title}
+                                </h6>
+                              </div>
+                              <div className="blog-title">
+                                <p className="margin-bottom-10">
+                                  <p className="blog-name text-[#586772]">
+                                    {page.what.logistic_5.description}
+                                  </p>
+                                </p>
+                              </div>
+                              <div className="post-meta bottom-meta ">
+                                <div className="sermon-link ">
+                                  <a
+                                    target="_blank"
+                                    href="sermon-details.html"
+                                    className="link theme-color underline underline-offset-4 "
+                                  >
+                                    {page.what.logistic_5.button}
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        {/*Blog Inner Ends*/}
+                      </div>
+
                       {/* Col */}
                     </div>
 
                     {/* Container */}
 
-                    <div className="flex justify-center items-center pt-10">
+                    <div className="flex justify-center items-center pt-20">
                       <h1>{page.what.companyActivity.title}</h1>
                     </div>
 
                     <div className="grid md:grid-cols-2   ">
                       {/* Col */}
 
-                      {WhatInfoDataList?.map((item: any, index) => (
-                        <WhatWeDo_2 name={item.name} des={item.des} />
-                      ))}
+                      <div className="p-3 ">
+                        <div className="sermons-thumb relative">
+                          <div className="contact-box b-radius-24">
+                            <div className="f-box c-page typo-white">
+                              <div className="feature-content p-3 h-[450px]">
+                                <div className="feature-title">
+                                  <h5 className="mb-2">
+                                    {page.what.info.section_1.title}
+                                  </h5>
+                                </div>
+
+                                <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
+                                  <li>{page.what.info.section_1.des_1}</li>
+                                  <li>{page.what.info.section_1.des_2}</li>
+                                  <li>{page.what.info.section_1.des_3}</li>
+                                  <li>{page.what.info.section_1.des_4}</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 ">
+                        <div className="sermons-thumb relative">
+                          <div className="contact-box b-radius-24">
+                            <div className="f-box c-page typo-white">
+                              <div className="feature-content p-3 h-[450px]">
+                                <div className="feature-title">
+                                  <h5 className="mb-2">
+                                    {page.what.info.section_2.title}
+                                  </h5>
+                                </div>
+
+                                <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
+                                  <li>{page.what.info.section_2.des_1}</li>
+                                  <li>{page.what.info.section_2.des_2}</li>
+                                  <li>{page.what.info.section_2.des_3}</li>
+                                  <li>{page.what.info.section_2.des_4}</li>
+                                  <li>{page.what.info.section_2.des_5}</li>
+                                  <li>{page.what.info.section_2.des_6}</li>
+                                  <li>{page.what.info.section_2.des_7}</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 ">
+                        <div className="sermons-thumb relative">
+                          <div className="contact-box b-radius-24">
+                            <div className="f-box c-page typo-white">
+                              <div className="feature-content p-3 h-[350px]">
+                                <div className="feature-title">
+                                  <h5 className="mb-2">
+                                    {page.what.info.section_3.title}
+                                  </h5>
+                                </div>
+
+                                <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
+                                  <li>{page.what.info.section_3.des_1}</li>
+                                  <li>{page.what.info.section_3.des_2}</li>
+                                  <li>{page.what.info.section_3.des_3}</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 ">
+                        <div className="sermons-thumb relative">
+                          <div className="contact-box b-radius-24">
+                            <div className="f-box c-page typo-white">
+                              <div className="feature-content p-3 h-[350px]">
+                                <div className="feature-title">
+                                  <h5 className="mb-2">
+                                    {page.what.info.section_4.title}
+                                  </h5>
+                                </div>
+
+                                <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
+                                  <li>{page.what.info.section_4.des_1}</li>
+                                  <li>{page.what.info.section_4.des_2}</li>
+                                  <li>{page.what.info.section_4.des_3}</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="p-3 ">
+                        <div className="sermons-thumb relative">
+                          <div className="contact-box b-radius-24">
+                            <div className="f-box c-page typo-white">
+                              <div className="feature-content p-3 h-[350px]">
+                                <div className="feature-title">
+                                  <h5 className="mb-2">
+                                    {page.what.info.section_5.title}
+                                  </h5>
+                                </div>
+
+                                <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
+                                  <li>{page.what.info.section_5.des_1}</li>
+                                  <li>{page.what.info.section_5.des_2}</li>
+                                  <li>{page.what.info.section_5.des_3}</li>
+                                  <li>{page.what.info.section_5.des_4}</li>
+                                </ul>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
 
                       {/* Col */}
                       {/* Col */}

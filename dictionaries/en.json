@@ -75,13 +75,71 @@
       "title": "What do we do?",
       "description_1": "'Erdenes Mongolia' LLC was established in 2007, and is working as a state representative in strategic mining companies 'Erdenes Oyu Tolgoi' LLC, 'Erdenes Tavan Tolgoi' LLC, 'Baganuur' LLC, 'Shivee Owoo' LLC and other subsidiary companies.",
       "description_2": "'Erdenes Mongolia' is a national investment company that uses Mongolia's natural resources efficiently, makes long-term investments in the mining, infrastructure, and energy sectors, increases business value, provides tangible benefits to shareholders, and ensures sustainable economic growth. ” is the mission of the company.",
-      "logistic": {
+      "logistic_1": {
         "title": "LOGISTIC",
+        "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
+        "button": "More"
+      },
+      "logistic_2": {
+        "title": "PROJECT PROGRAMS",
+        "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
+        "button": "More"
+      },
+      "logistic_3": {
+        "title": "MINING",
+        "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
+        "button": "More"
+      },
+      "logistic_4": {
+        "title": "NATURAL RESOURCE DEPOSIT",
+        "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
+        "button": "More"
+      },
+      "logistic_5": {
+        "title": "GASS",
         "description": "299 of the Government of Mongolia, 2013 'On some measures to support the export of coal'...",
         "button": "More"
       },
       "companyActivity": {
         "title": "DIRECTION OF THE COMPANY'S ACTIVITIES"
+      },
+      "info": {
+        "section_1": {
+          "title": "Regarding implementation of state representation:",
+          "des_1": "Enjoying the right to own shares of state-owned mineral deposits of strategic importance",
+          "des_2": "Dividends of state-owned shares, proceeds from the sale of shares",
+          "des_3": "Concentration of advance income for use of mineral deposits of strategic importance",
+          "des_4": "Increase the dividend rate of state-owned shares"
+        },
+        "section_2": {
+          "title": "About the use of strategic deposits:",
+          "des_1": "Exploration work for mineral geological research",
+          "des_2": "Processing and approval of methods and principles for determining the boundaries of strategic mineral deposits, resources and boundaries",
+          "des_3": "Using the deposit alone or jointly with other persons",
+          "des_4": "Establishment of mineral extraction and processing plants",
+          "des_5": "Implementation of infrastructure projects and programs",
+          "des_6": "Resource distribution, transportation, warehousing, customs control zone services",
+          "des_7": "Introduction of advanced techniques and technologies for mineral processing and production of value-added products"
+        },
+        "section_3": {
+          "title": "Regarding the possession, use and disposal of special permits and property:",
+          "des_1": "Owning, transfer, pledge of special licenses for exploration and exploitation of mineral deposits of strategic importance",
+          "des_2": "Monitoring the transfer of licenses for strategic mineral deposits and organizing the census",
+          "des_3": "Owning, using, leasing or selling property, equipment and intellectual property rights"
+        },
+        "section_4": {
+          "title": "On finding and distributing funding sources:",
+          "des_1": "Attracting investment through IPO and PP in the field of exploitation of strategically important mineral deposits",
+          "des_2": "Issuing debentures /bonds/ and granting loans to legal entities that own shares by the decision of the competent authority",
+          "des_3": "Selling state-owned shares of state-owned companies operating in the field of minerals and attracting strategic investors"
+        },
+        "section_5": {
+          "title": "About the provision of consulting services:",
+          "des_1": "Development and implementation of marketing policies, medium and long-term plans",
+          "des_2": "Feasibility study, resource assessment, asset and financial planning",
+          "des_3": "Environmental Impact Assessment",
+          "des_4": "Promoting information on strategically important mineral deposits at home and abroad and organizing public relations"
+        }
       },
       "success": {
         "titie": "GUIDE TO SUCCESS",
@@ -122,6 +180,18 @@
           "Performance": "Performance",
           "totel_1": "12.7 billion",
           "totel_2": "-"
+        }
+      },
+      "tableInfo_2": {
+        "info_1": {
+          "number": "№",
+          "sum": "Total"
+        },
+        "info_2": {
+          "year": "Year"
+        },
+        "info_3": {
+          "Budget": "Weight of coal /tons/"
         }
       },
       "Shipping": {

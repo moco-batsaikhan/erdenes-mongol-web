@@ -9,9 +9,9 @@ export default function whatWeDo({
 }: WhatInfoType) {
   return (
     <div>
-      <div className="item container row rounded  ">
+      <div className="p-3 ">
         {/*Blog Inner*/}
-        <div className="blog-inner ">
+        <div className=" ">
           {/*Media*/}
           <div className="media list-post border shadow-xl rounded ">
             <div className="blog-thumb ">

@@ -257,9 +257,17 @@ export default async function Logistic({
                           <table className="table w-full table-bordered  text-center">
                             <thead className="">
                               <tr>
-                                <th scope="col">Д/Д</th>
-                                <th scope="col">Он</th>
-                                <th scope="col">Нүүрсний жин /тонн/</th>
+                                <th scope="col">
+                                  {page.whatLogistic.tableInfo_2.info_1.number}
+                                </th>
+                                <th scope="col">
+                                  {" "}
+                                  {page.whatLogistic.tableInfo_2.info_2.year}
+                                </th>
+                                <th scope="col">
+                                  {" "}
+                                  {page.whatLogistic.tableInfo_2.info_3.Budget}
+                                </th>
                               </tr>
                             </thead>
                             <tbody className="text-[#051C2C]">
@@ -284,7 +292,10 @@ export default async function Logistic({
                                 <td>14’443’096.11</td>
                               </tr>
                               <tr>
-                                <td colSpan={2}>Нийт</td>
+                                <td colSpan={2}>
+                                  {" "}
+                                  {page.whatLogistic.tableInfo_2.info_1.sum}
+                                </td>
                                 <td>41’218’171.93</td>
                               </tr>
                             </tbody>
