@@ -64,7 +64,13 @@
       },
       "projects": {
         "title": "透明的",
-        "title2": "项目和计划"
+        "title2": "项目和计划",
+        "filterOre": "矿石",
+        "filterIron": "铁",
+        "filterSteel": "钢",
+        "filterAll": "全部"
+
+
       },
       "jobAds": {
         "title": "透明度",

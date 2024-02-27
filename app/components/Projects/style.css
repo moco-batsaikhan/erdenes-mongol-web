@@ -29,3 +29,10 @@
 .button-group>button:hover{
     color: #00B0B0;
 }
+
+@media (max-width: 930px) {
+    .map-header{
+        margin-bottom: 50px;
+        display: block;
+    }
+  }

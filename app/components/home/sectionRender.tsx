@@ -33,7 +33,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, b
         case "GRAPHIC":
             return <Graphic page={page} lang={lang} baseURL={baseURL} />;
         case "ABOUT_US":
-            return <AboutUs page={page} lang={lang} buttons={buttons} />;
+            return <AboutUs page={page} lang={lang} buttons={buttons} baseURL={baseURL} />;
         case "SLOGAN":
             return <Slogan page={page} />;
         case "JOB_ADS":
@@ -45,9 +45,9 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, b
         case "SUBSIDIARY_COMPANY":
             return <SubCompany page={page} lang={lang} baseURL={baseURL} />;
         case "MAP":
-            return <Projects page={page} baseURL={baseURL} />;
+            return <Projects page={page} baseURL={baseURL} lang={lang}/>;
         case "CURRENCY":
-            return <Currency />;
+            return <Currency  page={page} baseURL={baseURL} />;
         default:
             return <div>Error: Invalid section code</div>;
     }

@@ -23,6 +23,7 @@ export default async function About({
   
   const data: any = res.data.data;
 
+
   if (!data) {
     return (
         <div className="page-wrapper">

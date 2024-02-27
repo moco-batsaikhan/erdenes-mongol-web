@@ -79,7 +79,8 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.label.maxWidth = 350;
     pinTooltip.label.truncate = false;
 
-    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p><br><p style="color: #8C979E"; margin-bottom: 1px;>{description}</p><br><b style="color: #00B0B0">Details</b>`;
+    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p>` +
+    `<p style="color: #8C979E; margin-bottom: 1px;">{description}</p><br>`;
 
     pin.events.on("over", () => {
       pinTooltip.hide(0);
@@ -89,14 +90,14 @@ const MnMap = ({ data }: { data: any }) => {
       pinTooltip.show();
     });
 
-    pinTooltip.events.on("hit", (event: any) => {
+    pieTemplate.events.on("hit", (event: any) => {
       const dataItem = event.target.dataItem;
+      am4core.MouseCursorStyle.default;
       if (dataItem) {
-        window.open(
-          "/details-page?name=" +
-            encodeURIComponent(dataItem.dataContext.constructor.toString()),
-          "_blank"
-        );
+        // window.open(
+        //   `/projects/${dataItem.dataContext.id}`
+        // );
+        window.open(`/projects/${dataItem.dataContext.id}`, "_self");
       }
     });
 
