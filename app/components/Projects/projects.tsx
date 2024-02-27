@@ -3,6 +3,10 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import MnMap from "../map/map";
 import "./style.css";
+import Accordion from "../map/accordion";
+import Loader from "../Loader/Loader";
+import { Locale } from "@/i18n.config";
+
 
 interface MapItem {
   id: number;
@@ -17,20 +21,22 @@ interface MapItem {
 const Projects = ({
   page,
   baseURL,
+  lang
 }: {
   page: any;
   baseURL: string | undefined;
+  lang: Locale
 }) => {
   const [filter, setFilter] = useState<string>("ALL");
   const [data, setData] = useState<MapItem[] | null>(null);
-  
+  const [isMobile, setIsMobile] = useState<boolean>(false);
 
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         const response = await axios.get(
-          `${baseURL}/api/map-data/all/${filter}`
+          `${baseURL}/api/map-data/all/${filter}?lang=${lang}`
         );
         if (response.data && response.data.data) {
           setData(response.data.data);
@@ -44,6 +50,19 @@ const Projects = ({
 
     fetchData();
   }, [filter, baseURL]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 930);
+    };
+
+    handleResize(); 
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   const handleFilterClick = (dataType: string) => {
     setFilter(dataType);
@@ -66,18 +85,22 @@ const Projects = ({
                 </div>
               </div>
               <div className="button-group">
-                <button onClick={() => handleFilterClick("IRON")}>Төмөр</button>
-                <button onClick={() => handleFilterClick("ORE")}>Хүдэр</button>
-                <button onClick={() => handleFilterClick("STEEL")}>Ган</button>
-                <button onClick={() => handleFilterClick("ALL")}>БҮГД</button>
+                <button onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
+                <button onClick={() => handleFilterClick("ORE")}>{page.home.projects.filterOre}</button>
+                <button onClick={() => handleFilterClick("STEEL")}>{page.home.projects.filterSteel}</button>
+                <button onClick={() => handleFilterClick("ALL")}>{page.home.projects.filterAll}</button>
               </div>
             </div>
 
             <div className="">
-              {data ? (
-                <MnMap data={data} />
+            {isMobile ? (
+                <Accordion data={data} />
               ) : (
-                <p className="text-dark">Loading...</p>
+                data ? (
+                  <MnMap data={data} />
+                ) : (
+                  <Loader/>
+                )
               )}
             </div>
           </div>

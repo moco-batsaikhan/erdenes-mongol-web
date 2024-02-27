@@ -68,7 +68,11 @@
       },
       "projects": {
         "title": "TRANSPARENT",
-        "title2": "PROJECTS"
+        "title2": "PROJECTS",
+        "filterOre": "Ore",
+        "filterIron": "Iron",
+        "filterSteel": "Steel",
+        "filterAll": "All"
       },
       "jobAds": {
         "title": "TRANSPARENCY",

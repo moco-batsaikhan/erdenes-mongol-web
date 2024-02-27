@@ -1,10 +1,17 @@
 import React from "react";
 import Image from "next/image";
+import axios from "axios";
 import AboutImage from "@/public/img/about.png";
 import "./about-us.css";
 import { Locale } from "@/i18n.config";
 
-const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, buttons:any }) => {
+const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
+
+  const res = await axios.get(`${baseURL}/api/about-us/about-company?lang=${lang}`);
+  
+  const data: any = res.data.data;
+
+  console.log("data", data.description)
   return (
     <div className="mb-5 mt-2 container">
       <div className="row">
@@ -14,8 +21,8 @@ const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, butto
               <div className="about-wrap-details">
                 <div className="text-center">
                   <div className="about-img bf-pattern mb-5 mb-xl-0">
-                    <Image
-                      src={AboutImage}
+                    <img
+                      src={data.imageUrl}
                       className="ct-br-img ml-0 mb-5"
                       alt="about-img"
                     />
@@ -36,7 +43,7 @@ const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, butto
               </h2>
             </div>
             <div className="pad-top-15">
-              <p className="margin-bottom-20">{page.home.about.description}</p>
+              <p className="margin-bottom-20">{data.description}</p>
             </div>
           </div>
           <div className="row">
@@ -50,7 +57,7 @@ const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, butto
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    <p className="mb-0">{page.home.about.mission.description}</p>
+                    <p className="mb-0">{data.purpose}</p>
                   </div>
                 </div>
               </div>
@@ -65,7 +72,7 @@ const AboutUs = async ({ lang, page, buttons }: { lang: Locale, page: any, butto
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.vision.title}</h4>
                     </div>
-                    <p className="mb-0">{page.home.about.vision.description}</p>
+                    <p className="mb-0">{data.vision}</p>
                   </div>
                 </div>
               </div>
