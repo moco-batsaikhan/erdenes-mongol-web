@@ -52,22 +52,22 @@ export default async function SectionNews({
             <div className="content-wrapper pad-none">
                 <div className="content-inner">
                     <section id="single-sermon" className="single-sermon pad-bottom-80">
-                        <div className="container">
+                        <div className="container" >
                             <div className="single-sermon-wrap">
                                 <div className="row">
                                     <div className="col-md-12">
                                         <div className="zoom-gallery">
                                             <div className="sermons-thumb relative">
                                                 <a className="popup-img" target='_blank' href={item.bodyImageUrl} title="Single Sermon">
-                                                    <img src={item.imageUrl} className="img-fluid single-sermon-img b-radius-10" width="1170" height="694" alt="sermons-img" />
+                                                    <img src={item.bodyImageUrl} className="img-fluid single-sermon-img b-radius-10" width="100%" height="" alt="sermons-img" />
                                                 </a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div className="row">
+                                <div className="">
                                     <div className="col-md-12">
-                                        <div className="sermon-view-wrapper">
+                                        <div className="sermon-view-wrapper shadow p-3 mb-5 bg-body rounded">
                                             <div className="row">
                                                 <div className="col-md-6 newsDate">
                                                     <i className="ti-time me-2"></i>

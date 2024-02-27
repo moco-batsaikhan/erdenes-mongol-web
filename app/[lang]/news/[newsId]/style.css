@@ -3,9 +3,8 @@
 }
 
 .newsDate {
-    color: #FFF;
-    font-size: 18px;
-    font-weight: 600;
+    color: #00b0b0;
+    font-size: 16px;
     line-height: 24px;
     margin: 15px 0;
 }
@@ -22,3 +21,21 @@
     margin-left: -50vw;
     margin-right: -50vw;
 }
+
+.sermon-view-wrapper {
+    color: black;
+    background-color: white;
+    border-radius: 10px;
+    margin: 20px 50px 0 50px;
+}
+
+.sermon-view-wrapper .sermon-tool-list{
+    display: flex;
+    float: right;
+}
+
+.single-sermon .sermon-tool-list li a{
+    background: #00b0b024;
+}
+
+

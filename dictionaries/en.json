@@ -17,7 +17,9 @@
   },
   "buttons": {
     "more": "MORE",
-    "signUp": "Sign Up"
+    "signUp": "Sign Up",
+    "next":"next",
+    "last":"last"
   },
   "footer":{
     "title":"About Us",

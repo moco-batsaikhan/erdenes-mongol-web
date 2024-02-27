@@ -30,10 +30,10 @@ const minHeight = 550;
 type PDFFile = string | File | null;
 
 const Page = React.forwardRef(
-  ({ pageNumber, width }: { pageNumber: any; width: any }, ref) => {
+  ({ pageNumber, width, height }: { pageNumber: any; width: any, height: any }, ref) => {
     return (
       <div ref={ref as React.RefObject<HTMLDivElement>}>
-        <ReactPdfPage pageNumber={pageNumber} width={width} />
+        <ReactPdfPage pageNumber={pageNumber} width={width} height={height} />
       </div>
     );
   }
@@ -74,41 +74,40 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
   }: PDFDocumentProxy): void {
     setNumPages(nextNumPages);
   }
-
   return (
     <div className="Example">
       <div className="Example__container">
         <div className="Example__container__document" ref={setContainerRef}>
+
           <Document
             file={file}
             onLoadSuccess={onDocumentLoadSuccess}
             options={options}
           >
             <HTMLFlipBook
+
               width={containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth}
-              style={{ padding: 0 }}
+              style={{ padding: 0, margin: 0 }}
               height={getHeight(containerWidth)}
               maxHeight={maxHeight}
               minHeight={minHeight}
-              maxWidth={maxWidth} className={""} 
-               startPage={0}
-               size={"fixed"} minWidth={0} 
-               drawShadow={true} flippingTime={600} 
-               usePortrait={containerWidth<769} startZIndex={0}
-                autoSize={true} maxShadowOpacity={1}
-                showCover={false} mobileScrollSupport={true}
-                 clickEventForward={true} useMouseEvents={true} 
-                 swipeDistance={5} showPageCorners={true}
-                  disableFlipByClick={true}            >
+              maxWidth={maxWidth} className={""}
+              startPage={0}
+              size={"fixed"} minWidth={0}
+              drawShadow={true} flippingTime={600}
+              usePortrait={containerWidth < 769} startZIndex={0}
+              autoSize={true} maxShadowOpacity={1}
+              showCover={false} mobileScrollSupport={false}
+              clickEventForward={true} useMouseEvents={true}
+              swipeDistance={5} showPageCorners={true}
+              disableFlipByClick={true}            >
+
               {Array.from(new Array(numPages), (el, index) => (
                 <Page
                   key={`page_${index + 1}`}
                   pageNumber={index + 1}
-                  width={
-                    containerWidth
-                      ? Math.min(containerWidth, maxWidth)
-                      : maxWidth
-                  }
+                  height={getHeight(containerWidth)}
+                  width={containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth}
                 />
               ))}
             </HTMLFlipBook>

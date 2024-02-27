@@ -3208,9 +3208,7 @@ ul.children {
     border: unset;
 	overflow: hidden;
 }
-.masonry-grid-default .blog-style-1 .blog-inner {
-    margin-bottom: 0;
-}
+
 .blog-style-1 .blog-inner:hover {
     box-shadow: 0 0 30px rgb(0 0 0 / 12%);
     transition: all 0.3s linear;

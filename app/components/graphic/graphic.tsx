@@ -45,7 +45,7 @@ const Graphic = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL: st
   return (
     <div className="mb-5" style={{ backgroundColor: "#F9F9FB" }}>
       <div className="container">
-        <div className="p-5">
+        <div className="" style={{padding:"2rem 0"}}>
           <div className="row ">
             <div className="col-xl-6 align-self-center ">
               <div className="about-wrap relative">
