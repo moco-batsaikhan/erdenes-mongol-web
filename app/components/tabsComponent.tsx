@@ -6,13 +6,14 @@ import StructureDetail from "./structure-detail/structureDetail";
 
 interface TabsComponentProps {
   data: any;
+  indx: number;
 }
 
-const TabsComponent: React.FC<TabsComponentProps> = ({ data }) => {
-  const [selectedDetail, setSelectedDetail] = useState<any>(data[0]); 
+const TabsComponent: React.FC<TabsComponentProps> = ({ data, indx }) => {
+  const [selectedDetail, setSelectedDetail] = useState<any>(data[indx]);
 
   const handleItemClick = (detail: any) => {
-    setSelectedDetail(detail); 
+    setSelectedDetail(detail);
 
   };
 

@@ -5,6 +5,7 @@ import "./sub_company.css";
 import axios from "axios";
 import { Locale } from "@/i18n.config";
 import Loader from "../Loader/Loader";
+import Link from "next/link";
 
 const SubCompany = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL: string }) => {
 
@@ -47,11 +48,13 @@ const SubCompany = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL:
               <Marquee className="track">
                 {data.map((item: any, index: React.Key | null | undefined) => (
                   <div key={index} className="">
+                    
+                    <Link href={`/${lang}/about/structure?itemId=${index}`}>
                     <img
                       src={item.icon}
                       className="icon-img subIcons"
                       alt=""
-                    />
+                    /></Link>
                   </div>
                 ))}
               </Marquee>
