@@ -32,7 +32,7 @@ export default function SubMenu({
           item.clickType == "LINK"
             ? `/${lang}${item.link}`
             : item.clickType == "THUMBNAIL"
-              ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+              ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${item.name}`
               : item.clickType == "REDIRECT"
                 ? `/${lang}/news/${item.newsId}`
                 : ""

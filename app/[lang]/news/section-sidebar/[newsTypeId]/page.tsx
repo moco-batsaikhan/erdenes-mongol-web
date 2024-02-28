@@ -8,12 +8,19 @@ import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
 import "./style.css"
 
-export default async function SectionSidebar({
-  params: { lang, newsTypeId }
-}: {
-  params: { lang: Locale, newsTypeId: string }
-}) {
-  const { page,buttons } = await getDictionary(lang)
+
+
+type Props = {
+  params: { lang: Locale , newsTypeId:string },
+  searchParams: { [key: string]: string | string[] | undefined },
+}
+
+
+export default async function SectionSidebar(props:Props) {
+  const newsTypeId = props.params.newsTypeId;
+  const lang =props.params.lang;
+  const title = props.searchParams.title?props.searchParams.title as any : "Мэдээ мэдээлэл"
+  const {buttons } = await getDictionary(lang)
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}?lang=${lang}`);
   const data: any = res.data.data;
@@ -34,7 +41,7 @@ export default async function SectionSidebar({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title={page.about.title} />
+          <TitleBanner lang={lang} title={title} />
           <div className="content-inner">
             <div className="content-wrapper pad-none">
               <div className="content-inner">

@@ -109,7 +109,7 @@ export default function Header({
                                 ? `/${lang}${item.link}`
                                 : item.clickType == "THUMBNAIL" &&
                                   item.newsTypeId !== undefined
-                                ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+                                ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${item.name}`
                                 : item.clickType == "REDIRECT"
                                 ? `/${lang}/news/${item.newsId}`
                                 : ""
@@ -189,7 +189,7 @@ export default function Header({
                             ? `/${lang}${item.link}`
                             : item.clickType == "THUMBNAIL" &&
                               item.newsTypeId !== undefined
-                            ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
+                            ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${item.name}`
                             : item.clickType == "REDIRECT"
                             ? `/${lang}/news/${item.newsId}`
                             : ""
