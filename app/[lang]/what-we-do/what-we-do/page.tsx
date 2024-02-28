@@ -1,10 +1,6 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
-
-import { WhatInfoData, WhatInfoDataList } from "./data";
-import WhatWeDo from "@/app/components/what-we-do/what-we-do";
-import WhatWeDo_2 from "@/app/components/what-we-do/what-we-do-2";
 import what_1 from "@/public/img/what-we-do/whatWeDo.png";
 import Image from "next/image";
 import Link from "next/link";
@@ -21,27 +17,22 @@ export default async function AboutWhat({
     <div className="page-wrapper">
       <div className="page-wrapper-inner">
         <TitleBanner lang={lang} title={page.what.title} />
-        <div className="content-inner">
+        <div className="content-inner mt-5">
           <div className="content-wrapper pad-none">
             <div className="content-inner">
-
-              <div className="container">
-                <div className="containers  justify-center items-center">
-                  <p className="  container-fluid grid !max-w-[850px]  ">
+              <div className="container ">
+                <div className="mx-5 mt-5 mb-5  justify-center items-center">
+                  <p className="  container-fluid grid   ">
                     {page.what.description_1}
                   </p>
-                  <p className="pb-10  container-fluid grid !max-w-[850px] ">
+                  <p className="pb-10  container-fluid grid ">
                     {page.what.description_2}
                   </p>
                 </div>
 
-                <div className="grid md:grid-cols-2">
-                  {/* Col */}
-                  {/* Col */}
-                  <div className="p-3 ">
-                    {/*Blog Inner*/}
+                <div className="row">
+                  <div className="p-3 col-12 col-sm-6">
                     <div className=" ">
-                      {/*Media*/}
                       <div className="media list-post border shadow-xl rounded ">
                         <div className="blog-thumb ">
                           <Image
@@ -59,10 +50,8 @@ export default async function AboutWhat({
                             </h6>
                           </div>
                           <div className="blog-title">
-                            <p className="margin-bottom-10">
-                              <p className="blog-name text-[#586772]">
-                                {page.what.logistic_1.description}
-                              </p>
+                            <p className="blog-name text-[#586772]">
+                              {page.what.logistic_1.description}
                             </p>
                           </div>
                           <div className="post-meta bottom-meta ">
@@ -79,12 +68,9 @@ export default async function AboutWhat({
                         </div>
                       </div>
                     </div>
-                    {/*Blog Inner Ends*/}
                   </div>
-                  <div className="p-3 ">
-                    {/*Blog Inner*/}
+                  <div className="p-3 col-12 col-sm-6">
                     <div className=" ">
-                      {/*Media*/}
                       <div className="media list-post border shadow-xl rounded ">
                         <div className="blog-thumb ">
                           <Image
@@ -102,11 +88,9 @@ export default async function AboutWhat({
                             </h6>
                           </div>
                           <div className="blog-title">
-                            <p className="margin-bottom-10">
                               <p className="blog-name text-[#586772]">
                                 {page.what.logistic_2.description}
                               </p>
-                            </p>
                           </div>
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
@@ -122,12 +106,9 @@ export default async function AboutWhat({
                         </div>
                       </div>
                     </div>
-                    {/*Blog Inner Ends*/}
                   </div>
-                  <div className="p-3 ">
-                    {/*Blog Inner*/}
+                  <div className="p-3 col-12 col-sm-6">
                     <div className=" ">
-                      {/*Media*/}
                       <div className="media list-post border shadow-xl rounded ">
                         <div className="blog-thumb ">
                           <Image
@@ -145,11 +126,9 @@ export default async function AboutWhat({
                             </h6>
                           </div>
                           <div className="blog-title">
-                            <p className="margin-bottom-10">
                               <p className="blog-name text-[#586772]">
                                 {page.what.logistic_3.description}
                               </p>
-                            </p>
                           </div>
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
@@ -165,12 +144,9 @@ export default async function AboutWhat({
                         </div>
                       </div>
                     </div>
-                    {/*Blog Inner Ends*/}
                   </div>
-                  <div className="p-3 ">
-                    {/*Blog Inner*/}
+                  <div className="p-3 col-12 col-sm-6">
                     <div className=" ">
-                      {/*Media*/}
                       <div className="media list-post border shadow-xl rounded ">
                         <div className="blog-thumb ">
                           <Image
@@ -188,11 +164,9 @@ export default async function AboutWhat({
                             </h6>
                           </div>
                           <div className="blog-title">
-                            <p className="margin-bottom-10">
                               <p className="blog-name text-[#586772]">
                                 {page.what.logistic_4.description}
                               </p>
-                            </p>
                           </div>
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
@@ -208,12 +182,9 @@ export default async function AboutWhat({
                         </div>
                       </div>
                     </div>
-                    {/*Blog Inner Ends*/}
                   </div>
-                  <div className="p-3 ">
-                    {/*Blog Inner*/}
+                  <div className="p-3 col-12 col-sm-6">
                     <div className=" ">
-                      {/*Media*/}
                       <div className="media list-post border shadow-xl rounded ">
                         <div className="blog-thumb ">
                           <Image
@@ -231,17 +202,15 @@ export default async function AboutWhat({
                             </h6>
                           </div>
                           <div className="blog-title">
-                            <p className="margin-bottom-10">
                               <p className="blog-name text-[#586772]">
                                 {page.what.logistic_5.description}
                               </p>
-                            </p>
                           </div>
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
                               <Link
-                                href={`/${lang}/news/section/10 `}
-                                as={`/${lang}/news/section/10 `}
+                                href={`/${lang}/news/84 `}
+                                as={`/${lang}/news/84 `}
                                 className="link theme-color underline underline-offset-4"
                               >
                                 {page.what.logistic_2.button}
@@ -251,164 +220,146 @@ export default async function AboutWhat({
                         </div>
                       </div>
                     </div>
-                    {/*Blog Inner Ends*/}
                   </div>
-
-                  {/* Col */}
                 </div>
 
-                {WhatInfoData?.map((item: any, index: any) => (
-                  <div key={index}>
-                    <WhatWeDo
-                      title={item.title}
-                      image={item.image}
-                      description={item.description}
-                      button={item.button}
-                    />
-                  </div>
-                ))}
-              </div>
+                <div className="text-center pt-20 mt-5 mb-5">
+                  <h1>{page.what.companyActivity.title}</h1>
+                </div>
+                <div className="row">
+                  <div className="p-3 col-12 col-sm-6">
+                    <div className="sermons-thumb relative">
+                      <div className="contact-box b-radius-24">
+                        <div className="f-box c-page typo-white">
+                          <div className="feature-content p-3 " style={{minHeight:"450px"}}>
+                            <div className="feature-title">
+                              <h5 className="mb-2">
+                                {page.what.info.section_1.title}
+                              </h5>
+                            </div>
 
-              <div className="flex justify-center items-center pt-20">
-                <h1>{page.what.companyActivity.title}</h1>
-              </div>
-
-
-              <div className="p-3 ">
-                <div className="sermons-thumb relative">
-                  <div className="contact-box b-radius-24">
-                    <div className="f-box c-page typo-white">
-                      <div className="feature-content p-3 h-[450px]">
-                        <div className="feature-title">
-                          <h5 className="mb-2">
-                            {page.what.info.section_1.title}
-                          </h5>
+                            <ul className="mx-5  text-gray text-[#586772]" style={{listStyle:'initial',display:'block'}}>
+                              <li>{page.what.info.section_1.des_1}</li>
+                              <li>{page.what.info.section_1.des_2}</li>
+                              <li>{page.what.info.section_1.des_3}</li>
+                              <li>{page.what.info.section_1.des_4}</li>
+                            </ul>
+                          </div>
                         </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 col-12 col-sm-6">
+                    <div className="sermons-thumb relative">
+                      <div className="contact-box b-radius-24">
+                        <div className="f-box c-page typo-white">
+                          <div className="feature-content p-3 " style={{minHeight:"450px"}}>
+                            <div className="feature-title">
+                              <h5 className="mb-2">
+                                {page.what.info.section_2.title}
+                              </h5>
+                            </div>
 
-                        <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
-                          <li>{page.what.info.section_1.des_1}</li>
-                          <li>{page.what.info.section_1.des_2}</li>
-                          <li>{page.what.info.section_1.des_3}</li>
-                          <li>{page.what.info.section_1.des_4}</li>
-                        </ul>
+                            <ul className="mx-5 list-disc leading-6 text-gray text-[#586772]" style={{listStyle:'initial',display:'block'}}>
+                              <li>{page.what.info.section_2.des_1}</li>
+                              <li>{page.what.info.section_2.des_2}</li>
+                              <li>{page.what.info.section_2.des_3}</li>
+                              <li>{page.what.info.section_2.des_4}</li>
+                              <li>{page.what.info.section_2.des_5}</li>
+                              <li>{page.what.info.section_2.des_6}</li>
+                              <li>{page.what.info.section_2.des_7}</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 col-12 col-sm-6">
+                    <div className="sermons-thumb relative">
+                      <div className="contact-box b-radius-24">
+                        <div className="f-box c-page typo-white">
+                          <div className="feature-content p-3 " style={{minHeight:"350px"}}>
+                            <div className="feature-title">
+                              <h5 className="mb-2">
+                                {page.what.info.section_3.title}
+                              </h5>
+                            </div>
+
+                            <ul className="mx-5 list-disc leading-6 text-gray text-[#586772]" style={{listStyle:'initial',display:'block'}}>
+                              <li>{page.what.info.section_3.des_1}</li>
+                              <li>{page.what.info.section_3.des_2}</li>
+                              <li>{page.what.info.section_3.des_3}</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 col-12 col-sm-6">
+                    <div className="sermons-thumb relative">
+                      <div className="contact-box b-radius-24">
+                        <div className="f-box c-page typo-white">
+                          <div className="feature-content p-3 " style={{minHeight:"350px"}}>
+                            <div className="feature-title">
+                              <h5 className="mb-2">
+                                {page.what.info.section_4.title}
+                              </h5>
+                            </div>
+
+                            <ul className="mx-5 list-disc leading-6 text-gray text-[#586772]" style={{listStyle:'initial',display:'block'}}>
+                              <li>{page.what.info.section_4.des_1}</li>
+                              <li>{page.what.info.section_4.des_2}</li>
+                              <li>{page.what.info.section_4.des_3}</li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-3 col-12 col-sm-6">
+                    <div className="sermons-thumb relative">
+                      <div className="contact-box b-radius-24">
+                        <div className="f-box c-page typo-white">
+                          <div className="feature-content p-3 " style={{minHeight:"350px"}}>
+                            <div className="feature-title">
+                              <h5 className="mb-2">
+                                {page.what.info.section_5.title}
+                              </h5>
+                            </div>
+
+                            <ul className="mx-5 list-disc leading-6 text-gray text-[#586772]" style={{listStyle:'initial',display:'block'}}>
+                              <li>{page.what.info.section_5.des_1}</li>
+                              <li>{page.what.info.section_5.des_2}</li>
+                              <li>{page.what.info.section_5.des_3}</li>
+                              <li>{page.what.info.section_5.des_4}</li>
+                            </ul>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
-              </div>
-              <div className="p-3 ">
-                <div className="sermons-thumb relative">
-                  <div className="contact-box b-radius-24">
-                    <div className="f-box c-page typo-white">
-                      <div className="feature-content p-3 h-[450px]">
-                        <div className="feature-title">
-                          <h5 className="mb-2">
-                            {page.what.info.section_2.title}
-                          </h5>
-                        </div>
-
-                        <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
-                          <li>{page.what.info.section_2.des_1}</li>
-                          <li>{page.what.info.section_2.des_2}</li>
-                          <li>{page.what.info.section_2.des_3}</li>
-                          <li>{page.what.info.section_2.des_4}</li>
-                          <li>{page.what.info.section_2.des_5}</li>
-                          <li>{page.what.info.section_2.des_6}</li>
-                          <li>{page.what.info.section_2.des_7}</li>
-                        </ul>
-                      </div>
-                    </div>
+                <div className="">
+                  <div className="mb-5 mt-5">
+                    <h2 className=" pb-2 flex  text-center items-center ">
+                      {page.what.success.titie}
+                    </h2>
+                    <p className=" pb-10  container-fluid grid   items-center">
+                      {page.what.success.description}
+                    </p>
+                  </div>
+                  <div className=" mt-5 mb-5">
+                    <h2 className="pb-2 flex text-center items-center ">
+                      {page.what.strategy.title}
+                    </h2>
+                    <p className=" container-fluid    items-center">
+                      {page.what.strategy.description}
+                    </p>
                   </div>
                 </div>
               </div>
-              <div className="p-3 ">
-                <div className="sermons-thumb relative">
-                  <div className="contact-box b-radius-24">
-                    <div className="f-box c-page typo-white">
-                      <div className="feature-content p-3 h-[350px]">
-                        <div className="feature-title">
-                          <h5 className="mb-2">
-                            {page.what.info.section_3.title}
-                          </h5>
-                        </div>
-
-                        <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
-                          <li>{page.what.info.section_3.des_1}</li>
-                          <li>{page.what.info.section_3.des_2}</li>
-                          <li>{page.what.info.section_3.des_3}</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 ">
-                <div className="sermons-thumb relative">
-                  <div className="contact-box b-radius-24">
-                    <div className="f-box c-page typo-white">
-                      <div className="feature-content p-3 h-[350px]">
-                        <div className="feature-title">
-                          <h5 className="mb-2">
-                            {page.what.info.section_4.title}
-                          </h5>
-                        </div>
-
-                        <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
-                          <li>{page.what.info.section_4.des_1}</li>
-                          <li>{page.what.info.section_4.des_2}</li>
-                          <li>{page.what.info.section_4.des_3}</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="p-3 ">
-                <div className="sermons-thumb relative">
-                  <div className="contact-box b-radius-24">
-                    <div className="f-box c-page typo-white">
-                      <div className="feature-content p-3 h-[350px]">
-                        <div className="feature-title">
-                          <h5 className="mb-2">
-                            {page.what.info.section_5.title}
-                          </h5>
-                        </div>
-
-                        <ul className="ml-10 list-disc leading-6 text-gray text-[#586772]">
-                          <li>{page.what.info.section_5.des_1}</li>
-                          <li>{page.what.info.section_5.des_2}</li>
-                          <li>{page.what.info.section_5.des_3}</li>
-                          <li>{page.what.info.section_5.des_4}</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Col */}
-              {/* Col */}
             </div>
-
-            {/* Blog Main Wrap */}
           </div>
-
-        </div>
-        <div className="mt-20">
-          <h2 className=" pb-2 flex  justify-center items-center ">
-            {page.what.success.titie}
-          </h2>
-          <p className=" pb-10  container-fluid grid !max-w-[880px] justify-center items-center">
-            {page.what.success.description}
-          </p>
-        </div>
-        <div className=" mt-20">
-          <h2 className="pb-2 flex justify-center items-center ">
-            {page.what.strategy.title}
-          </h2>
-          <p className=" container-fluid grid !max-w-[880px] justify-center items-center">
-            {page.what.strategy.description}
-          </p>
         </div>
       </div>
     </div>

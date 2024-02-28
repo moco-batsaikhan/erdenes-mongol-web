@@ -1333,6 +1333,7 @@ blockquote.blockquote-2 {
 
 .page-title-wrap-inner {
     background-image: url('../../public/img/cover.png');
+    background-size: cover;
     padding: 64px 0 96px;
 }
 .page-title-wrap-inner .container >* {
