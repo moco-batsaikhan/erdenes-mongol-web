@@ -23,7 +23,7 @@ export default async function Banner({ lang }: { lang: Locale }) {
       <div className="container">
         <div className="">
           <div className="col-9 text-center " style={{ marginTop: "10rem" }}>
-            <div className="section-title typo-white mb-0 text-left">
+            <div className="section-title typo-white mb-0 text-start">
               <span className="sub-title  banner-title text-uppercase">
                 {data.news ? banner.title : ""}
               </span>
@@ -42,7 +42,7 @@ export default async function Banner({ lang }: { lang: Locale }) {
                 {data.news ? data.news.headLine : ""}
               </p>
             </div>
-            <p className="text-left">
+            <p className="text-start">
               {data.news ? (
                 <a href={`${lang}/news/5`} className="btn btn-large btn-transparent mr-auto">
                   {buttons.more}

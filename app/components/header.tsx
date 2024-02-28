@@ -86,14 +86,14 @@ export default function Header({
                       </li>
                     </ul>
                     <ul
-                      className="nav d-md-block navbar-items pull-right space-x-5 text-white "
+                      className="nav d-md-block navbar-items pull-right  text-white "
                       style={{ display: "none" }}
                     >
                       {data?.map((item: any, index: Key | null | undefined) => (
                         <li
                           key={index}
                           className={
-                            "dropdown " +
+                            "dropdown mx-2 " +
                             (item.clickType == "DROPDOWN" ? "dropdown-sub" : "")
                           }
                           style={{}}
@@ -130,7 +130,7 @@ export default function Header({
                         </li>
                       ))}
                     </ul>
-                    <ul className="nav d-md-none navbar-items pull-right space-x-5 text-white ">
+                    <ul className="nav d-md-none navbar-items pull-right mx-5  text-white ">
                       <li>
                         <a
                           href="#"

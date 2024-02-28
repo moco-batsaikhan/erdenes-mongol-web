@@ -23,10 +23,10 @@ export default function LocaleSwitcher() {
   };
 
   return (
-    <ul className="flex gap-x-3">
+    <ul className="d-flex ">
       {i18n.locales.map((locale) => {
         return (
-          <li key={locale}>
+          <li className="mx-2" key={locale}>
             <Link
               href={redirectedPathName(locale)}
               className="rounded-md border-right  px-2"
