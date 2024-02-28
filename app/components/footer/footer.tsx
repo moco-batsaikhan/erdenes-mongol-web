@@ -88,7 +88,7 @@ export default function Footer({
                                   item.newsTypeId !== undefined
                                 ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
                                 : item.clickType == "REDIRECT"
-                                ? `/${lang}/news/section/${item.newsId}`
+                                ? `/${lang}/news/${item.newsId}`
                                 : ""
                             }
                           >

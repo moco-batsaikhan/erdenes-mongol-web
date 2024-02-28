@@ -34,7 +34,7 @@ export default function SubMenu({
             : item.clickType == "THUMBNAIL"
               ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
               : item.clickType == "REDIRECT"
-                ? `/${lang}/news/section/${item.newsId}`
+                ? `/${lang}/news/${item.newsId}`
                 : ""
         }
       >
