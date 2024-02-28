@@ -111,7 +111,7 @@ export default function Header({
                                   item.newsTypeId !== undefined
                                 ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
                                 : item.clickType == "REDIRECT"
-                                ? `/${lang}/news/section/${item.newsId}`
+                                ? `/${lang}/news/${item.newsId}`
                                 : ""
                             }
                             
@@ -191,7 +191,7 @@ export default function Header({
                               item.newsTypeId !== undefined
                             ? `/${lang}/news/section-sidebar/${item.newsTypeId}`
                             : item.clickType == "REDIRECT"
-                            ? `/${lang}/news/section/${item.newsId}`
+                            ? `/${lang}/news/${item.newsId}`
                             : ""
                         }
                         onClick={() => {
