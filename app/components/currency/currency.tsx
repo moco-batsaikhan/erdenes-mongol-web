@@ -5,6 +5,14 @@ import axios from "axios";
 import "./currency.css";
 import { format } from "date-fns";
 import Loader from "../Loader/Loader";
+import dynamic from "next/dynamic";
+import "owl.carousel/dist/assets/owl.carousel.css";
+import "owl.carousel/dist/assets/owl.theme.default.css";
+
+
+const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
+  ssr: false,
+});
 
 interface CurrencyItem {
   file: any;
@@ -20,11 +28,13 @@ interface CurrencyFile {
 }
 
 
-
 const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) => {
+
+  
   const [data, setData] = useState<CurrencyItem[] | null>(null);
   const [mnCurrency, setMnCurrency] = useState<CurrencyFile[] | null>(null);
   const [enCurrency, setEnCurrency] = useState<CurrencyFile[] | null>(null);
+  const [isMobile, setIsMobile] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<Error | null>(null);
   const currentDate = new Date();
@@ -49,19 +59,22 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
     fetchData();
   }, []);
 
-  console.log("dataaaa", mnCurrency)
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 930);
+    };
 
-  if (!data) {
-    return (
-        <div className="page-wrapper">
-            <div className="row">
-                <div className="col-md-12">
-                    <Loader/>;
-                </div>
-            </div>
-        </div>
-    )
-  }
+    handleResize(); 
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+  
+
+
   return (
     <div className="currency-section">
       <div className="marquee">
@@ -81,17 +94,17 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
                 <Marquee className="track">
                   {mnCurrency.map((item, index) => (
                     <div key={index} className="currency-container">
-                      <div>
+                      <div className="item-container">
                         <p className="currency-name">{item.name}</p>
                         <p className="currency-rate">{item.rate}</p>
                       </div>
                       {item.rate_changes > 0 ? 
                       <div className="change-green">
-                        <p >{item.rate_changes}</p>
+                        <p >{item.rate_changes}%</p>
                         <span className="ti-angle-up"></span>
                       </div> : 
                       <div className="change-red">
-                        <p >{item.rate_changes}</p>
+                        <p >{item.rate_changes}%</p>
                         <span className="ti-angle-down"></span>
                       </div>}
                       
@@ -99,40 +112,87 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
                   ))}
                 </Marquee>
               </div>
-            ) : null}
+            ) : <Loader/>}
           </div>
         </div>
       </div>
 
-      <div className="container">
-        {loading && <p>Loading...</p>}
-        {error && <p>Error: {error.message}</p>}
-        {enCurrency && enCurrency.length > 0 ? (
-          <div className=" ">
-            <Marquee className="track">
-              {enCurrency.map((item, index) => (
-
-                <div key={index} className="currency-en">
-                  <p className="currency-name">{item.name}</p>
-                  <p className="currency-rate">{item.rate}</p>
-                  
-
-                  {item.rate_changes > 0 ? 
-                      <div className="exchange-green exchange">
-                      <span className="ti-angle-up"></span>
-                      <p >{item.rate_changes}</p>
-                    </div>: 
-                      <div className="exchange-red exchange">
-                      <span className="ti-angle-down"></span>
-                      <p >{item.rate_changes}</p>
-                    </div>}
-                  
-                </div>
-              ))}
-            </Marquee>
+      {isMobile ? (
+        <>
+  {enCurrency && enCurrency.length > 0 ? (
+    <div className="container">
+    {data ? (
+      <OwlCarousel
+      className="blog-main-wrapper blog-style-1"
+      responsive={{
+        0: { items: 2, nav: false },
+      }}
+      nav={false}
+      dots={false} 
+    >
+      {enCurrency.map((item, index) => (
+        <div key={index} className="currency-en">
+          <div className="currency-en-head">
+            <p className="exchange-text">{item.name}</p>
+            <p className="exchange-text">{item.rate}</p>
           </div>
-        ) : null}
-      </div>
+          
+          {item.rate_changes > 0 ? (
+            <div className="exchange-green exchange">
+              <span className="ti-angle-up"></span>
+              <p>{item.rate_changes}</p>
+            </div>
+          ) : (
+            <div className="exchange-red exchange">
+              <span className="ti-angle-down"></span>
+              <p>{item.rate_changes}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </OwlCarousel>
+    ) : null}
+  </div>
+  ) : <Loader/>}
+  </>
+          ): <>
+          {enCurrency && enCurrency.length > 0 ? (
+    <div className="container">
+    {data ? (
+      <OwlCarousel
+      className="blog-main-wrapper blog-style-1"
+      responsive={{
+        0: { items: 6, nav: false },
+      }}
+      nav={false}
+      dots={false} 
+    >
+      {enCurrency.map((item, index) => (
+        <div key={index} className="currency-en">
+          <div className="currency-en-head">
+            <p className="exchange-text">{item.name}</p>
+            <p className="exchange-text">{item.rate}</p>
+          </div>
+          
+          {item.rate_changes > 0 ? (
+            <div className="exchange-green exchange">
+              <span className="ti-angle-up"></span>
+              <p>{item.rate_changes}</p>
+            </div>
+          ) : (
+            <div className="exchange-red exchange">
+              <span className="ti-angle-down"></span>
+              <p>{item.rate_changes}</p>
+            </div>
+          )}
+        </div>
+      ))}
+    </OwlCarousel>
+    ) : null}
+  </div>
+  ) : <Loader/>}
+          
+          </>}
 
     </div>
     
@@ -142,4 +202,4 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
 export default Currency;
 
 
-{/*  */}
+

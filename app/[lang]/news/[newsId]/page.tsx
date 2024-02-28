@@ -26,9 +26,6 @@ export default async function SectionNews({
 
     const item: any = res.data.news;
 
-    console.log("news", res.data.news)
-
-
 
     if (!item) {
         return (
