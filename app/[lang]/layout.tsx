@@ -1,4 +1,4 @@
-
+import "@/public/main-styles/globals.css";
 import "bootstrap/dist/css/bootstrap.css";
 import type { Metadata } from "next";
 import { Locale, i18n } from "@/i18n.config";
@@ -7,7 +7,6 @@ import Footer from "../components/footer/footer";
 import "@/public/main-styles/style.css";
 import "@/public/main-styles/color-styles.css";
 import "@/public/main-styles/themify-icons.css";
-import "@/public/main-styles/globals.css";
 import favicon from "@/public/favicon.ico";
 import { getDictionary } from "../../lib/dictionary";
 import dynamic from "next/dynamic";
