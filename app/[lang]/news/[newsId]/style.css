@@ -9,6 +9,12 @@
     margin: 15px 0;
 }
 
+/* @media (max-width: 930px) {
+    .newsDate {
+        text-align: center;
+    }
+  } */
+
 .single-sermon-loader {
     margin-top: 80px;
 }

@@ -16,6 +16,15 @@
     overflow: hidden;
 }
 
+@media (max-width: 930px) {
+    .about-img-overflow {
+        display: none;
+    }
+    .section-title{
+        margin-top: 20px;
+    }
+  }
+
 .about-img {
     float: left; 
     z-index: 1; 
