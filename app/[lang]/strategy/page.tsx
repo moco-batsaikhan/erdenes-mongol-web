@@ -5,7 +5,6 @@ import React, { Key } from 'react';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
 import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
-import StrategyImage from '@/public/img/strategy.png'
 import StrategyBox from '@/app/components/stragtegyBox';
 
 export default async function StrategySection({
@@ -35,7 +34,7 @@ export default async function StrategySection({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title={page.about.title} />
+          <TitleBanner lang={lang} title={page.strategy.title} />
           <div className="content-inner">
             <div className="content-wrapper pad-none">
               <div className="content-inner">
@@ -51,7 +50,6 @@ export default async function StrategySection({
                                   <StrategyBox item={{
                                     title: `${item.title}`,
                                     id: `${item.id}`,
-                                    image: `${StrategyImage}`
                                   }} lang={lang} buttons={buttons} />
                                 </div>
                               </div>

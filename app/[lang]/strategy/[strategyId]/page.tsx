@@ -3,20 +3,29 @@ import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import React from 'react';
 import './style.css'
+import axios from 'axios'
 import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 
 export default async function Strategy({
-  params: { lang }
+  params: { lang, strategyId }
 }: {
-  params: { lang: Locale }
+  params: { lang: Locale, strategyId: string }
 }) {
   const { page } = await getDictionary(lang)
+
+  let item = null;
+  try {
+    const res = await axios.get(`${process.env.BACKEND_URL}/api/strategy/detail/${strategyId}`);
+    item = res.data.data;
+} catch (error) {
+    console.error("Error fetching item:", error);
+}
 
   return (
     <>
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner title={page.contact.title} lang={lang}/>
+            <TitleBanner title={item.title} lang={lang}/>
 
             <div className="content-wrapper pad-none">
                 <div className="content-inner">
@@ -27,13 +36,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                                <span className="ti-eye b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.vision}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.vision}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -46,9 +55,9 @@ export default async function Strategy({
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.mission}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.mission}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -57,13 +66,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                                <span className="ti-check b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.slogan}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.slogan}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -76,9 +85,9 @@ export default async function Strategy({
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.purpose}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.purpose}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -87,13 +96,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                                <span className="ti-target b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.target}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.target}</p>
                                             </div>
                                         </div>
                                     </div>
@@ -102,13 +111,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
+                                                <span className="ti-time b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
+                                                    <h4>{page.strategy.result}</h4>
                                                 </div>
-                                                <p className="mb-0"></p>
+                                                <p className="mb-0">{item.result}</p>
                                             </div>
                                         </div>
                                     </div>

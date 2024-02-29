@@ -263,6 +263,15 @@
     },
     "job-ads": {
       "title": "发展历程"
-    }
+    },
+"strategy": {
+    "title": "战略",
+    "purpose": "关于我们",
+      "vision": "关于我们",
+      "mission": "关于我们",
+      "slogan": "关于我们",
+    "target": "关于我们",
+    "result": "关于我们"
+}
   }
 }

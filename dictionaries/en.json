@@ -261,6 +261,15 @@
 },
 "job-ads": {
   "title": "Job ads"
+},
+"strategy": {
+    "title": "Strategy",
+    "purpose": "Purpose",
+      "vision": "Vision",
+      "mission": "Mission",
+      "slogan": "Slogan",
+    "target": "Target",
+    "result": "Result"
 }
 
   }
