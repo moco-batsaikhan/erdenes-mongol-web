@@ -56,7 +56,7 @@ const MnMap = ({ data }: { data: any }) => {
     label.text = "{name}";
     label.fontSize = 14;
     label.fill = am4core.color("#000");
-    label.dy = -30;
+    label.dy = -35;
     label.dx = -35;
 
     pinSeries.data = data;
@@ -64,16 +64,40 @@ const MnMap = ({ data }: { data: any }) => {
     const pinTooltip = (pin.tooltip = new am4core.Tooltip());
     pinTooltip.background.stroke = am4core.color("#000");
     pinTooltip.label.background.fill = am4core.color("#FFFFFF");
+    pinTooltip.dy = -15;
     pinTooltip.label.fontSize = 15;
     pinTooltip.label.wrap = true;
-    pinTooltip.label.maxWidth = 350;
     pinTooltip.label.truncate = true;
+    pinTooltip.zIndex=111;
+    pinTooltip.label.zIndex=1111
+    
+    pinTooltip.show();
+    pinTooltip.background.strokeWidth = 1;
+    pinTooltip.background.stroke = am4core.color("#8C979E");
+    pinTooltip.background.fill = am4core.color("transparent"); 
+    pinTooltip.background.strokeOpacity = 0;
+    pinTooltip.getFillFromObject = false; 
+pinTooltip.background.strokeWidth = 0; 
+pinTooltip.background.adapter.add("cornerRadius", (cornerRadius, target) => {
+  return 100; 
+});
+
+const dropShadowFilter = new am4core.DropShadowFilter();
+dropShadowFilter.opacity = 0.2;
+dropShadowFilter.dx = 0;
+dropShadowFilter.dy = 2;
+dropShadowFilter.blur = 8;
+dropShadowFilter.color = am4core.color("#636363");
+pinTooltip.background.filters.push(dropShadowFilter);
 
 
-    pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p>` +
-    `<p style="color: #8C979E; margin-bottom: 1px;">{description}</p><br>`;
+    pin.tooltipHTML = `
+  <div style="padding: 0px; width: 600px" >
+    <pre style="color: #051C2C; margin-bottom: 0px; font-size: 17px; font-weight: 700px; line-height: 22px; font-family: Roboto;">{name}</pre>
+    <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre><br>
+  </div>
+`;
 
-      pinTooltip.show();
 
     pieTemplate.events.on("hit", (event: any) => {
       const dataItem = event.target.dataItem;
@@ -94,7 +118,7 @@ const MnMap = ({ data }: { data: any }) => {
       <div className="container mt-5">
         <div
           id="chartdiv"
-          style={{ width: "100%", height: "500px", marginTop: "50px" }}
+          style={{ width: "100%", height: "600px", marginTop: "50px" }}
         />
       </div>
       <div className="tooltip-container">

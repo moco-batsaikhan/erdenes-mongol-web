@@ -175,7 +175,6 @@ span:focus {
 	color:#fff;
 }
 pre {
-    background: #eeeeee none repeat scroll 0 0;
     margin-bottom: 1.6em;
     max-width: 100%;
     overflow: auto;
@@ -8248,3 +8247,4 @@ rs-slide .wpcf7 input[type=submit] {
     -webkit-transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
    transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
   }
+  
