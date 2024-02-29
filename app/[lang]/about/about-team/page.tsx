@@ -16,8 +16,8 @@ export default async function AboutTeam({
   // console.log("clicked" + isClicked);
 
   const { page } = await getDictionary(lang);
-  // ${process.env.BACKEND_URL}
-  const res = await axios.get(`http://localhost:8000/api/employees/list/1?lang=${lang}`);
+  // 
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/list/1?lang=${lang}`);
   const data: any = res.data.data;
 
   return (
