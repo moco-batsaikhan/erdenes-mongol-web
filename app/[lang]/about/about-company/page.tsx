@@ -93,7 +93,7 @@ export default async function About({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.about.purpose}</h4>
                                                 </div>
-                                                <p className="mb-0">{data.purpose}</p>
+                                                <pre className="mb-0">{data.purpose}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -108,7 +108,7 @@ export default async function About({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.about.vision}</h4>
                                                 </div>
-                                                <p className="mb-0">{data.vision}</p>
+                                                <pre className="mb-0">{data.vision}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -123,7 +123,7 @@ export default async function About({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.about.slogan}</h4>
                                                 </div>
-                                                <p className="mb-0">{data.slogan}</p>
+                                                <pre className="mb-0">{data.slogan}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -138,7 +138,7 @@ export default async function About({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.about.principles}</h4>
                                                 </div>
-                                                <p className="mb-0">{data.principles}</p>
+                                                <pre className="mb-0">{data.principles}</pre>
                                             </div>
                                         </div>
                                     </div>
