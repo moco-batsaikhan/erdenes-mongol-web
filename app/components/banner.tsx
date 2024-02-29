@@ -8,12 +8,13 @@ export default async function Banner({ lang }: { lang: Locale }) {
   const response = await axios.get(
     `${process.env.BACKEND_URL}/api/newsDetail/5?lang=${lang}&isSpecial=1`
   );
+  const bannerData = await axios.get(`${process.env.BACKEND_URL}/api/banner`);
   const data = response.data;
   return (
     <section
       className="bgImage"
       style={{
-        background: `url(${bannerImage.src})`,
+        background: `url(${bannerData.data.data.imageUrl})`,
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center",
         backgroundSize: "cover",

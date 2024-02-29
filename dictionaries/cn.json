@@ -1,9 +1,6 @@
 {
   "navigation": {
-    "home": "家",
-    "about": "关于",
-    "contact": "关于",
-    "about-team": "关于"
+    "home": "家"
   },
   "banner": {
     "title": "趋势新闻",
@@ -248,15 +245,15 @@
       "description": "“额尔登斯蒙古”有限责任公司成立于2007年2月22日，代表国家处理与具有重要战略意义的矿藏和战略矿产资源的利用相关的关系。"
     },
     "contact": {
-      "title": "关于我们",
+      "title": "接触",
       "description": "这是关于页面"
     },
     "about-team": {
-      "title": "关于我们",
+      "title": "执行管理",
       "description": "这是关于页面"
     },
     "about-structure": {
-      "title": "关于我们"
+      "title": "关于结构"
     },
     "development-history": {
       "title": "发展历程"

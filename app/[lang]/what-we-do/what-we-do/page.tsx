@@ -95,8 +95,8 @@ export default async function AboutWhat({
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
                               <Link
-                                href={`/${lang}/news/section/5 `}
-                                as={`/${lang}/news/section/5 `}
+                                href={`/${lang}/news/section-sidebar/5 `}
+                                as={`/${lang}/news/section-sidebar/5 `}
                                 className="link theme-color underline underline-offset-4"
                               >
                                 {page.what.logistic_2.button}
@@ -133,8 +133,8 @@ export default async function AboutWhat({
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
                               <Link
-                                href={`/${lang}/news/section/8 `}
-                                as={`/${lang}/news/section/8`}
+                                href={`/${lang}/news/section-sidebar/8 `}
+                                as={`/${lang}/news/section-sidebar/8`}
                                 className="link theme-color underline underline-offset-4"
                               >
                                 {page.what.logistic_2.button}
@@ -171,8 +171,8 @@ export default async function AboutWhat({
                           <div className="post-meta bottom-meta ">
                             <div className="sermon-link ">
                               <Link
-                                href={`/${lang}/news/section/9 `}
-                                as={`/${lang}/news/section/9 `}
+                                href={`/${lang}/news/section-sidebar/9 `}
+                                as={`/${lang}/news/section-sidebar/9 `}
                                 className="link theme-color underline underline-offset-4"
                               >
                                 {page.what.logistic_2.button}

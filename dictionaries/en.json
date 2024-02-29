@@ -1,11 +1,6 @@
 {
   "navigation": {
-    "home": "Home",
-    "about": "About",
-    "contact": "Contact",
-    "about-team": "about team",
-    "logistic": "Logistic"
-
+    "home": "Home"
   },
   "banner":{
       "title": "TREND NEWS",
@@ -252,7 +247,7 @@
       "description": "This is the about page"
     },
     "about-team": {
-      "title": "About Team",
+      "title": "Executive Management",
       "description": "This is the about page"
     },
     "about-structure": {

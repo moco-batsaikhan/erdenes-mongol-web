@@ -87,7 +87,7 @@ export default async function SectionNews({
                                                 {item.content.map((item: any) => (
                                                     <div key={item.id}>
                                                         {item.type == "CK_EDITOR"
-                                                            ? <div dangerouslySetInnerHTML={{ __html: item.body }} />
+                                                            ? <div style={{listStyle: 'initial'}} dangerouslySetInnerHTML={{ __html: item.body }} />
                                                             : item.type == "PDF"
                                                                 ? <div className=''><FlipBook pdfURL={item.pdfFileUrl} /></div>
                                                                 : item.type == "SLIDE"

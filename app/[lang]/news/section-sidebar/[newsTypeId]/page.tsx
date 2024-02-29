@@ -7,23 +7,26 @@ import NewsBox from '@/app/components/news-box/newsBox'
 import axios from 'axios';
 import Loader from '@/app/components/Loader/Loader';
 import "./style.css"
+import Pagination from '@/app/components/pagination/pagination';
 
 
 
 type Props = {
-  params: { lang: Locale , newsTypeId:string },
+  params: { lang: Locale, newsTypeId: string },
   searchParams: { [key: string]: string | string[] | undefined },
 }
 
 
-export default async function SectionSidebar(props:Props) {
+export default async function SectionSidebar(props: Props) {
   const newsTypeId = props.params.newsTypeId;
-  const lang =props.params.lang;
-  const title = props.searchParams.title?props.searchParams.title as any : "Мэдээ мэдээлэл"
-  const {buttons } = await getDictionary(lang)
+  const lang = props.params.lang;
+  const currentPage = props.searchParams.page ? props.searchParams.page as any : 1;
+  const title = props.searchParams.title ? props.searchParams.title as any : "Мэдээ мэдээлэл"
+  const { buttons } = await getDictionary(lang)
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}?lang=${lang}`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}`);
   const data: any = res.data.data;
+  const PageSize = Math.ceil(res.data.count / res.data.pagesize);
 
   if (!data) {
     return (
@@ -66,6 +69,7 @@ export default async function SectionSidebar(props:Props) {
                         </div>
                       </div>
                     </div>
+                    <Pagination currentPage={currentPage} totalPages={PageSize} buttons={buttons} />
                   </div>
                 </section>
               </div>
