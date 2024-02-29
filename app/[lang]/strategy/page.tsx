@@ -1,125 +1,72 @@
 
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
-import React from 'react';
-import './style.css'
-import TitleBanner from '@/app/components/page-title-banner/titleBanner';
+import React, { Key } from 'react';
+import TitleBanner from '@/app/components/page-title-banner/titleBanner'
+import axios from 'axios';
+import Loader from '@/app/components/Loader/Loader';
+import StrategyImage from '@/public/img/strategy.png'
+import StrategyBox from '@/app/components/stragtegyBox';
 
-export default async function Strategy({
+export default async function StrategySection({
   params: { lang }
 }: {
-  params: { lang: Locale }
+  params: { lang: Locale}
 }) {
-  const { page } = await getDictionary(lang)
+  const { page, buttons } = await getDictionary(lang)
+
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/strategy/all?lang=${lang}`);
+  const data: any = res.data.data;
+
+  if (!data) {
+    return (
+      <div className="page-wrapper">
+        <div className="row">
+          <div className="col-md-12">
+            <Loader />
+          </div>
+        </div>
+      </div>
+    )
+  }
+
 
   return (
     <>
-    <div className="page-wrapper">
+      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner title={page.contact.title} lang={lang}/>
-
+          <TitleBanner lang={lang} title={page.about.title} />
+          <div className="content-inner">
             <div className="content-wrapper pad-none">
-                <div className="content-inner">
-                    <section id="contact-section" className="contact-section pad-bottom-none">
-                        <div className="container">
-                            <div className="row">
-                            <div className="col-lg-4">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
-								</div>
-                                <div className="col-lg-4">
-									<div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
+              <div className="content-inner">
+                <section id="blog-section" className="blog-section pad-bottom-70">
+                  <div className="container">
+                    <div className="blog-main-wrap blog-grid masonry-grid-default">
+                      <div className="row">
+                        <div className="col-lg-12">
+                          <div className="row">
+                            {data.map((item: any, index: Key | null | undefined) => (
+                              <div className="col-md-4" key={index}>
+                                <div className="isotope-grid zoom-gallery" data-gutter="30">
+                                  <StrategyBox item={{
+                                    title: `${item.title}`,
+                                    id: `${item.id}`,
+                                    image: `${StrategyImage}`
+                                  }} lang={lang} buttons={buttons} />
                                 </div>
-                                <div className="col-lg-4">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
-								</div>
-                                <div className="col-lg-12">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-12">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-12">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.about.slogan}</h4>
-                                                </div>
-                                                <p className="mb-0"></p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                    </section>
-                </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              </div>
             </div>
+          </div>
         </div>
-    </div>
+      </div>
     </>
   )
 }

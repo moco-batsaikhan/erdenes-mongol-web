@@ -1,51 +1,47 @@
-"use client";
-import { useEffect } from "react";
-import { Gauge } from "@ant-design/plots";
+import React, { useState, useEffect } from 'react';
+import ReactDOM from 'react-dom';
+import { Gauge } from '@ant-design/plots';
+import { Datum } from '@ant-design/graphs';
 
-
-interface GraphRendererProps {
-  data: any;
-}
-
-const DemoGaugeGraph: React.FC<GraphRendererProps> = ({data}) => {
-  useEffect(() => {
-    const container = document.getElementById("container");
-    if (container) {
-      const config = {
-        percent: `${data.percent}`,
-        range: {
-          ticks: [0, 1 / 3, 2 / 3, 1],
-          color: ["#F4664A", "#FAAD14", "#30BF78"],
+const DemoGaugeGraph = ({data}: {data:any}) => {
+  const config = {
+    percent: data[0].percent,
+    range: {
+      color: '#30BF78',
+    },
+    indicator: {
+      pointer: {
+        style: {
+          stroke: '#D0D0D0',
         },
-        indicator: {
-          pointer: {
-            style: {
-              stroke: "#D0D0D0",
-            },
-          },
-          pin: {
-            style: {
-              stroke: "#D0D0D0",
-            },
-          },
+      },
+      pin: {
+        style: {
+          stroke: '#D0D0D0',
         },
-        statistic: {
-          content: {
-            style: {
-              fontSize: "36px",
-              lineHeight: "36px",
-            },
-          },
+      },
+    },
+    axis: {
+      label: {
+        formatter(v: any) {
+          return Number(v) * 100;
         },
-      };
-      const gauge = new (Gauge as any)(container, config);
-      return () => {
-        gauge.destroy();
-      };
-    }
-  }, []);
-
-  return <div id="container" />;
+      },
+      subTickLine: {
+        count: 3,
+      },
+    },
+    statistic: {
+      content: {
+        formatter: ( percent: undefined|Datum) => `Rate: ${(percent?.percent * 100).toFixed(0)}%`,
+        style: {
+          color: 'rgba(0, 176, 176)',
+          fontSize: '48px',
+        },
+      },
+    },
+  };
+  return <Gauge  {...config} />;
 };
 
 export default DemoGaugeGraph;

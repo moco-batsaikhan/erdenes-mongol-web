@@ -6,6 +6,9 @@ import "./currency.css";
 import { format } from "date-fns";
 import Loader from "../Loader/Loader";
 import dynamic from "next/dynamic";
+import Image from 'next/image';
+import ArrowUp from "@/public/img/arrow-up.svg"
+import ArrowDown from "@/public/img/arrow-down.svg"
 import "owl.carousel/dist/assets/owl.carousel.css";
 import "owl.carousel/dist/assets/owl.theme.default.css";
 
@@ -101,11 +104,11 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
                       {item.rate_changes > 0 ? 
                       <div className="change-green">
                         <p >{item.rate_changes}%</p>
-                        <span className="ti-angle-up"></span>
+                        <img src={ArrowUp.src} alt="icon"/>
                       </div> : 
                       <div className="change-red">
                         <p >{item.rate_changes}%</p>
-                        <span className="ti-angle-down"></span>
+                        <img src={ArrowDown.src} alt="icon"/>
                       </div>}
                       
                     </div>
@@ -139,13 +142,13 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
           
           {item.rate_changes > 0 ? (
             <div className="exchange-green exchange">
-              <span className="ti-angle-up"></span>
-              <p>{item.rate_changes}</p>
+              <img src={ArrowUp.src} alt="icon"/>
+              <p>{item.rate_changes}%</p>
             </div>
           ) : (
             <div className="exchange-red exchange">
-              <span className="ti-angle-down"></span>
-              <p>{item.rate_changes}</p>
+              <img src={ArrowDown.src} alt="icon"/>
+              <p>{item.rate_changes}%</p>
             </div>
           )}
         </div>
@@ -176,13 +179,13 @@ const Currency = ({page, baseURL}: {page: any, baseURL: string | undefined;}) =>
           
           {item.rate_changes > 0 ? (
             <div className="exchange-green exchange">
-              <span className="ti-angle-up"></span>
-              <p>{item.rate_changes}</p>
+              <img src={ArrowUp.src} alt="icon" style={{ filter: 'brightness(0) saturate(100%) invert(48%) sepia(97%) saturate(253%) hue-rotate(131deg) brightness(104%) contrast(90%)' }}/>
+              <p>{item.rate_changes}%</p>
             </div>
           ) : (
             <div className="exchange-red exchange">
-              <span className="ti-angle-down"></span>
-              <p>{item.rate_changes}</p>
+              <img src={ArrowDown.src} alt="icon" style={{ filter: 'brightness(0) saturate(100%) invert(29%) sepia(87%) saturate(850%) hue-rotate(2deg) brightness(108%) contrast(120%)' }} />
+              <p>{item.rate_changes}%</p>
             </div>
           )}
         </div>

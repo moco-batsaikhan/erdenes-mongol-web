@@ -7,7 +7,7 @@ import DemoLineGraph from '@/app/components/graph/lineGraph';
 import DemoColumnGraph from '@/app/components/graph/columnGraph';
 import DemoPie from '@/app/components/graph/pieChart';
 import DemoDualAxesGraph from '@/app/components/graph/dualAxesGraph';
-import DemoGaugeGraph from '@/app/components/graph/caugeGraph';
+import DemoGaugeGraph from '@/app/components/graph/caugeGraph'
 import DemoTreemapGraph from '@/app/components/graph/treeMapGraph';
 
 interface GraphRendererProps {

@@ -88,7 +88,7 @@ const Projects = ({
                 </div>
               </div>
               <div className="button-group">
-              <button className={activeButton === "IRON" ? "activeButton" : ""} onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
+                <button className={activeButton === "IRON" ? "activeButton" : ""} onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
                 <button className={activeButton === "ORE" ? "activeButton" : ""} onClick={() => handleFilterClick("ORE")}>{page.home.projects.filterOre}</button>
                 <button className={activeButton === "STEEL" ? "activeButton" : ""} onClick={() => handleFilterClick("STEEL")}>{page.home.projects.filterSteel}</button>
                 <button className={activeButton === "ALL" ? "activeButton" : ""} onClick={() => handleFilterClick("ALL")}>{page.home.projects.filterAll}</button>
