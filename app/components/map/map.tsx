@@ -49,16 +49,8 @@ const MnMap = ({ data }: { data: any }) => {
     pin.fill = am4core.color("#D99029");
     pin.stroke = am4core.color("#FFFFFF");
     pin.strokeWidth = 4;
-
-    pin.events.on("over", () => {
-      pinSeries.mapImages.template.cursorOverStyle =
+    pinSeries.mapImages.template.cursorOverStyle =
         am4core.MouseCursorStyle.pointer;
-    });
-
-    pin.events.on("out", () => {
-      pinSeries.mapImages.template.cursorOverStyle =
-        am4core.MouseCursorStyle.default;
-    });
 
     const label = pinSeries.mapImages.template.createChild(am4core.Label);
     label.text = "{name}";
@@ -66,8 +58,6 @@ const MnMap = ({ data }: { data: any }) => {
     label.fill = am4core.color("#000");
     label.dy = -30;
     label.dx = -35;
-
-    label.cursorOverStyle = am4core.MouseCursorStyle.pointer;
 
     pinSeries.data = data;
 
@@ -77,29 +67,22 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.label.fontSize = 15;
     pinTooltip.label.wrap = true;
     pinTooltip.label.maxWidth = 350;
-    pinTooltip.label.truncate = false;
+    pinTooltip.label.truncate = true;
+
 
     pin.tooltipHTML = `<p style="color: #051C2C; margin-bottom: 0.5%; font-size: 17px; font-weight: 900px;">{name}</p>` +
     `<p style="color: #8C979E; margin-bottom: 1px;">{description}</p><br>`;
 
-    pin.events.on("over", () => {
-      pinTooltip.hide(0);
-    });
-
-    pin.events.on("out", () => {
       pinTooltip.show();
-    });
 
     pieTemplate.events.on("hit", (event: any) => {
       const dataItem = event.target.dataItem;
       am4core.MouseCursorStyle.default;
       if (dataItem) {
-        // window.open(
-        //   `/projects/${dataItem.dataContext.id}`
-        // );
         window.open(`/projects/${dataItem.dataContext.id}`, "_self");
       }
     });
+    
 
     return () => {
       chart.dispose();
@@ -113,6 +96,9 @@ const MnMap = ({ data }: { data: any }) => {
           id="chartdiv"
           style={{ width: "100%", height: "500px", marginTop: "50px" }}
         />
+      </div>
+      <div className="tooltip-container">
+      <div className="tooltip"></div>
       </div>
     </>
   );

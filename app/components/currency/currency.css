@@ -62,7 +62,7 @@
     border-radius: 5px;
     gap: 5px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 300;
     padding: 0px 10px;
     margin-top: 10px;
     color: #FFFFFF;
@@ -76,19 +76,31 @@
     border-radius: 5px;
     gap: 5px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 300;
     padding: 0px 10px;
     margin-top: 10px;
     color: #FFFFFF;
     height: 70%;
   }
 
-  .change-green>span{
-    margin-top: 5px;
+  .change-green>img{
+    margin-top: 7px;
+    height: 13px;
+    filter: invert(100%);
   }
 
-  .change-red>span{
-    margin-top: 5px;
+  .change-red>img{
+    margin-top: 10px;
+    height: 8px;
+    filter: invert(100%);
+  }
+
+  .change-green>p{
+    margin-top: 2px;
+  }
+
+  .change-red>p{
+    margin-top: 2px;
   }
 
   .currency-en{
@@ -104,16 +116,14 @@
 
   .exchange-red{
     display: flex;
-    gap: 5px;
+    gap: 6px;
     color: #E82A00;
-    margin-top: 5px;
   }
 
   .exchange-green{
     display: flex;
     gap: 5px;
     color: #12BA7E;
-    margin-top: 5px;
   }
 
   .exchange-text{
@@ -128,21 +138,19 @@ color: #051C2C;
     margin-top: 15px;
   }
 
-.exchange>span{
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.20000000298023224px;
+.exchange-green>img{
+  margin-top: 6px;
+  height: 11px;
+}
+
+.exchange-red>img{
+  margin-top: 8px;
+  height: 8px;
 }
 
 .exchange>p{
-  font-family: GIP;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
-  letter-spacing: 0.20000000298023224px;
-  
-
+  padding: 0;
+  margin-top: -2px;
 }
 
 
