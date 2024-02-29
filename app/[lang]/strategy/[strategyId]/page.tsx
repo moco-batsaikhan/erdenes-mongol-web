@@ -42,7 +42,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.vision}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.vision}</p>
+                                                <pre className="mb-0 strategy-box-p">{item.vision}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -57,7 +57,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.mission}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.mission}</p>
+                                                <pre className="mb-0">{item.mission}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -72,7 +72,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.slogan}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.slogan}</p>
+                                                <pre className="mb-0">{item.slogan}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -87,7 +87,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.purpose}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.purpose}</p>
+                                                <pre className="mb-0">{item.purpose}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -102,7 +102,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.target}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.target}</p>
+                                                <pre className="mb-0">{item.target}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -117,7 +117,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.result}</h4>
                                                 </div>
-                                                <p className="mb-0">{item.result}</p>
+                                                <pre className="mb-0">{item.result}</pre>
                                             </div>
                                         </div>
                                     </div>

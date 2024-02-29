@@ -45,6 +45,7 @@
     margin-bottom: 0;
     margin-top: 0;
     color: #000;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
   }
   
   .currency-rate{
@@ -53,6 +54,7 @@
     margin-top: 0;
     padding-top: 0;
     color: #000;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
   }
 
   .change-green{
@@ -97,10 +99,12 @@
 
   .change-green>p{
     margin-top: 2px;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
   }
 
   .change-red>p{
     margin-top: 2px;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
   }
 
   .currency-en{
@@ -127,11 +131,11 @@
   }
 
   .exchange-text{
-font-family: GIP;
 font-size: 15px;
 font-weight: 500;
 line-height: 24px;
 color: #051C2C;
+font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
   }
 
   .blog-main-wrapper{

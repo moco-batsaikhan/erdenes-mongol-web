@@ -4,6 +4,23 @@
     margin-bottom: 50px;
 }
 
+.project-title{
+    font-weight: 500;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    text-align: start !important;
+}
+
+.project-section-title{
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
+font-size: 32px;
+font-weight: 700;
+line-height: 44px;
+color: #051C2C;
+}
+
 .button-group{
     display: flex;
 }

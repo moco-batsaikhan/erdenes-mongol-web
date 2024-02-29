@@ -77,12 +77,12 @@ const Projects = ({
         <div className="row">
           <div className="col-md-12">
             <div className="map-header">
-              <div className=" text-center">
+              <div className=" ">
                 <div className="section-title">
-                  <span className="sub-title theme-color text-uppercase">
+                  <span className="project-title theme-color text-uppercase">
                     {page.home.projects.title}
                   </span>
-                  <h2 className="section-title margin-top-5">
+                  <h2 className="project-section-title margin-top-5">
                     {page.home.projects.title2}
                   </h2>
                 </div>

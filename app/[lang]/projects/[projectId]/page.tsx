@@ -14,6 +14,7 @@ export default async function ProjectDetail({
 }) {
     let item = null;
     try {
+        console.log("lang", lang)
         const res = await axios.get(`${process.env.BACKEND_URL}/api/map-data/${projectId}?lang=${lang}`);
         item = res.data.data;
     } catch (error) {
