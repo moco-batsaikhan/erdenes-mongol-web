@@ -1,7 +1,7 @@
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "@/lib/dictionary";
 import "./style.css";
-import React, { Key, useState } from "react";
+import React, { Key } from "react";
 import axios from "axios";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 import Loader from "@/app/components/Loader/Loader";
@@ -12,8 +12,8 @@ export default async function AboutTeam({
   params: { lang: Locale };
 }) {
 
-  const [isClicked, setIsClicked] = useState(false);
-  console.log("clicked" + isClicked);
+  // const [isClicked, setIsClicked] = useState(false);
+  // console.log("clicked" + isClicked);
 
   const { page } = await getDictionary(lang);
   // ${process.env.BACKEND_URL}
@@ -74,9 +74,11 @@ export default async function AboutTeam({
                                     </div>
                                     <div className="about-team-details pad-20" style={{ display: "none" }}>
                                       <div className="team-name">
-                                        <h3 className="mb-0" onClick={() => {
-                                          setIsClicked((oldVal) => !oldVal);
-                                        }}>{item.name}</h3>
+                                        <h3 className="mb-0"
+                                        //  onClick={() => {
+                                        //   setIsClicked((oldVal) => !oldVal);
+                                        // }}
+                                        >{item.name}</h3>
                                       </div>
                                       <div className="team-designation">
                                         <p className="mb-0">{item.division}</p>
@@ -87,9 +89,11 @@ export default async function AboutTeam({
                                   <div className="col-md-7" style={{ display: "block" }} id={"detailExp" + index}>
                                     <div className="px-4">
                                       <div className="team-name">
-                                        <h3 className="mb-0"  onClick={() => {
-                                          setIsClicked((oldVal) => !oldVal);
-                                        }}>{item.name}</h3>
+                                        <h3 className="mb-0"  
+                                        // onClick={() => {
+                                        //   setIsClicked((oldVal) => !oldVal);
+                                        // }}
+                                        >{item.name}</h3>
                                       </div>
                                       <div className="team-designation">
                                         <p className="mb-0">{item.division}</p>
