@@ -14,8 +14,8 @@ const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, button
 
   return (
     <div className="col-lg-12">
-      <div className="post-pagination-wrap margin-top-30">
-        <ul className="nav d-flex pagination post-pagination justify-content-center test-pagination" style={currentPage==totalPages?{display:"none"}:{display:"block"}}>
+      <div className="post-pagination-wrap margin-top-30" style={currentPage==totalPages?{display:"none"}:{display:"block"}}>
+        <ul className="nav d-flex pagination post-pagination justify-content-center test-pagination" >
           {pages.map((page) => (
             <li key={page} className={currentPage == page ? 'nav-item active' : 'nav-item'}>
               <Link href={`?page=${page}`}>
