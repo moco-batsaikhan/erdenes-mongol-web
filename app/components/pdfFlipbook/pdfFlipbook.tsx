@@ -144,26 +144,29 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
               />
             )}
           </Document>
-
-          <nav className="d-flex justify-content-center">
-            <ul className="pagination " style={{}}>
-              <li className="page-item">
-                <button className="page-link" onClick={goToPrevPage}>
-                  <i className="ti-angle-left"></i>
-                </button>
-              </li>
-              <li className="page-item px-3 pt-2">
-                <p>
-                  Page {pageNumber} of {numPages}
-                </p>
-              </li>
-              <li className="page-item">
-                <button className="page-link" onClick={goToNextPage}>
-                  <i className="ti-angle-right"></i>
-                </button>
-              </li>
-            </ul>
-          </nav>
+          {containerWidth > 426 ? (
+            <nav className="d-flex justify-content-center">
+              <ul className="pagination " style={{}}>
+                <li className="page-item">
+                  <button className="page-link" onClick={goToPrevPage}>
+                    <i className="ti-angle-left"></i>
+                  </button>
+                </li>
+                <li className="page-item px-3 pt-2">
+                  <p>
+                    Page {pageNumber} of {numPages}
+                  </p>
+                </li>
+                <li className="page-item">
+                  <button className="page-link" onClick={goToNextPage}>
+                    <i className="ti-angle-right"></i>
+                  </button>
+                </li>
+              </ul>
+            </nav>
+          ) : (
+            ""
+          )}
         </div>
       </div>
     </div>
