@@ -83,7 +83,7 @@ const VideoNews = ({
                             width={390}
                             height={240}
                             src={
-                              "http://www.youtube.com/embed/" +
+                              "https://www.youtube.com/embed/" +
                               item.url.split("?v=")[1]
                             }
                             title="YouTube video player"

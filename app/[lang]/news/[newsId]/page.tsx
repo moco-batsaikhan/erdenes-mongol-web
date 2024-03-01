@@ -66,11 +66,11 @@ export default async function SectionNews({
                                     <div className="col-md-12">
                                         <div className="sermon-view-wrapper shadow p-3 mb-5 bg-body rounded">
                                             <div className="row">
-                                                <div className="col-md-6 newsDate">
+                                                <div className="col-md-6 col-6 newsDate">
                                                     <i className="ti-time me-2"></i>
                                                     {format(item.createdDate, "yyyy-MM-dd")}
                                                 </div>
-                                                <div className="col-md-6">
+                                                <div className="col-md-6 col-6">
                                                     <ul className="sermon-tool-list text-right">
                                                         <li>
                                                             <a href="#" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>

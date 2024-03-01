@@ -96,7 +96,15 @@
             "purpose": "Зорилго",
             "vision": "Алсын хараа",
             "principles": "Баримтлах зарчим",
-            "slogan": "Уриа үг"
+            "slogan": "Уриа үг",
+            "teamExperience":"Ажлын туршлага:",
+            "employees":{
+                "department":"Газар, нэгж",
+                "division":"Албан тушаал",
+                "names":"Овог, нэр",
+                "email":"Мэйл хаяг",
+                "number":"Дотуур дугаар"
+            }
         },
         "what": {
             "title": "Бид юу хийдэг вэ?",

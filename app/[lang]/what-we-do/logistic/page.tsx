@@ -38,8 +38,8 @@ export default async function Logistic({
                             </div>
                             <div className="">
                               <div className="sm:grid sm:grid-cols-1">
-                                <div className="d-flex ">
-                                  <div className="sermon-thumb  ">
+                                <div className="d-flex row ">
+                                  <div className="sermon-thumb col-12 col-sm-4 ">
                                     <Image
                                       src={AboutImage_1}
                                       className="img-fluid"
@@ -84,9 +84,9 @@ export default async function Logistic({
                             </div>
                             <div className="">
                               <div className="sm:grid sm:grid-cols-1">
-                                <div className="d-flex">
+                                <div className="d-flex row">
                                   {/*Sermon Thumb*/}
-                                  <div className="sermon-thumb pr-5 ">
+                                  <div className="sermon-thumb pr-5 col-12 col-sm-4">
                                     <Image
                                       src={AboutImage_2}
                                       className="img-fluid"
@@ -124,7 +124,7 @@ export default async function Logistic({
                         </div>
                       </div>
 
-                      <div className="l-box l-page">
+                      <div className="l-box l-page table-responsive">
                         <table className="table w-full table-bordered  text-center ">
                           <thead className="bg-[#4E4B66] ">
                             <tr>
@@ -211,9 +211,9 @@ export default async function Logistic({
                             </div>
                             <div className="">
                               <div className="sm:grid sm:grid-cols-1">
-                                <div className="d-flex">
+                                <div className="d-flex row">
                                   {/*Sermon Thumb*/}
-                                  <div className="sermon-thumb pr-5 ">
+                                  <div className="sermon-thumb pr-5 col-12 col-sm-4">
                                     <Image
                                       src={AboutImage}
                                       className="img-fluid"
@@ -249,7 +249,7 @@ export default async function Logistic({
                             </div>
                           </div>
                         </div>
-                        <div className="l-box l-page">
+                        <div className="l-box l-page table-responsive">
                           <table className="table w-full table-bordered  text-center">
                             <thead className="">
                               <tr>
@@ -306,9 +306,9 @@ export default async function Logistic({
                             </div>
                             <div className="">
                               <div className="sm:grid sm:grid-cols-1">
-                                <div className="d-flex">
+                                <div className="d-flex row">
                                   {/*Sermon Thumb*/}
-                                  <div className="sermon-thumb pr-5 ">
+                                  <div className="sermon-thumb pr-5 col-12 col-sm-4">
                                     <Image
                                       src={AboutImage}
                                       className="img-fluid"
