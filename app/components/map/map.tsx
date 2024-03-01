@@ -55,6 +55,7 @@ const MnMap = ({ data }: { data: any }) => {
     const label = pinSeries.mapImages.template.createChild(am4core.Label);
     label.text = "{name}";
     label.fontSize = 14;
+    label.fontWeight = "bold"
     label.fill = am4core.color("#000");
     label.dy = -35;
     label.dx = -35;
@@ -69,7 +70,11 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.label.wrap = true;
     pinTooltip.label.truncate = true;
     pinTooltip.zIndex=111;
-    pinTooltip.label.zIndex=1111
+    pinTooltip.label.zIndex=1111;
+
+    pinTooltip.label.interactionsEnabled = true;
+    pinTooltip.keepTargetHover = true;
+    
     
     pinTooltip.show();
     pinTooltip.background.strokeWidth = 1;
@@ -77,26 +82,28 @@ const MnMap = ({ data }: { data: any }) => {
     pinTooltip.background.fill = am4core.color("transparent"); 
     pinTooltip.background.strokeOpacity = 0;
     pinTooltip.getFillFromObject = false; 
-pinTooltip.background.strokeWidth = 0; 
-pinTooltip.background.adapter.add("cornerRadius", (cornerRadius, target) => {
-  return 100; 
-});
+    pinTooltip.background.strokeWidth = 0; 
+    pinTooltip.background.adapter.add("cornerRadius", (cornerRadius, target) => {
+      return 100; 
+    });
 
-const dropShadowFilter = new am4core.DropShadowFilter();
-dropShadowFilter.opacity = 0.2;
-dropShadowFilter.dx = 0;
-dropShadowFilter.dy = 2;
-dropShadowFilter.blur = 8;
-dropShadowFilter.color = am4core.color("#636363");
-pinTooltip.background.filters.push(dropShadowFilter);
+    const dropShadowFilter = new am4core.DropShadowFilter();
+    dropShadowFilter.opacity = 0.2;
+    dropShadowFilter.dx = 0;
+    dropShadowFilter.dy = 2;
+    dropShadowFilter.blur = 8;
+    dropShadowFilter.color = am4core.color("#636363");
+    pinTooltip.background.filters.push(dropShadowFilter);
 
 
     pin.tooltipHTML = `
-  <div style="padding: 0px; width: 600px" >
-    <pre style="color: #051C2C; margin-bottom: 0px; font-size: 17px; font-weight: 700px; line-height: 22px; font-family: Roboto;">{name}</pre>
-    <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre><br>
-  </div>
-`;
+      <div style="padding: 0px; width: 600px" >
+        <pre style="color: #051C2C; margin-bottom: 0px; font-size: 17px; font-weight: 700px; line-height: 22px; font-family: Roboto;">{name}</pre>
+        <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre><br>
+      </div>
+    `;
+
+    
 
 
     pieTemplate.events.on("hit", (event: any) => {
