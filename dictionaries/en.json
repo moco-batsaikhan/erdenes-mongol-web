@@ -96,7 +96,15 @@
       "purpose": "Purpose",
       "vision": "Vision",
       "principles": "Principles",
-      "slogan": "Slogan"
+      "slogan": "Slogan",
+      "teamExperience":"Work experience:",
+      "employees":{
+          "department":"Department",
+          "division":"Division",
+          "names":"Lastname, Firstname",
+          "email":"Email",
+          "number":"Ext. number"
+      }
     },
     "what": {
       "title": "What do we do?",

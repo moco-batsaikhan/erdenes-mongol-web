@@ -98,7 +98,15 @@
       "purpose": "关于我们",
       "vision": "关于我们",
       "principles": "关于我们",
-      "slogan": "关于我们"
+      "slogan": "关于我们",
+      "teamExperience":"工作经验",
+      "employees":{
+          "department":"部门",
+          "division":"分配",
+          "names":"姓氏、名字",
+          "email":"电子邮件",
+          "number":"分机。 数字"
+      }
     },
     "what": {
       "title": "我们做什么？",
