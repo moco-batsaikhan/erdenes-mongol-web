@@ -4,8 +4,9 @@ import * as am4core from "@amcharts/amcharts4/core";
 import * as am4maps from "@amcharts/amcharts4/maps";
 import am4geodata_mongoliaLow from "@amcharts/amcharts4-geodata/mongoliaLow";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
+import { Locale } from "@/i18n.config";
 
-const MnMap = ({ data }: { data: any }) => {
+const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
   useEffect(() => {
     am4core.useTheme(am4themes_animated);
 
@@ -110,7 +111,7 @@ const MnMap = ({ data }: { data: any }) => {
       const dataItem = event.target.dataItem;
       am4core.MouseCursorStyle.default;
       if (dataItem) {
-        window.open(`/projects/${dataItem.dataContext.id}`, "_self");
+        window.open(`/${lang}/projects/${dataItem.dataContext.id}`, "_self");
       }
     });
     
