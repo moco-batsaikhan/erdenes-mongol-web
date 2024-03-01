@@ -144,7 +144,7 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
               />
             )}
           </Document>
-          {containerWidth > 426 ? (
+          {containerWidth < 426 ? (
             <nav className="d-flex justify-content-center">
               <ul className="pagination " style={{}}>
                 <li className="page-item">
