@@ -179,6 +179,7 @@ pre {
     max-width: 100%;
     overflow: auto;
     padding: 1.6em;
+    text-wrap: wrap;
 }
 table {
     border: 1px solid #e1e1e1;

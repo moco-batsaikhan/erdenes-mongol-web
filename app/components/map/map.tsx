@@ -7,6 +7,7 @@ import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import { Locale } from "@/i18n.config";
 
 const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
+
   useEffect(() => {
     am4core.useTheme(am4themes_animated);
 
@@ -66,12 +67,7 @@ const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
     const pinTooltip = (pin.tooltip = new am4core.Tooltip());
     pinTooltip.background.stroke = am4core.color("#000");
     pinTooltip.label.background.fill = am4core.color("#FFFFFF");
-    pinTooltip.dy = -15;
     pinTooltip.label.fontSize = 15;
-    pinTooltip.label.wrap = true;
-    pinTooltip.label.truncate = true;
-    pinTooltip.zIndex=111;
-    pinTooltip.label.zIndex=1111;
 
     pinTooltip.label.interactionsEnabled = true;
     pinTooltip.keepTargetHover = true;
@@ -100,12 +96,26 @@ const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
     pin.tooltipHTML = `
       <div style="padding: 0px; width: 600px" >
         <pre style="color: #051C2C; margin-bottom: 0px; font-size: 17px; font-weight: 700px; line-height: 22px; font-family: Roboto;">{name}</pre>
-        <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre><br>
+        <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre>
+        <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: Roboto;">дэлгэрэнгүй</a>
       </div>
     `;
 
-    
+    pinTooltip.events.on("hit", (event: any) => {
+      const dataItem = event.target.dataItem;
+      if (dataItem) {
+        const id = dataItem.dataContext.id;
+        window.location.href = `/${lang}/projects/${id}`; // Redirect using window.location.href
+      }
+    });
 
+    // pinTooltip.events.on("hit", (event: any) => {
+    //   const dataItem = event.target.dataItem;
+    //   if (dataItem) {
+    //     const name = encodeURIComponent(dataItem.dataContext.name);
+    //     router.push(`/${lang}/projects/${dataItem.dataContext.id}`,  "_self");
+    //   }
+    // });
 
     pieTemplate.events.on("hit", (event: any) => {
       const dataItem = event.target.dataItem;
