@@ -20,9 +20,9 @@ export function DetailExp({
         <div className="team-designation">
           <p className="mb-0">{item.division}</p>
         </div>
-        <div style={{ overflowY: "auto", height: "400px" }}>
-          <h3>{expText}</h3>
-          <div dangerouslySetInnerHTML={{ __html: item.experience }} />
+        <div >
+          <h5>{expText}</h5>
+          <div style={{overflowY:"auto",maxHeight:"130px"}} dangerouslySetInnerHTML={{ __html: item.experience }} />
         </div>
       </div>
     </div>
@@ -39,9 +39,9 @@ const AbTeam = ({
   lang: Locale;
 }) => {
   return (
-    <div className="mt-5">
+    <div className="mt-5 row">
       {data.map((item: any, index: Key | null | undefined) => (
-        <div key={index} className="col-md-10 d-flex">
+        <div key={index} className="col-md-6 col-12 d-flex">
           <div className="team-inner mb-5 col-md-5" id={"image" + index}>
             <div className="team-thumb mb-0 relative">
               <div className="team-overlay"></div>
@@ -53,7 +53,7 @@ const AbTeam = ({
                 alt="team-img"
               />
               <div className="team-overlay-details top-left-overlay typo-white text-center">
-                <div className="social-icons">
+                {/* <div className="social-icons">
                   {item.facebook ? (
                     <a href={item.facebook}>
                       <span className="ti-facebook"></span>
@@ -75,7 +75,7 @@ const AbTeam = ({
                   ) : (
                     ""
                   )}
-                </div>
+                </div> */}
               </div>
             </div>
           </div>

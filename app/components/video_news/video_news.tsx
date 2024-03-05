@@ -76,10 +76,12 @@ const VideoNews = ({
                   }}
                 >
                   {data.map((item: any, index: Key | null | undefined) => (
-                    <div key={index} className="item ">
-                      <div className="blog-inner">
-                        <div className="blog-thumb relative">
+                    <div key={index} className="item-custom ">
+                      <div className="blog-inner-custom">
+                        <div className="blog-thumb-custom relative">
                           <iframe
+                          className="shadow"
+                            style={{borderRadius:"10px"}}
                             width={390}
                             height={240}
                             src={
@@ -89,19 +91,6 @@ const VideoNews = ({
                             title="YouTube video player"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           ></iframe>
-                        </div>
-                        <div className="blog-details">
-                          <div className="blog-title">
-                            <h4 className="margin-bottom-10">
-                              <a
-                                href={item.url}
-                                target="_blank"
-                                className="blog-name"
-                              >
-                                {item.name}
-                              </a>
-                            </h4>
-                          </div>
                         </div>
                       </div>
                     </div>

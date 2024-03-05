@@ -2388,11 +2388,11 @@ a.zmm-toggle i,
     height: 15px;
     margin: 0 6px;
     width: 15px;
-    border-radius: 0% 50% 50% 50%;
-    -webkit-border-radius: 0% 50% 50% 50%;
-    -moz-border-radius: 0% 50% 50% 50%;
-    -ms-border-radius: 0% 50% 50% 50%;
-    -o-border-radius: 0% 50% 50% 50%;
+    border-radius: 50% 50% 50% 50%;
+    -webkit-border-radius: 50% 50% 50% 50%;
+    -moz-border-radius: 50% 50% 50% 50%;
+    -ms-border-radius: 50% 50% 50% 50%;
+    -o-border-radius: 50% 50% 50% 50%;
     border: 2px solid #dfdfdf;
     z-index: 999999;
     background: #fff;
@@ -6751,9 +6751,9 @@ ul.list-post-content > li:last-child {
 .category-list > li:first-child > p {
     padding-top: 0;
 }
-.category-list > li:last-child {
+/* .category-list > li:last-child {
     border: unset;
-}
+} */
 .category-list > li:last-child > p {
     padding: 0 0 0px 12px;
 }

@@ -1,9 +1,12 @@
 import { Locale, i18n } from "@/i18n.config";
 import "bootstrap/dist/css/bootstrap.css";
 import { getDictionary } from "@/lib/dictionary";
-import Banner from "../components/banner";
 import HomeProjects from "../components/home/projects/projects";
 import dynamic from "next/dynamic";
+
+const Banner = dynamic(() => import('../components/banner'), {
+  ssr: true,
+});
 
 const SectionRender = dynamic(() => import('../components/home/sectionRender'), {
   ssr: true,
@@ -20,7 +23,7 @@ export default async function Home({ params }: { params: { lang: Locale } }) {
 
   return (
     <div>
-      <Banner lang={params.lang} />
+      <Banner lang={params.lang} buttons={buttons} banner={banner} baseURL={baseURl} />
       <HomeProjects banner={banner} button={buttons} lang={params.lang} baseURL={baseURl}></HomeProjects>
       <section className=" pt-0">
         <SectionRender lang={params.lang} buttons={buttons} page={page} baseURL={baseURl}></SectionRender>

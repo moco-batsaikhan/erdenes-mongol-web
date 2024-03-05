@@ -24,7 +24,7 @@ export default async function Structure(props: Props) {
         <div className="content-wrapper pad-none">
           <div className="content-inner">
             <section id="section-sermon" className="sermon-section">
-              <TabsComponent data={data} indx={indx} />
+              <TabsComponent data={data} lang={lang} indx={indx} />
             </section>
           </div>
         </div>

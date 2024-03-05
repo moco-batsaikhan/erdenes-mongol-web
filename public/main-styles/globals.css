@@ -4,13 +4,6 @@
   --background-rgb: white; /* Use a single variable for background color */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-rgb: 0, 0, 0;
-  }
-}
-
 body {
   color: rgb(var(--foreground-rgb));
   background: rgb(
@@ -26,6 +19,10 @@ body {
 .bgImage {
   width: 100%;
   min-height: 800px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 .bgImage h5 {
   color: white;
@@ -42,4 +39,13 @@ body {
 .header-inner .topbar-items > li {
   height: 40px;
   line-height: 40px;
+}
+
+
+.cat-item:hover{
+  background-color: rgba(128, 128, 128, 0.096);
+}
+
+.cat-item.active{
+  border-right: 2px solid #00B0B0;
 }
