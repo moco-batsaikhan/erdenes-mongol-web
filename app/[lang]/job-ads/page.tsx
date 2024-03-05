@@ -46,7 +46,7 @@ export default async function JobAds(props: Props) {
 																<div className='row'>
 																	{data.map(
 																		(item: any, index: Key | null | undefined) => (
-																			<div className='col-md-6'>
+																			<div key={index} className='col-md-6'>
 																				<div className=" mx-2  media sermon-inner margin-bottom-40 pad-tb-none relative" key={index}>
 
 																					<div className="media-body pad-tb-20">
