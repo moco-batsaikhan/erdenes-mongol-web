@@ -34,11 +34,13 @@ line-height: 24px;
 color: #586772;
 } */
 
-strategy-box-p{
+.strategy-box-p{
     font-size: 14px;
 font-weight: 400;
 line-height: 24px;
 color: #586772;
+min-height: 180px;
+padding: 0;
 }
 
 .ti-flag:before {

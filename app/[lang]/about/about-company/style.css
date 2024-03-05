@@ -82,6 +82,11 @@ color: #586772;
     color: #fff;
 }
 
+.box-size{
+    min-height: 250px;
+    padding: 0;
+}
+
 
 
 

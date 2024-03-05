@@ -92,7 +92,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.purpose}</h4>
                                         </div>
-                                        <pre className="mb-0">{data.purpose}</pre>
+                                        <pre className="mb-0 box-size">{data.purpose}</pre>
                                     </div>
                                 </div>
                             </div>
@@ -107,7 +107,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.vision}</h4>
                                         </div>
-                                        <pre className="mb-0">{data.vision}</pre>
+                                        <pre className="mb-0 box-size">{data.vision}</pre>
                                     </div>
                                 </div>
                             </div>
@@ -122,7 +122,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.slogan}</h4>
                                         </div>
-                                        <pre className="mb-0">{data.slogan}</pre>
+                                        <pre className="mb-0 box-size">{data.slogan}</pre>
                                     </div>
                                 </div>
                             </div>
@@ -137,7 +137,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.principles}</h4>
                                         </div>
-                                        <pre className="mb-0">{data.principles}</pre>
+                                        <pre className="mb-0 box-size">{data.principles}</pre>
                                     </div>
                                 </div>
                             </div>
