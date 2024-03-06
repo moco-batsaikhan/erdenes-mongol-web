@@ -19,6 +19,10 @@ footer {
     padding-right: 15px;
 }
 
+.footer-container-gap{
+    gap: 100px;
+}
+
 .footer-middle-wrap {
     padding-top: 80px;
     padding-bottom: 80px;
@@ -126,16 +130,17 @@ footer .social-icons a.social-fb {
     background: #3b5999;
 }
 
-footer .social-icons a.social-twitter {
-    background: #55acee;
-}
+/* footer .social-icons a.social-twitter {
+    font-size: 1px;
+
+} */
 
 footer .social-icons a.social-instagram {
     background: #e4405f;
 }
 
-footer .social-icons a.social-pinterest {
-    background: #bd081c;
+footer .social-icons a.social-linkedin {
+    background: #000;
 }
 
 footer .social-icons a.social-youtube {

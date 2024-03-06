@@ -53,8 +53,8 @@ const AbTeam = ({
                 alt="team-img"
               />
               <div className="team-overlay-details top-left-overlay typo-white text-center">
-                {/* <div className="social-icons">
-                  {item.facebook ? (
+                <div className="social-icons">
+                  {/* {item.facebook ? (
                     <a href={item.facebook}>
                       <span className="ti-facebook"></span>
                     </a>
@@ -67,7 +67,7 @@ const AbTeam = ({
                     </a>
                   ) : (
                     ""
-                  )}
+                  )} */}
                   {item.email ? (
                     <a href={item.email}>
                       <span className="ti-email"></span>
@@ -75,7 +75,7 @@ const AbTeam = ({
                   ) : (
                     ""
                   )}
-                </div> */}
+                </div>
               </div>
             </div>
           </div>

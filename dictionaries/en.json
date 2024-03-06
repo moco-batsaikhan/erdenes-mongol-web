@@ -276,6 +276,8 @@
       "vision": "Vision",
       "mission": "Mission",
       "slogan": "Slogan",
+      "value": "Value",
+            "strategy-purpose": "strategic goal",
     "target": "Target",
     "result": "Result"
 }

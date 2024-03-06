@@ -82,21 +82,7 @@ export default function ABoutCompany({
             <section id="feature-section" className="feature-section pad-top-50">
                 <div className="container">
                     <div className="row">
-                        <div className="col-lg-4">
-                            <div className="feature-box-wrap about-box relative">
-                                <div className="feature-box-details">
-                                    <div className="feature-icon margin-bottom-25">
-                                        <span className="ti-flag b-radius-50 d-block"></span>
-                                    </div>
-                                    <div className="feature-content">
-                                        <div className="feature-title relative margin-bottom-10">
-                                            <h4>{page.about.purpose}</h4>
-                                        </div>
-                                        <pre className="mb-0 box-size">{data.purpose}</pre>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
                         <div className="col-lg-4">
                             <div className="feature-box-wrap about-box relative">
                                 <div className="feature-box-details">
@@ -112,6 +98,22 @@ export default function ABoutCompany({
                                 </div>
                             </div>
                         </div>
+                        <div className="col-lg-4">
+                            <div className="feature-box-wrap about-box relative">
+                                <div className="feature-box-details">
+                                    <div className="feature-icon margin-bottom-25">
+                                        <span className="ti-flag b-radius-50 d-block"></span>
+                                    </div>
+                                    <div className="feature-content">
+                                        <div className="feature-title relative margin-bottom-10">
+                                            <h4>{page.about.purpose}</h4>
+                                        </div>
+                                        <pre className="mb-0 box-size">{data.purpose}</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
                         <div className="col-lg-4">
                             <div className="feature-box-wrap about-box relative">
                                 <div className="feature-box-details">

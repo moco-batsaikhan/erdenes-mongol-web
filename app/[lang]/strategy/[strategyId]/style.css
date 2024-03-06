@@ -27,20 +27,28 @@ line-height: 28px;
 letter-spacing: 0em;
 
 }
-/* .feature-content>p{
-font-size: 14px;
-font-weight: 400;
-line-height: 24px;
-color: #586772;
-} */
+
+@media (max-width: 930px) {
+    .strategy-box-p{
+        height: fit-content;
+    }
+  }
 
 .strategy-box-p{
     font-size: 14px;
-font-weight: 400;
-line-height: 24px;
-color: #586772;
-min-height: 180px;
-padding: 0;
+    font-weight: 400;
+    line-height: 24px;
+    color: #586772;
+    height: 90px;
+    overflow: scroll;
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+    padding: 0;
+}
+
+
+.strategy-box-p::-webkit-scrollbar { 
+    display: none;  
 }
 
 .ti-flag:before {
@@ -56,6 +64,10 @@ padding: 0;
 }
 
 .ti-time:before {
+    color: #fff;
+}
+
+.ti-cup:before {
     color: #fff;
 }
 
