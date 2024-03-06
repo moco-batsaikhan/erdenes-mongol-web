@@ -33,6 +33,7 @@ export default function Header({
   const [data, setData] = useState<headerItem[] | null>(null);
   const [showBar, setShowBar] = useState(false);
   const [subNav, setSubNav] = useState<any>(null);
+  const [bannerData, setBanner] = useState<any>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -40,16 +41,18 @@ export default function Header({
         `${baseURL}/api/menu/header?lang=${lang}`
       );
       setData(response.data.data);
+      const bannerData = await axios.get(`${baseURL}/api/banner?lang=${lang}`);
+
+      setBanner(bannerData);
     };
   
     fetchData();
   }, [lang, baseURL]);
-  // const data = response.data.data;
   const pathname = usePathname();
 
   return (
     <div>
-      <header>
+      <header >
         <div className="header-inner  header-1 header-absolute">
           <div
             className="topbar"
@@ -75,6 +78,15 @@ export default function Header({
                     <ul className="nav navbar-items pull-left">
                       <li className="list-item">
                         <a href={`/${lang}`} className="logo-general">
+                          {bannerData?.icon ? 
+                          <img
+                          src={bannerData.icon}
+                          className="img-fluid"
+                          width={200}
+                          height={50}
+                          alt="Logo"
+                        />
+                          : 
                           <Image
                             src={logo}
                             className="img-fluid"
@@ -82,6 +94,9 @@ export default function Header({
                             height={50}
                             alt="Logo"
                           />
+                          }
+
+                          
                         </a>
                       </li>
                     </ul>

@@ -16,13 +16,18 @@ color: #051C2C;
     display: inline-block;
 }
 
+.sermon-info{
+    display: flex;
+    gap: 5px;
+}
+
 .sermon-info a{
     color: #00B0B0;
 }
 
-.sermon-info a:hover {
+/* .sermon-info a:hover {
     color: #D99029;
-}
+} */
 
 .sermon-grid-2 .sermon-inner .sermon-link > a:hover {
     background: #D99029;
@@ -40,6 +45,53 @@ color: #051C2C;
 .sermon-grid-2 .sermon-inner .sermon-link > a.btn-link:hover {
     color: #000;
 }
+
+.sermon-inner{
+    min-height: 300px;
+}
+
+@media (max-width: 930px) {
+    .sermon-inner{
+        min-height: 30px;
+    }
+    .sermon-info{
+        display: block;
+    }
+  }
+
+.text-cont{
+    display: flex;
+    gap: 8px;
+}
+
+.text-cont>p{
+    color: #00B0B0;
+    line-height: 24px;
+    size: 14px;
+    font-weight: 500;
+}
+
+.closed{
+    color: red;
+    line-height: 24px;
+    size: 14px;
+    font-weight: 500;
+}
+
+.open{
+    color: #00B0B0;
+    line-height: 24px;
+    size: 14px;
+    font-weight: 500;
+}
+
+.flex-cont{
+    display: flex;
+}
+
+
+
+
 
 
 

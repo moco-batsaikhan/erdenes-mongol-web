@@ -57,7 +57,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.mission}</h4>
                                                 </div>
-                                                <pre className="mb-0">{item.mission}</pre>
+                                                <pre className="mb-0 strategy-box-p">{item.mission}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -66,13 +66,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-check b-radius-50 d-block"></span>
+                                                <span className="ti-cup b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.strategy.slogan}</h4>
+                                                    <h4>{page.strategy.value}</h4>
                                                 </div>
-                                                <pre className="mb-0">{item.slogan}</pre>
+                                                <pre className="mb-0 strategy-box-p">{item.slogan}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -81,43 +81,13 @@ export default async function Strategy({
                                     <div className="feature-box-wrap about-box relative">
                                         <div className="feature-box-details">
                                             <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-flag b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.strategy.purpose}</h4>
-                                                </div>
-                                                <pre className="mb-0">{item.purpose}</pre>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-12">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
                                                 <span className="ti-target b-radius-50 d-block"></span>
                                             </div>
                                             <div className="feature-content">
                                                 <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.strategy.target}</h4>
+                                                    <h4>{page.strategy['strategy-purpose']}</h4>
                                                 </div>
-                                                <pre className="mb-0">{item.target}</pre>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="col-lg-12">
-                                    <div className="feature-box-wrap about-box relative">
-                                        <div className="feature-box-details">
-                                            <div className="feature-icon margin-bottom-25">
-                                                <span className="ti-time b-radius-50 d-block"></span>
-                                            </div>
-                                            <div className="feature-content">
-                                                <div className="feature-title relative margin-bottom-10">
-                                                    <h4>{page.strategy.result}</h4>
-                                                </div>
-                                                <pre className="mb-0">{item.result}</pre>
+                                                <pre className="mb-0 strategy-box-p">{item.purpose}</pre>
                                             </div>
                                         </div>
                                     </div>

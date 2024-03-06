@@ -45,8 +45,8 @@ export default function Footer({
         <div className="footer-middle-wrap">
           <div className="color-overlay"></div>
           <div className="container">
-            <div className="row">
-              <div className="col-lg-7 text-widget">
+            <div className="row footer-container-gap">
+              <div className="col-lg-6 text-widget">
                 <div className="widget-title">
                   <h3 className="title typo-white">{footer.title}</h3>
                 </div>
@@ -60,8 +60,17 @@ export default function Footer({
                     <span className="ti-facebook"></span>
                   </a>
                   <a href="#" className="social-twitter">
-                    <span className="ti-twitter"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg"  width="52" height="70" viewBox="5 0 48 50">
+                      <path fill="#212121" fill-rule="evenodd" d="M38,42H10c-2.209,0-4-1.791-4-4V10c0-2.209,1.791-4,4-4h28	c2.209,0,4,1.791,4,4v28C42,40.209,40.209,42,38,42z" clip-rule="evenodd"></path><path fill="#fff" d="M34.257,34h-6.437L13.829,14h6.437L34.257,34z M28.587,32.304h2.563L19.499,15.696h-2.563 L28.587,32.304z"></path><polygon fill="#fff" points="15.866,34 23.069,25.656 22.127,24.407 13.823,34"></polygon><polygon fill="#fff" points="24.45,21.721 25.355,23.01 33.136,14 31.136,14"></polygon>
+                    </svg>
                   </a>
+                  <a href="#" className="social-youtube">
+                    <span className="ti-youtube"></span>
+                  </a>
+                  <a href="#" className="social-linkedin">
+                    <span className="ti-linkedin"></span>
+                  </a>
+                  
                 </div>
               </div>
               <div className="col-lg-5 text-widget">

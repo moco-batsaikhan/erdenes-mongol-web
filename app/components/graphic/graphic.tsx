@@ -61,8 +61,8 @@ const Graphic = ({ page, lang, baseURL }: { page: any, lang: Locale, baseURL: st
                             {page.home.graphic.title2}
                           </h2>
                         </div>
-                        <div className="pad-top-15">
-                          <p className="margin-bottom-20 text-left">
+                        <div className="pad-top-10">
+                          <p className="margin-bottom-20 text-left description">
                             {data.description}
                           </p>
                         </div>

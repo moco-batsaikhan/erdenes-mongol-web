@@ -23,6 +23,10 @@
     .section-title{
         margin-top: 20px;
     }
+
+    .box-size{
+        height: fit-content;
+    }
   }
 
 .about-img {
@@ -80,6 +84,18 @@ color: #586772;
 
 .ti-eye:before {
     color: #fff;
+}
+
+.box-size{
+    height: 110px;
+    overflow: scroll;
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+    padding: 0;
+}
+
+.box-size::-webkit-scrollbar { 
+    display: none;  
 }
 
 
