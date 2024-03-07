@@ -68,7 +68,8 @@
         "filterOre": "矿石",
         "filterIron": "铁",
         "filterSteel": "钢",
-        "filterAll": "全部"
+        "filterAll": "全部",
+        "detail": "全部"
 
 
       },

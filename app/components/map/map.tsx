@@ -6,7 +6,7 @@ import am4geodata_mongoliaLow from "@amcharts/amcharts4-geodata/mongoliaLow";
 import am4themes_animated from "@amcharts/amcharts4/themes/animated";
 import { Locale } from "@/i18n.config";
 
-const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
+const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => {
 
   useEffect(() => {
     am4core.useTheme(am4themes_animated);
@@ -97,7 +97,7 @@ const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
       <div style="padding: 10px 0; width: 600px" >
         <p style="color: #051C2C; margin-bottom: 10px; padding: 0 20px; font-size: 17px; font-weight: 700px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';">{name}</p>
         <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391'; color: #8C979E; text-wrap: wrap;">{description}</pre>
-        <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';"> <u>Дэлгэрэнгүй</u></a>
+        <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';"> <u>${page.home.projects.detail}</u></a>
       </div>
     `;
 

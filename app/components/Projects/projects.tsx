@@ -100,7 +100,7 @@ const Projects = ({
                 <Accordion data={data} />
               ) : (
                 data ? (
-                  <MnMap data={data} lang={lang} />
+                  <MnMap data={data} lang={lang} page={page} />
                 ) : (
                   <Loader/>
                 )

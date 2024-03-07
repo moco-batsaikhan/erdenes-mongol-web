@@ -68,7 +68,8 @@
         "filterOre": "Ore",
         "filterIron": "Iron",
         "filterSteel": "Steel",
-        "filterAll": "All"
+        "filterAll": "All",
+        "detail": "Detail"
       },
       "jobAds": {
         "title": "TRANSPARENCY",
