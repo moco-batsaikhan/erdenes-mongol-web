@@ -94,10 +94,10 @@ const MnMap = ({ data, lang }: { data: any, lang: Locale }) => {
 
 
     pin.tooltipHTML = `
-      <div style="padding: 0px; width: 600px" >
-        <pre style="color: #051C2C; margin-bottom: 0px; font-size: 17px; font-weight: 700px; line-height: 22px; font-family: Roboto;">{name}</pre>
-        <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: Roboto; color: #8C979E; text-wrap: wrap;">{description}</pre>
-        <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: Roboto;">дэлгэрэнгүй</a>
+      <div style="padding: 10px 0; width: 600px" >
+        <p style="color: #051C2C; margin-bottom: 10px; padding: 0 20px; font-size: 17px; font-weight: 700px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';">{name}</p>
+        <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391'; color: #8C979E; text-wrap: wrap;">{description}</pre>
+        <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';"> <u>Дэлгэрэнгүй</u></a>
       </div>
     `;
 

@@ -83,7 +83,7 @@ export default async function ContactUs({
                             <div className="row">
                                 <div className="col-lg-8 pe-0">                                    
                                     <div className="contact-form-4 bg-white">
-                                        <ContactForm/>
+                                        <ContactForm baseURL={process.env.BACKEND_URL} lang={lang}/>
                                     </div>
                                 </div>
                                 <div className="col-lg-4 pad-none">

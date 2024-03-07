@@ -1,7 +1,9 @@
 "use client";
 import { useState, useEffect } from 'react';
+import { Locale } from "@/i18n.config";
 
-const ContactForm = () => {
+
+const ContactForm = ({baseURL, lang}:{baseURL: string | undefined; lang: Locale,}) => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -20,21 +22,25 @@ const ContactForm = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(`${baseURL}/feedback/create`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(formData)
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          feedback: formData.message 
+        })
       });
       const data = await response.json();
+      console.log('data', data)
       setStatusMsg(data.message);
       setFormData({
         name: '',
         email: '',
         message: ''
       });
-     
     } catch (error) {
       console.error('Error submitting form:', error);
     }
