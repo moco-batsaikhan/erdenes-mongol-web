@@ -5,6 +5,7 @@ import React from 'react';
 import './style.css'
 import axios from 'axios'
 import TitleBanner from '@/app/components/page-title-banner/titleBanner';
+import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
 
 export default async function Strategy({
   params: { lang, strategyId }
@@ -72,7 +73,7 @@ export default async function Strategy({
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.value}</h4>
                                                 </div>
-                                                <pre className="mb-0 strategy-box-p">{item.slogan}</pre>
+                                                <pre className="mb-0 strategy-box-p">{item.target}</pre>
                                             </div>
                                         </div>
                                     </div>
@@ -91,6 +92,9 @@ export default async function Strategy({
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                                <div className='col-lg-12'>
+                                    <div className=''><FlipBook pdfURL={item.pddFileName} /></div>
                                 </div>
                             </div>
                         </div>

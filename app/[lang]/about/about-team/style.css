@@ -1,21 +1,27 @@
-.team-name>h3{
-font-size: 20px;
-font-weight: 700;
-line-height: 28px;
-letter-spacing: 0em;
+.team-name>p{
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 28px;
+    letter-spacing: 0em;
+    color: #000;
 }
 
 .about-team-details {
     background-color: #F9F9FB;
 }
 
-.team-designation>p{
-font-size: 14px;
-font-weight: 400;
-padding: 1rem 0;
-line-height: 24px;
-letter-spacing: 0em;
-color: #586772;
+.team-box{
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+
+.team-designation{
+    font-size: 14px;
+    font-weight: 400;
+    padding: 5px 0 5px 0;
+    line-height: 20px;
+    letter-spacing: 0em;
+    color: #586772;
+    min-height: 50px;
 }
 
 .social-icons a{
@@ -27,3 +33,59 @@ color: #586772;
     font-size: 14px;
     text-align: center;
   }
+
+  .team-experience>p{
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: 0em;
+    color: #000;
+  }
+
+  .team-exp-text{
+    font-size: 14px;
+    line-height: 18px;
+    height: 60px;
+    overflow: scroll;
+    -ms-overflow-style: none; 
+    scrollbar-width: none;
+    padding: 0;
+  }
+
+  .team-exp-text::-webkit-scrollbar { 
+    display: none;  
+    }
+
+.team-image{
+    object-fit: 50% 50%;
+    height: 300px;
+}
+
+/* .team-card-container{
+    padding: 70px;
+} */
+
+/* @media (max-width: 930px) {
+    .team-name>p{
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0em;
+        color: #000;
+    }
+
+    .team-designation{
+        font-size: 12px;
+        font-weight: 400;
+        padding: 0;
+        color: #586772;
+    }
+
+    .team-experience>p{
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 28px;
+        letter-spacing: 0em;
+        color: #000;
+      }
+  } */

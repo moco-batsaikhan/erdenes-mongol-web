@@ -122,8 +122,7 @@ footer .social-icons a {
 }
 
 footer .social-icons a:hover {
-    background-color: #333;
-    color: #fff;
+    background-color: none;
 }
 
 footer .social-icons a.social-fb {

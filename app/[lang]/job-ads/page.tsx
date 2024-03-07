@@ -41,7 +41,6 @@ export default async function JobAds(props: Props) {
 												<div className="">
 													<div className="">
 														<div className="">
-
 															{data && data.length > 0 ? (
 																<div className='row'>
 																	{data.map(
@@ -54,15 +53,11 @@ export default async function JobAds(props: Props) {
 																								<h4 className="margin-bottom-10"><a href="#" className="sermon-name">{item.title}</a></h4>
 																							</div>
 																							<div className="sermon-info mt-2 mb-3 pb-1">
-																								
-																										<span className='me-2'>Анкет хүлээн авах эцсийн хугацаа:</span>
-																										<a href="#">{format(item.applicationDeadline, "yyyy-MM-dd")}</a>
-																										{new Date(item.applicationDeadline) < new Date(currentDate) ? 
-																										<div className='closed'>/Хаагдсан</div> 
-																										: <div className='open'>/Нээлттэй</div> }
-																										
-																									{/* </li>
-																								</ul> */}
+																								<span className='me-2'>Анкет хүлээн авах эцсийн хугацаа:</span>
+																								<a href="#">{format(item.applicationDeadline, "yyyy-MM-dd")}</a>
+																								{new Date(item.applicationDeadline) < new Date(currentDate) ? 
+																								<div className='closed'>Хаагдсан</div> 
+																								: ''}
 																							</div>
 																							<div className="sermon-excerpt margin-bottom-30 ">
 																							<ul>
@@ -89,7 +84,7 @@ export default async function JobAds(props: Props) {
 																<Loader />
 															}
 														</div>
-														<Pagination currentPage={currentPage} totalPages={PageSize} buttons={buttons} />
+													<Pagination currentPage={currentPage} totalPages={PageSize} buttons={buttons} />
 													</div>
 												</div>
 											</div>

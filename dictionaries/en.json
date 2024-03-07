@@ -47,6 +47,7 @@
           "title": "VISION",
           "description": "Manage assets and lead development."
         }
+        
       },
       "graphic": {
         "title": "ABOUT US",
@@ -97,6 +98,8 @@
       "vision": "Vision",
       "principles": "Principles",
       "slogan": "Slogan",
+      "value": "Value",
+        "strategyPurpose": "strategic goal",
       "teamExperience":"Work experience:",
       "employees":{
           "department":"Department",

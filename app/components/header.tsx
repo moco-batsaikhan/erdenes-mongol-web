@@ -43,7 +43,7 @@ export default function Header({
       setData(response.data.data);
       const bannerData = await axios.get(`${baseURL}/api/banner?lang=${lang}`);
 
-      setBanner(bannerData);
+      setBanner(bannerData.data.data);
     };
   
     fetchData();

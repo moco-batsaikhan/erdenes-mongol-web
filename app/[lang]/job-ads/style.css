@@ -73,16 +73,16 @@ color: #051C2C;
 
 .closed{
     color: red;
-    line-height: 24px;
     size: 14px;
     font-weight: 500;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
 
 .open{
     color: #00B0B0;
-    line-height: 24px;
     size: 14px;
     font-weight: 500;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
 
 .flex-cont{

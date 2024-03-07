@@ -47,6 +47,7 @@
           "title": "想象",
           "description": "管理资产并领导发展。"
         }
+        
       },
       "graphic": {
         "title": "关于我们",
@@ -99,6 +100,8 @@
       "vision": "关于我们",
       "principles": "关于我们",
       "slogan": "关于我们",
+      "value": "想象",
+        "strategyPurpose": "想象",
       "teamExperience":"工作经验",
       "employees":{
           "department":"部门",
