@@ -26,9 +26,11 @@ const whitePaths = ["/mn", "/cn", "/en"];
 export default function Header({
   lang,
   baseURL,
+  mainData
 }: {
   lang: Locale;
   baseURL: string | undefined;
+  mainData: any
 }) {
   const [data, setData] = useState<headerItem[] | null>(null);
   const [showBar, setShowBar] = useState(false);
@@ -73,7 +75,14 @@ export default function Header({
           <div className="sticky-outer">
             <div className="sticky-head">
               <nav className="navbar nav-shadow">
-                <div className="basic-container clearfix">
+                <div className="basic-container clearfix" 
+                style={
+                  whitePaths.includes(pathname)
+                    ? mainData.backgroundColor
+                    ? {backgroundColor: `${mainData.backgroundColor}`}
+                    : { backgroundColor: "none" }
+                    : { backgroundColor: "none" }
+                }> 
                   <div className="navbar-inner">
                     <ul className="nav navbar-items pull-left">
                       <li className="list-item">
@@ -82,8 +91,8 @@ export default function Header({
                           <img
                           src={bannerData.icon}
                           className="img-fluid"
-                          width={200}
-                          height={50}
+                          width={220}
+                          height={70}
                           alt="Logo"
                         />
                           : 
@@ -95,8 +104,6 @@ export default function Header({
                             alt="Logo"
                           />
                           }
-
-                          
                         </a>
                       </li>
                     </ul>
@@ -114,11 +121,13 @@ export default function Header({
                           style={{}}
                         >
                           <Link
-                            style={
-                              whitePaths.includes(pathname)
-                                ? { color: "white" }
-                                : { color: "black" }
-                            }
+                          style={
+                            whitePaths.includes(pathname)
+                              ? mainData.textColor
+                              ? {color: `${mainData.textColor}`}
+                              : { color: "white" }
+                              : { color: "black" }
+                          }
                             href={
                               item.clickType == "LINK"
                                 ? `/${lang}${item.link}`

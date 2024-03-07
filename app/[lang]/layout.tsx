@@ -1,6 +1,7 @@
 import "@/public/main-styles/globals.css";
 import "bootstrap/dist/css/bootstrap.css";
 import type { Metadata } from "next";
+import axios from "axios";
 import { Locale, i18n } from "@/i18n.config";
 import { Roboto } from "next/font/google";
 import Footer from "../components/footer/footer";
@@ -34,11 +35,14 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: { lang: Locale };
 }) {
+
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config`);
+	const mainData: any = res.data.data;
   const { footer, buttons } = await getDictionary(params.lang);
   return (
     <html lang={params.lang}>
       <body className={roboto.className}>
-        <Header lang={params.lang} baseURL={baseURl} />
+        <Header lang={params.lang} baseURL={baseURl} mainData={mainData}/>
         <main>{children}</main>
         <Footer
           lang={params.lang}

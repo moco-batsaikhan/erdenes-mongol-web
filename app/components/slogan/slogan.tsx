@@ -1,14 +1,18 @@
 'use client';
 import React from 'react';
 import './slogan.css'
+import Image from 'next/image';
 
 
 
 
-const Slogan = ({ page }: { page: any }) => {
+const Slogan = ({ page, mainData }: { page: any, mainData: any }) => {
   return (
     <div className='slogan'>
-      <section id="get-quote-section" className="get-quote-section section-bg-img" >
+      <section id="get-quote-section" className="get-quote-section section-bg-img" style={{backgroundImage: `url(${mainData.sloganImage})`}}>
+      <div className="slogan-img">
+          {/* <Image  src={mainData.sloganImage} className="img-fluid" alt="slogan image" /> */}
+      </div>
         <div className="overlay"></div>
         <div className="container">
           <div className="row text-left">
