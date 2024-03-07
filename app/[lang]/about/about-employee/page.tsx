@@ -18,7 +18,7 @@ export default async function AboutEmployee(props:Props) {
   const lang = props.params.lang;
   const { page,buttons } = await getDictionary(lang);
   const currentPage = props.searchParams.page ? props.searchParams.page as any : 1;
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/list/0?lang=${lang}`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/employees/list/0?page=${currentPage}&lang=${lang}`);
   const data: any = res.data.data;
   const PageSize = Math.ceil(res.data.count / res.data.pagesize);
 
