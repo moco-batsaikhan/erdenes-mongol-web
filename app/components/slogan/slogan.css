@@ -3,7 +3,7 @@
 }
 
 .section-bg-img {
-  background-image: url('../../../public/img/slogan.png');
+  /* background-image: url('../../../public/img/slogan.png'); */
   backdrop-filter: blur(50%);
 }
 

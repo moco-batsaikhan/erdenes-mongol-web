@@ -7,13 +7,19 @@ import jobAdsContactImage from "@/public/img/jobadsContact.png";
 import jobAdsContactImageBack from "@/public/img/jobadsContactback.png";
 import { Locale } from "@/i18n.config";
 
-const JobAds = ({ page, buttons, lang }: { page: any; buttons: any, lang: Locale }) => {
+const JobAds = ({ page, buttons, lang, mainData }: { page: any; buttons: any, lang: Locale, mainData: any }) => {
   return (
     <div className="mt-5">
       <section
         className="contact-form-section typo-white section-bg-img o-visible pad-top-80 pad-bottom-160"
-        data-bg="images/bg/bg-2.jpg"
-        style={{
+        // data-bg="images/bg/bg-2.jpg"
+        style={mainData.transparentImage ? 
+          {
+            backgroundImage: `url(${mainData.transparentImage})`,
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+          } :
+         {
           backgroundImage: `url(${jobAdsImage.src})`,
           backgroundSize: "cover",
           backgroundRepeat: "no-repeat",

@@ -1,3 +1,4 @@
+import axios from "axios";
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
 import { getDictionary } from "../../../lib/dictionary";
@@ -10,6 +11,7 @@ export default async function TitleBanner({
   lang: Locale;
 }) {
   const { navigation } = await getDictionary(lang);
+  
   return (
     <>
       <div className="page-title-wrap typo-white">
