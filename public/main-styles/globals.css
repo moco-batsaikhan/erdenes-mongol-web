@@ -1,14 +1,13 @@
-
 :root {
   --foreground-rgb: 0, 0, 0;
-  --background-rgb: white; /* Use a single variable for background color */
+  --background-rgb: white;
+  /* Use a single variable for background color */
 }
 
 body {
   color: rgb(var(--foreground-rgb));
-  background: rgb(
-    var(--background-rgb)
-  ); /* Use the single variable for background */
+  background: rgb(var(--background-rgb));
+  /* Use the single variable for background */
 }
 
 .item {
@@ -16,6 +15,7 @@ body {
   padding: 1rem;
   color: white;
 }
+
 .bgImage {
   width: 100%;
   min-height: 800px;
@@ -24,6 +24,13 @@ body {
   background-size: cover;
   background-attachment: fixed;
 }
+
+@media only screen and (max-width: 480px) {
+  .bgImage {
+    background-attachment:unset !important;
+  }
+}
+
 .bgImage h5 {
   color: white;
   text-shadow: 2px 2px #333;
@@ -36,16 +43,21 @@ body {
 .header-inner .dropdown-sub .dropdown-menu a {
   color: black;
 }
-.header-inner .topbar-items > li {
+
+.header-inner .topbar-items>li {
   height: 40px;
   line-height: 40px;
 }
 
 
-.cat-item:hover{
+.cat-item:hover {
   background-color: rgba(128, 128, 128, 0.096);
 }
 
-.cat-item.active{
+.cat-item.active {
   border-right: 2px solid #00B0B0;
+}
+
+.stf__parent{
+  box-shadow: 0 0 100px rgba(0, 0, 0, .3);
 }
