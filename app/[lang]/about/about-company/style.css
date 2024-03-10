@@ -18,7 +18,7 @@
 
 @media (max-width: 930px) {
     .bgImage {
-        background-attachment:initial !important;
+        background-attachment:scroll !important;
       }
     .about-img-overflow {
         display: none;
