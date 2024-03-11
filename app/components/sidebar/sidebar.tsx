@@ -12,6 +12,8 @@ interface SidebarProps {
 
 const Sidebar: React.FC<SidebarProps> = ({ data, lang, indx }) => {
 
+  console.log("data ss", data)
+
   return (
     <div className="widget category-widget">
       <div className="">

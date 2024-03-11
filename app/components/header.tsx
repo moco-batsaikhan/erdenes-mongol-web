@@ -41,6 +41,7 @@ export default function Header({
   const [bannerData, setBanner] = useState<any>(null);
   const [mainData, setmainData] = useState<MainData | null>(null);
 
+
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
@@ -57,8 +58,9 @@ export default function Header({
     };
   
     fetchData();
-  }, [lang, baseURL]);
+  }, [lang, baseURL, usePathname()]);
   const pathname = usePathname();
+
 
   return (
     <div>

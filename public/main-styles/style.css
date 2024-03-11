@@ -180,6 +180,7 @@ pre {
     overflow: auto;
     padding: 1.6em;
     text-wrap: wrap;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
 table {
     border: 1px solid #e1e1e1;
@@ -1355,8 +1356,8 @@ h1.page-title {
     color: #fff;
     margin: 30px 0;
     font-weight: 700;
-    font-size: 30px;
-    line-height: 54px;
+    font-size: 26px;
+    line-height: 48px;
     -ms-word-break: break-word;
     word-break: break-word;
     text-shadow: 3px 1px 17px rgb(0 0 0 / 40%);

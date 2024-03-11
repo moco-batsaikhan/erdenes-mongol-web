@@ -25,7 +25,6 @@ export default function History({
     fetchData();
   }, []);
 
-
     return  (
         <>
         <div className="timeline">
@@ -33,21 +32,20 @@ export default function History({
         {data ? (
         <div>
           {data.map((item: any) => (
-          <div className="timeline-item" key={item.id}>
-            <div className="pin">
-                 <div className="hole"></div>
+            <div className="timeline-item" key={item.id}>
+              <div className="pin">
+                  <div className="hole"></div>
+              </div>
+              <div className="timeline-content">
+                <div className="timeline-year">{item.year}</div>
+                {Object.values(item.data).map((data: any, index: number) =>(
+                    <div className="mt-3" key={index}>
+                        <div className="timeline-month">{data.Month} сар</div>
+                        <div className="timeline-description">{data.description}.</div>
+                    </div>
+                  ))}
+              </div>
             </div>
-            <div className="timeline-content">
-              <div className="timeline-year">{item.year}</div>
-              {item.file.map((file: any, index: number) =>(
-                <div className="mt-3" key={index}>
-                    <div className="timeline-month">{file.Month} сар</div>
-                    <div className="timeline-description">{file.description}.</div>
-                </div>
-                
-              ))}
-            </div>
-        </div>
         ))}
         </div>
         ) : (

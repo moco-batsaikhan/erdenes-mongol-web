@@ -1,18 +1,46 @@
 "use client";
-
-import React, { useState } from "react";
+import axios from "axios";
+import { Key, useEffect, useState } from "react";
 import Sidebar from "./sidebar/sidebar";
 import StructureDetail from "./structure-detail/structureDetail";
 import { Locale } from "@/i18n.config";
+import Loader from "./Loader/Loader";
 
 interface TabsComponentProps {
-  data: any;
   indx: number;
-  lang: Locale
+  lang: Locale;
+  baseURL: string | undefined;
 }
 
-const TabsComponent: React.FC<TabsComponentProps> = ({ data, lang, indx }) => {
-  const [selectedDetail, setSelectedDetail] = useState<any>(data[indx]);
+const TabsComponent: React.FC<TabsComponentProps> = ({ lang, indx, baseURL }) => {
+  const [data, setData] = useState<any>(null);
+  const [selectedDetail, setSelectedDetail] = useState<any>(indx);
+  console.log("insx", indx)
+
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const response = await axios.get(
+                `${baseURL}/api/company/structures/all?lang=${lang}`
+            );
+            setData(response.data.data);
+            console.log("structure", response.data)
+        };
+
+        fetchData();
+    }, [lang, baseURL]);
+
+    if (!data) {
+      return (
+          <div className="page-wrapper">
+              <div className="row">
+                  <div className="col-md-12">
+                      <Loader />
+                  </div>
+              </div>
+          </div>
+      )
+  }
 
   return (
     <div className="container">

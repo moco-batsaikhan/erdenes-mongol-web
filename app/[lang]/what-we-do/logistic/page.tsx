@@ -21,7 +21,7 @@ export default async function Logistic({
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title={page.whatLogistic.title} />
+          <TitleBanner lang={lang} title={page.whatLogistic.title} page={page}/>
           <div className="container">
             <section className="contact-section pad-bottom-none container-fluid grid !max-w-[1270px]">
               <div className=" py-2 ">

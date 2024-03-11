@@ -7,6 +7,7 @@ import Loader from "../Loader/Loader";
 import AboutImage from '@/public/img/about.png'
 import AboutImage2 from '@/public/img/about-2.png'
 import CounterSection from '@/app/components/counter-up/counterUp'
+import TitleBanner from "../page-title-banner/titleBanner";
 
 
 
@@ -39,6 +40,8 @@ export default function ABoutCompany({
 
     return  (
     <>
+        <TitleBanner lang={lang}  title={page.about.title} page={page}/>
+
         {data ? (
         <div className="content-inner">
             <section id="section-about" className="section-about pad-bottom-none">
@@ -106,13 +109,14 @@ export default function ABoutCompany({
                                     </div>
                                     <div className="feature-content">
                                         <div className="feature-title relative margin-bottom-10">
-                                            <h4>{page.about.strategyPurpose}</h4>
+                                            <h4>{page.about.mission}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.strategyPurpose}</pre>
+                                        <pre className="mb-0 box-size">{data.principles}</pre>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        
                         
                         <div className="col-lg-4">
                             <div className="feature-box-wrap about-box relative">
@@ -137,13 +141,14 @@ export default function ABoutCompany({
                                     </div>
                                     <div className="feature-content">
                                         <div className="feature-title relative margin-bottom-10">
-                                            <h4>{page.about.principles}</h4>
+                                            <h4>{page.about.strategyPurpose}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.principles}</pre>
+                                        <pre className="mb-0 box-size">{data.strategyPurpose}</pre>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        
                     </div>
                 </div>
             </section>

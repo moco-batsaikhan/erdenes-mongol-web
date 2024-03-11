@@ -9,3 +9,11 @@
 .about-icon{
     background: #D99029;
 }
+
+.box-size{
+    height: 110px;
+    overflow: scroll;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    padding: 0;
+}

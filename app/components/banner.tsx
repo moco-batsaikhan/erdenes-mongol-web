@@ -14,7 +14,7 @@ export default function Banner({ lang, banner, buttons, baseURL }: { lang: Local
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
-        `${baseURL}/api/newsDetail/5?lang=${lang}&isSpecial=1`
+        `${baseURL}/api/newsSpecial?lang=${lang}`
       );
       setData(response.data);
       const bannerData = await axios.get(`${baseURL}/api/banner?lang=${lang}`);

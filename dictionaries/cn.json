@@ -28,6 +28,7 @@
     "contact": "联系我们"
   },
   "page": {
+    
     "home": {
       "title": "欢迎来到 NextJs i18n",
       "description": "NextJs 13 应用程序路由器中的国际化",
@@ -88,6 +89,9 @@
         "title": "子公司",
         "title2": "子公司"
       },
+      "navigation": {
+        "home": "家"
+      },
       "slogan": "管理自然资源，创造价值和成果。"
     },
     "about": {
@@ -100,6 +104,7 @@
       "purpose": "关于我们",
       "vision": "关于我们",
       "principles": "关于我们",
+      "mission": "关于我们",
       "slogan": "关于我们",
       "value": "想象",
         "strategyPurpose": "想象",
@@ -258,7 +263,10 @@
     },
     "contact": {
       "title": "接触",
-      "description": "这是关于页面"
+      "description": "这是关于页面",
+      "address": "接触",
+            "phone": "接触",
+            "email": "接触"
     },
     "about-team": {
       "title": "执行管理",
