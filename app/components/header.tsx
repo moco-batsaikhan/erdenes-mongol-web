@@ -82,17 +82,17 @@ export default function Header({
               </ul>
             </div>
           </div>
-          <div className="sticky-outer">
-            <div className="sticky-head">
-              <nav className="navbar nav-shadow">
-                <div className="basic-container clearfix" 
-                style={
+          <div className="sticky-outer" style={
                   whitePaths.includes(pathname)
                     ? mainData?.backgroundColor
                     ? {backgroundColor: `${mainData?.backgroundColor}`}
                     : { backgroundColor: "none" }
                     : { backgroundColor: "none" }
                 }> 
+            <div className="sticky-head">
+              <nav className="navbar nav-shadow">
+                <div className="basic-container clearfix" 
+                > 
                   <div className="navbar-inner">
                     <ul className="nav navbar-items pull-left">
                       <li className="list-item">

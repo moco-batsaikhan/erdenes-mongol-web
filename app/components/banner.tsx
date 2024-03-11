@@ -68,7 +68,7 @@ export default function Banner({ lang, banner, buttons, baseURL }: { lang: Local
             </div>
             <p className="text-start">
               {data?.news ? (
-                <a href={`${lang}/news/5`} className="btn btn-large btn-transparent mr-auto">
+                <a href={`${lang}/news/${data.news.id}`} className="btn btn-large btn-transparent mr-auto">
                   {buttons.more}
                 </a>
               ) : (

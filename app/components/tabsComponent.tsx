@@ -14,8 +14,8 @@ interface TabsComponentProps {
 
 const TabsComponent: React.FC<TabsComponentProps> = ({ lang, indx, baseURL }) => {
   const [data, setData] = useState<any>(null);
-  const [selectedDetail, setSelectedDetail] = useState<any>(indx);
-  console.log("insx", indx)
+  const [selectedDetail, setSelectedDetail] = useState<any>(null);
+  // const [selectedDetail, setSelectedDetail] = useState<any>(data[indx]);
 
 
     useEffect(() => {
@@ -29,6 +29,12 @@ const TabsComponent: React.FC<TabsComponentProps> = ({ lang, indx, baseURL }) =>
 
         fetchData();
     }, [lang, baseURL]);
+
+    useEffect(() => {
+      if (data && data[indx]) {
+        setSelectedDetail(data[indx]);
+      }
+    }, [data, indx]);
 
     if (!data) {
       return (

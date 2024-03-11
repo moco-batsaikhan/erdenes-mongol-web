@@ -78,7 +78,7 @@ const CounterSection: React.FC<AboutProps> = ({item, page}) => {
                   </div>
                   <div className="counter-details text-center">
                     <div className="counter-title">
-                      <p className="mb-0">{page.about.numberTitle}</p>
+                      <p className="mb-0">{page.about.numberTitleThird}</p>
                     </div>
                   </div>                                                
                 </div>
@@ -95,7 +95,7 @@ const CounterSection: React.FC<AboutProps> = ({item, page}) => {
                   </div>
                   <div className="counter-details text-center">
                     <div className="counter-title">
-                      <p className="mb-0">{page.about.numberTitle}</p>
+                      <p className="mb-0">{page.about.numberTitleFourth}</p>
                     </div>
                   </div>                                                
                 </div>

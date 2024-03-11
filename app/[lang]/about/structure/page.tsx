@@ -11,7 +11,7 @@ type Props = {
 }
 
 export default async function Structure(props: Props) {
-  const indx = props.searchParams.itemId ? props.searchParams.itemId as any : 1;
+  const indx = props.searchParams.itemId ? props.searchParams.itemId as any : 0;
   
   
   const lang = props.params.lang;

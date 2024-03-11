@@ -74,7 +74,7 @@ const EmployeeBody: React.FC<EmployeeBodyProps> = ({ lang, baseURL, page, curren
                                 <td>{item.division}</td>
                                 <td>{item.name}</td>
                                 <td>{item.email}</td>
-                                <td>234</td>
+                                <td>{item.phone}</td>
                             </tr>
                             ))
                         ) : (

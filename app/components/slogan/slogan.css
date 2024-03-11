@@ -3,8 +3,15 @@
 }
 
 .section-bg-img {
-  /* background-image: url('../../../public/img/slogan.png'); */
+  background-image: url('../../../public/img/slogan.png');
   backdrop-filter: blur(50%);
+  
+}
+
+.section-bg-img-style{
+  background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
 }
 
 .slogan-img{

@@ -5,6 +5,7 @@ import './slogan.css'
 
 interface MainData {
   sloganImage: string;
+  sloganText: string
 }
 
 const Slogan = ({ page, baseURL }: { page: any, baseURL: string | undefined}) => {
@@ -21,7 +22,7 @@ const Slogan = ({ page, baseURL }: { page: any, baseURL: string | undefined}) =>
 
   return (
     <div className='slogan'>
-      <section id="get-quote-section" className={mainData?.sloganImage ? "get-quote-section" : "get-quote-section section-bg-img"} style={mainData?.sloganImage ? {backgroundImage: `url(${mainData?.sloganImage})`} : {}}>
+      <section id="get-quote-section" className={mainData?.sloganImage ? "get-quote-section section-bg-img-style" : "get-quote-section section-bg-img section-bg-img-style"} style={mainData?.sloganImage ? {backgroundImage: `url(${mainData?.sloganImage})`} : {}}>
         <div className="overlay"></div>
         <div className="container">
           <div className="row text-left">
@@ -29,7 +30,7 @@ const Slogan = ({ page, baseURL }: { page: any, baseURL: string | undefined}) =>
               <div className="get-quote-1">
                 <div className="title-wrap mb-0">
                   <div className="section-title typo-white margin-bottom-40">
-                    <h2 className="title mb-3">{page.home.slogan}</h2>
+                    <h2 className="title mb-3">{mainData?.sloganText? mainData.sloganText : page.home.slogan}</h2>
                   </div>
                 </div>
               </div>
