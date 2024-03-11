@@ -28,16 +28,16 @@ const SubCompany = dynamic(() => import('../sub_company/sub_company'), {
     ssr: false,
 });
 
-function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, baseURL: string, mainData: any) {
+function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, baseURL: string) {
     switch (code) {
         case "GRAPHIC":
             return <Graphic page={page} lang={lang} baseURL={baseURL} />;
         case "ABOUT_US":
             return <AboutUs page={page} lang={lang} buttons={buttons} baseURL={baseURL} />;
         case "SLOGAN":
-            return <Slogan page={page} mainData={mainData}/>;
+            return <Slogan page={page} baseURL={baseURL}/>;
         case "JOB_ADS":
-            return <JobAds page={page} buttons={buttons} lang={lang} mainData={mainData}/>;
+            return <JobAds page={page} buttons={buttons} lang={lang} baseURL={baseURL}/>;
         case "VIDEO_NEWS":
             return <VideoNews lang={lang} page={page} baseURL={baseURL} />;
         case "NEWS":
@@ -55,7 +55,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, b
 
 
 
-export default function SectionRender({ page, buttons, lang, baseURL, mainData }: { lang: Locale, buttons: any, page: any, baseURL: any, mainData: any }) {
+export default function SectionRender({ page, buttons, lang, baseURL }: { lang: Locale, buttons: any, page: any, baseURL: any}) {
     const [data, setData] = useState<any[] | null>(null);
 
     useEffect(() => {
@@ -80,7 +80,6 @@ export default function SectionRender({ page, buttons, lang, baseURL, mainData }
                                     page,
                                     buttons,
                                     baseURL,
-                                    mainData
                                 )}
                             </div>
                         )

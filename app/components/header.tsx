@@ -21,21 +21,25 @@ interface headerItem {
   newsId: number;
 }
 
+interface MainData {
+  backgroundColor: string;
+  textColor: string;
+}
+
 const whitePaths = ["/mn", "/cn", "/en"];
 
 export default function Header({
   lang,
   baseURL,
-  mainData
 }: {
   lang: Locale;
   baseURL: string | undefined;
-  mainData: any
 }) {
   const [data, setData] = useState<headerItem[] | null>(null);
   const [showBar, setShowBar] = useState(false);
   const [subNav, setSubNav] = useState<any>(null);
   const [bannerData, setBanner] = useState<any>(null);
+  const [mainData, setmainData] = useState<MainData | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -46,6 +50,10 @@ export default function Header({
       const bannerData = await axios.get(`${baseURL}/api/banner?lang=${lang}`);
 
       setBanner(bannerData.data.data);
+
+      const res = await axios.get(`${baseURL}/api/web-config`)
+      setmainData(res.data.data)
+
     };
   
     fetchData();
@@ -78,8 +86,8 @@ export default function Header({
                 <div className="basic-container clearfix" 
                 style={
                   whitePaths.includes(pathname)
-                    ? mainData.backgroundColor
-                    ? {backgroundColor: `${mainData.backgroundColor}`}
+                    ? mainData?.backgroundColor
+                    ? {backgroundColor: `${mainData?.backgroundColor}`}
                     : { backgroundColor: "none" }
                     : { backgroundColor: "none" }
                 }> 
@@ -123,8 +131,8 @@ export default function Header({
                           <Link
                           style={
                             whitePaths.includes(pathname)
-                              ? mainData.textColor
-                              ? {color: `${mainData.textColor}`}
+                              ? mainData?.textColor
+                              ? {color: `${mainData?.textColor}`}
                               : { color: "white" }
                               : { color: "black" }
                           }

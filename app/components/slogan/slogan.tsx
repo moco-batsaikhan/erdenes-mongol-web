@@ -1,11 +1,27 @@
 'use client';
-import React from 'react';
+import { Key, useEffect, useState } from "react";
+import axios from "axios";
 import './slogan.css'
 
-const Slogan = ({ page, mainData }: { page: any, mainData: any }) => {
+interface MainData {
+  sloganImage: string;
+}
+
+const Slogan = ({ page, baseURL }: { page: any, baseURL: string | undefined}) => {
+  const [mainData, setmainData] = useState<MainData | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await axios.get(`${baseURL}/api/web-config`)
+      setmainData(res.data.data)
+    };
+
+    fetchData();
+}, [baseURL]);
+
   return (
     <div className='slogan'>
-      <section id="get-quote-section" className={mainData.sloganImage ? "get-quote-section" : "get-quote-section section-bg-img"} style={mainData.sloganImage ? {backgroundImage: `url(${mainData.sloganImage})`} : {}}>
+      <section id="get-quote-section" className={mainData?.sloganImage ? "get-quote-section" : "get-quote-section section-bg-img"} style={mainData?.sloganImage ? {backgroundImage: `url(${mainData?.sloganImage})`} : {}}>
         <div className="overlay"></div>
         <div className="container">
           <div className="row text-left">

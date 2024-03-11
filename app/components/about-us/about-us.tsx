@@ -1,15 +1,29 @@
-import React from "react";
-import Image from "next/image";
+import { Key, useEffect, useState } from "react";
 import axios from "axios";
-import AboutImage from "@/public/img/about.png";
 import "./about-us.css";
 import { Locale } from "@/i18n.config";
 
+
+interface data {
+  imageUrl: string;
+  description: string;
+  vision: string;
+  principles: string;
+
+}
+
 const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
 
-  const res = await axios.get(`${baseURL}/api/about-us/about-company?lang=${lang}`);
-  
-  const data: any = res.data.data;
+  const [data, setData] = useState<data | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await axios.get(`${baseURL}/api/about-us/about-company?lang=${lang}`)
+      setData(res.data.data)
+    };
+
+    fetchData();
+}, [baseURL]);
 
   return (
     <div className="mb-5 mt-2 container">
@@ -21,7 +35,7 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
                 <div className="text-center">
                   <div className="about-img bf-pattern mb-5 mb-xl-0">
                     <img
-                      src={data.imageUrl}
+                      src={data?.imageUrl}
                       className="ct-br-img ml-0 mb-5"
                       alt="about-img"
                     />
@@ -42,10 +56,25 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
               </h2>
             </div>
             <div className="pad-top-15">
-              <p className="margin-bottom-20">{data.description}</p>
+              <p className="margin-bottom-20">{data?.description}</p>
             </div>
           </div>
           <div className="row">
+          <div className="col-md-6">
+              <div className="feature-box-wrap f-box-style-1 relative">
+                <div className="feature-box-details">
+                  <div className="feature-icon margin-bottom-25">
+                    <span className="ti-book b-radius-50 d-block about-icon"></span>
+                  </div>
+                  <div className="feature-content">
+                    <div className="feature-title relative margin-bottom-15">
+                      <h4>{page.home.about.vision.title}</h4>
+                    </div>
+                    <p className="mb-0">{data?.vision}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
             <div className="col-md-6">
               <div className="feature-box-wrap f-box-style-1 mb-md-0 mb-sm-4 relative">
                 <div className="feature-box-details">
@@ -56,22 +85,7 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    <p className="mb-0">{data.purpose}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6">
-              <div className="feature-box-wrap f-box-style-1 relative">
-                <div className="feature-box-details">
-                  <div className="feature-icon margin-bottom-25">
-                    <span className="ti-book b-radius-50 d-block about-icon"></span>
-                  </div>
-                  <div className="feature-content">
-                    <div className="feature-title relative margin-bottom-15">
-                      <h4>{page.home.about.vision.title}</h4>
-                    </div>
-                    <p className="mb-0">{data.vision}</p>
+                    <p className="mb-0">{data?.principles}</p>
                   </div>
                 </div>
               </div>

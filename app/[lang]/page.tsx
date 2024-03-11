@@ -21,15 +21,13 @@ const baseURl = process.env.BACKEND_URL;
 
 export default async function Home({ params }: { params: { lang: Locale } }) {
   const { page, buttons, banner } = await getDictionary(params.lang);
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config`);
-	const mainData: any = res.data.data;
 
   return (
     <div>
       <Banner lang={params.lang} buttons={buttons} banner={banner} baseURL={baseURl} />
       <HomeProjects banner={banner} button={buttons} lang={params.lang} baseURL={baseURl}></HomeProjects>
       <section className=" pt-0">
-        <SectionRender lang={params.lang} buttons={buttons} page={page} baseURL={baseURl} mainData={mainData}></SectionRender>
+        <SectionRender lang={params.lang} buttons={buttons} page={page} baseURL={baseURl}></SectionRender>
       </section>
     </div>
   );

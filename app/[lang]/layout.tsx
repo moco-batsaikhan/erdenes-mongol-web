@@ -42,7 +42,7 @@ export default async function RootLayout({
   return (
     <html lang={params.lang}>
       <body className={roboto.className}>
-        <Header lang={params.lang} baseURL={baseURl} mainData={mainData}/>
+        <Header lang={params.lang} baseURL={baseURl}/>
         <main>{children}</main>
         <Footer
           lang={params.lang}

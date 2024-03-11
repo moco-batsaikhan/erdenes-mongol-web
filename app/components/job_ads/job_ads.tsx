@@ -1,5 +1,6 @@
 "use client";
-import React from "react";
+import { Key, useEffect, useState } from "react";
+import axios from "axios";
 import Link from "next/link";
 import "./job_ads.css";
 import jobAdsImage from "@/public/img/jobads.png";
@@ -7,15 +8,28 @@ import jobAdsContactImage from "@/public/img/jobadsContact.png";
 import jobAdsContactImageBack from "@/public/img/jobadsContactback.png";
 import { Locale } from "@/i18n.config";
 
-const JobAds = ({ page, buttons, lang, mainData }: { page: any; buttons: any, lang: Locale, mainData: any }) => {
+interface MainData {
+  transparentImage: string;
+}
+const JobAds = ({ page, buttons, lang, baseURL }: { page: any; buttons: any, lang: Locale, baseURL: string | undefined }) => {
+  const [mainData, setmainData] = useState<MainData | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await axios.get(`${baseURL}/api/web-config`)
+      setmainData(res.data.data)
+    };
+
+    fetchData();
+}, [baseURL]);
   return (
     <div className="mt-5">
       <section
         className="contact-form-section typo-white section-bg-img o-visible pad-top-80 pad-bottom-160"
         // data-bg="images/bg/bg-2.jpg"
-        style={mainData.transparentImage ? 
+        style={mainData?.transparentImage ? 
           {
-            backgroundImage: `url(${mainData.transparentImage})`,
+            backgroundImage: `url(${mainData?.transparentImage})`,
             backgroundSize: "cover",
             backgroundRepeat: "no-repeat",
           } :
