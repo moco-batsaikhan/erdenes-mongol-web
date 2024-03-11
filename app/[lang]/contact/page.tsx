@@ -7,6 +7,7 @@ import React from 'react';
 import GoogleMap from '@/app/components/google-map/google-map';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 import ContactForm from '@/app/components/contact-form/ContactForm';
+import ContactBody from '@/app/components/contactBody';
 
 export default async function ContactUs({
   params: { lang }
@@ -23,61 +24,7 @@ export default async function ContactUs({
 
             <div className="content-wrapper pad-none">
                 <div className="content-inner">
-                    <section id="contact-section" className="contact-section pad-bottom-none">
-                        <div className="container">
-                            <div className="row margin-bottom-30">
-                                <div className="col-lg-4 mb-lg-0 mb-4">
-									<div className="contact-box b-radius-24">
-										<div className="f-box c-page text-center typo-white">
-											<div className="feature-icon margin-bottom-10">
-												<i className="ti-location-pin"></i>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title">
-													<h5 className=" mb-2">Our Location</h5>
-												</div>
-												<p className="contact-box-text mb-0">684 West College St. Sun City, United States America.</p>
-											</div>											
-										</div>
-									</div>
-                                </div>
-                                <div className="col-lg-4 mb-lg-0 mb-4">
-                                    <div className="contact-box b-radius-24">
-										<div className="f-box c-page text-center typo-white">
-											<div className="feature-icon margin-bottom-10">
-												<i className="ti-headphone-alt"></i>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title">
-													<h5 className="mb-2">Phone Number</h5>
-												</div>
-												<a href="tel:(+55)654-545-5418">(+55) 654 - 545 - 5418</a>
-												
-												<a href="tel:(+55)654-545-1235">(+55) 654 - 545 - 1235</a>
-											</div>											
-										</div>
-									</div>
-                                </div>
-                                <div className="col-lg-4">
-                                    <div className="contact-box b-radius-24" >
-										<div className="f-box c-page text-center typo-white">
-											<div className="feature-icon margin-bottom-10">
-												<i className="ti-email"></i>
-											</div>
-											<div className="feature-content">
-												<div className="feature-title">
-													<h5 className="mb-2">Email Address</h5>
-												</div>
-												<a href="mailto:info@example.com">info@example.com</a>
-												
-												<a href="mailto:info@zegen.com">info@zegen.com</a>
-											</div>											
-										</div>
-									</div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                    <ContactBody baseURL={process.env.BACKEND_URL} lang={lang} page={page}/>
                     <section className="contact-form-section form-with-img">
                         <div className="container">
                             <div className="row">

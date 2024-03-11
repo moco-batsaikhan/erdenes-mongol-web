@@ -22,7 +22,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
     useEffect(() => {
         const fetchData = async () => {
             const response = await axios.get(
-                `${baseURL}/api/strategy/detail/${strategyId}`
+                `${baseURL}/api/strategy/detail/${strategyId}?lang=${lang}`
             );
             setItem(response.data.data);
         };

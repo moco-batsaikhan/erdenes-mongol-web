@@ -101,6 +101,7 @@
       "purpose": "Purpose",
       "vision": "Vision",
       "principles": "Principles",
+      "mission": "Mission",
       "slogan": "Slogan",
       "value": "Value",
         "strategyPurpose": "strategic goal",
@@ -259,7 +260,10 @@
     },
     "contact": {
       "title": "About Us",
-      "description": "This is the about page"
+      "description": "This is the about page",
+      "address": "Address",
+            "phone": "Phone",
+            "email": "Email"
     },
     "about-team": {
       "title": "Executive Management",

@@ -96,10 +96,12 @@
             "titleService2": "идэвхтэй ордууд",
             "serviceDescription": "БАЙГАЛИЙН БАЯЛГИЙГ УДИРДАЖ, ҮНЭ ЦЭНЭ, ҮР ӨГӨӨЖИЙГ БИЙ БОЛГОНО.",
             "numberTitle": "Идэвхтэй ордуудын тоо",
-      "numberTitleSecond": "Ашигт малтмалын төрлүүд",
+            "numberTitleSecond": "Ашигт малтмалын төрлүүд",
             "purpose": "Зорилго",
             "vision": "Алсын хараа",
             "principles": "Баримтлах зарчим",
+            "mission": "Эрхэм зорилго",
+
                 "value": "Үнэт зүйл",
                 "strategyPurpose": "Стратегийн зорилго",
             "slogan": "Уриа үг",
@@ -258,7 +260,10 @@
         },
         "contact": {
             "title": "Холбоо барих",
-            "description": "Бидний тухай тайлбар"
+            "description": "Бидний тухай тайлбар",
+            "address": "Хаяг",
+            "phone": "Утас",
+            "email": "И-мэйл"
         },
         "about-team": {
             "title": "Удирдлагын баг",

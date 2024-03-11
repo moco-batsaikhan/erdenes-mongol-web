@@ -103,6 +103,7 @@
       "purpose": "关于我们",
       "vision": "关于我们",
       "principles": "关于我们",
+      "mission": "关于我们",
       "slogan": "关于我们",
       "value": "想象",
         "strategyPurpose": "想象",
@@ -261,7 +262,10 @@
     },
     "contact": {
       "title": "接触",
-      "description": "这是关于页面"
+      "description": "这是关于页面",
+      "address": "接触",
+            "phone": "接触",
+            "email": "接触"
     },
     "about-team": {
       "title": "执行管理",

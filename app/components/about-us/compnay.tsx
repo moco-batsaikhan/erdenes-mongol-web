@@ -109,13 +109,14 @@ export default function ABoutCompany({
                                     </div>
                                     <div className="feature-content">
                                         <div className="feature-title relative margin-bottom-10">
-                                            <h4>{page.about.strategyPurpose}</h4>
+                                            <h4>{page.about.mission}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.strategyPurpose}</pre>
+                                        <pre className="mb-0 box-size">{data.principles}</pre>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        
                         
                         <div className="col-lg-4">
                             <div className="feature-box-wrap about-box relative">
@@ -140,13 +141,14 @@ export default function ABoutCompany({
                                     </div>
                                     <div className="feature-content">
                                         <div className="feature-title relative margin-bottom-10">
-                                            <h4>{page.about.principles}</h4>
+                                            <h4>{page.about.strategyPurpose}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.principles}</pre>
+                                        <pre className="mb-0 box-size">{data.strategyPurpose}</pre>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                        
                     </div>
                 </div>
             </section>

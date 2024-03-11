@@ -50,13 +50,13 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
               <div className="feature-box-wrap f-box-style-1 mb-md-0 mb-sm-4 relative">
                 <div className="feature-box-details">
                   <div className="feature-icon margin-bottom-25">
-                    <span className="ti-heart b-radius-50 d-block about-icon"></span>
+                    <span className="ti-flag b-radius-50 d-block about-icon"></span>
                   </div>
                   <div className="feature-content">
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    <p className="mb-0">{data.purpose}</p>
+                    <pre className="box-size mb-0">{data.principles}</pre>
                   </div>
                 </div>
               </div>
@@ -71,7 +71,7 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.vision.title}</h4>
                     </div>
-                    <p className="mb-0">{data.vision}</p>
+                    <pre className="box-size mb-0">{data.vision}</pre>
                   </div>
                 </div>
               </div>
