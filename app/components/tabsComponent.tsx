@@ -1,18 +1,30 @@
 "use client";
-
-import React, { useState } from "react";
+import axios from "axios";
+import { Key, useEffect, useState } from "react";
 import Sidebar from "./sidebar/sidebar";
 import StructureDetail from "./structure-detail/structureDetail";
 import { Locale } from "@/i18n.config";
 
 interface TabsComponentProps {
-  data: any;
   indx: number;
-  lang: Locale
+  lang: Locale;
+  baseURL: string | undefined;
 }
 
-const TabsComponent: React.FC<TabsComponentProps> = ({ data, lang, indx }) => {
+const TabsComponent: React.FC<TabsComponentProps> = ({ lang, indx, baseURL }) => {
+  const [data, setData] = useState<any>(null);
   const [selectedDetail, setSelectedDetail] = useState<any>(data[indx]);
+
+    useEffect(() => {
+        const fetchData = async () => {
+            const response = await axios.get(
+                `${baseURL}/api/employees/list/1?lang=${lang}`
+            );
+            setData(response.data.data);
+        };
+
+        fetchData();
+    }, [lang, baseURL]);
 
   return (
     <div className="container">

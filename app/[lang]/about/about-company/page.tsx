@@ -18,15 +18,10 @@ export default async function About({
 }) {
   const { page } = await getDictionary(lang)
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/about-us/about-company?lang=${lang}`);
-  
-  const data: any = res.data.data;
-
   return (
     <>
      <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner lang={lang}  title={page.about.title}/>
             <ABoutCompany page={page} baseURL={process.env.BACKEND_URL} lang={lang} />		
         </div>
     </div>

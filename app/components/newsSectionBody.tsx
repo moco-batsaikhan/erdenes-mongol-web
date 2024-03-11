@@ -1,0 +1,89 @@
+'use client'
+import { Locale } from '@/i18n.config'
+import { Key, useEffect, useState } from "react";
+import axios from 'axios'
+import Loader from '@/app/components/Loader/Loader';
+import Pagination from './pagination/pagination';
+import TitleBanner from './page-title-banner/titleBanner';
+import NewsBox from './news-box/newsBox';
+
+interface NewsSectionBodyProps {
+    lang: Locale;
+    baseURL: string | undefined;
+    page: any,
+    buttons: any,
+    currentPage: any
+    newsTypeId: any
+    title: string
+}
+
+const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, currentPage, buttons, newsTypeId, title}) => {
+    const [data, setData] = useState<any>(null);
+    const [pageSize, setPageSize] = useState<any>(null);
+
+    
+    useEffect(() => {
+        const fetchData = async () => {
+            const response = await axios.get(
+                `${baseURL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}`
+            );
+            setPageSize( Math.ceil(response.data.count / response.data.pagesize))
+
+            setData(response.data.data);
+            
+        };
+
+        fetchData();
+    }, [lang, baseURL, currentPage, newsTypeId]);
+
+
+    if (!data) {
+        return (
+            <div className="page-wrapper">
+                <div className="row">
+                    <div className="col-md-12">
+                        <Loader />
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
+    return (
+        <>
+            <TitleBanner lang={lang} title={title} page={page}/>
+            <div className="content-inner">
+                <div className="content-wrapper pad-none">
+                <div className="content-inner">
+                    <section id="blog-section" className="blog-section pad-bottom-70">
+                    <div className="container">
+                        <div className="blog-main-wrap blog-grid masonry-grid-default">
+                        <div className="">
+                            <div className="row">
+                            {data.map((item: any, index: Key | null | undefined) => (
+                                <div className="col-md-4" key={index}>
+                                <div className="isotope-grid zoom-gallery" data-gutter="30">
+                                    <NewsBox item={{
+                                    createdAt: `${item.createdDate}`,
+                                    mnTitle: `${item.title}`,
+                                    id: `${item.id}`,
+                                    mnHeadline: `${item.headLine}`,
+                                    image: `${item.imageUrl}`
+                                    }} lang={lang} buttons={buttons} />
+                                </div>
+                                </div>
+                            ))}
+                            </div>
+                        </div>
+                        </div>
+                        <Pagination currentPage={currentPage} totalPages={pageSize} buttons={buttons} />
+                    </div>
+                    </section>
+                </div>
+                </div>
+            </div>
+        </>
+    )
+}
+
+export default NewsSectionBody

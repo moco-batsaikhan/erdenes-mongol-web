@@ -180,6 +180,7 @@ pre {
     overflow: auto;
     padding: 1.6em;
     text-wrap: wrap;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
 table {
     border: 1px solid #e1e1e1;

@@ -7,6 +7,7 @@ import Loader from "../Loader/Loader";
 import AboutImage from '@/public/img/about.png'
 import AboutImage2 from '@/public/img/about-2.png'
 import CounterSection from '@/app/components/counter-up/counterUp'
+import TitleBanner from "../page-title-banner/titleBanner";
 
 
 
@@ -39,6 +40,8 @@ export default function ABoutCompany({
 
     return  (
     <>
+        <TitleBanner lang={lang}  title={page.about.title} page={page}/>
+
         {data ? (
         <div className="content-inner">
             <section id="section-about" className="section-about pad-bottom-none">

@@ -3,9 +3,7 @@ import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import React, { Key } from 'react';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner'
-import axios from 'axios';
-import Loader from '@/app/components/Loader/Loader';
-import StrategyBox from '@/app/components/stragtegyBox';
+import StrategysBody from '@/app/components/strategysBody';
 
 export default async function StrategySection({
   params: { lang }
@@ -14,27 +12,11 @@ export default async function StrategySection({
 }) {
   const { page, buttons } = await getDictionary(lang)
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/strategy/all?lang=${lang}`);
-  const data: any = res.data.data;
-
-  if (!data) {
-    return (
-      <div className="page-wrapper">
-        <div className="row">
-          <div className="col-md-12">
-            <Loader />
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-
   return (
     <>
       <div className="page-wrapper">
         <div className="page-wrapper-inner">
-          <TitleBanner lang={lang} title={page.strategy.title} />
+          <TitleBanner lang={lang} title={page.strategy.title} page={page}/>
           <div className="content-inner">
             <div className="content-wrapper pad-none">
               <div className="content-inner">
@@ -43,18 +25,7 @@ export default async function StrategySection({
                     <div className="blog-main-wrap blog-grid masonry-grid-default">
                       <div className="row">
                         <div className="col-lg-12">
-                          <div className="row">
-                            {data.map((item: any, index: Key | null | undefined) => (
-                              <div className="col-md-4" key={index}>
-                                <div className="isotope-grid zoom-gallery" data-gutter="30">
-                                  <StrategyBox item={{
-                                    title: `${item.title}`,
-                                    id: `${item.id}`,
-                                  }} lang={lang} buttons={buttons} />
-                                </div>
-                              </div>
-                            ))}
-                          </div>
+                          <StrategysBody lang={lang} page={page} buttons={buttons} baseURL={process.env.BACKEND_URL}/>
                         </div>
                       </div>
                     </div>

@@ -28,6 +28,7 @@
     "contact":"Contact Us"
   },
   "page": {
+    
     "home": {
       "title": "Welcome to NextJs i18n",
       "description": "Internationalization in NextJs 13 App router",
@@ -84,6 +85,9 @@
       "subCompany": {
         "title": "SUBSIDIARY",
         "title2": "COMPANIES"
+      },
+      "navigation": {
+        "home": "Home"
       },
       "slogan": "MANAGING NATURAL RESOURCES, CREATING VALUE AND RESULTS."
     },

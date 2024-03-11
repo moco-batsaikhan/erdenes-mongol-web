@@ -16,7 +16,7 @@ export default async function AboutWhat({
   return (
     <div className="page-wrapper">
       <div className="page-wrapper-inner">
-        <TitleBanner lang={lang} title={page.what.title} />
+        <TitleBanner lang={lang} title={page.what.title} page={page}/>
         <div className="content-inner mt-5">
           <div className="content-wrapper pad-none">
             <div className="content-inner">
