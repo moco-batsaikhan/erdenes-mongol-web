@@ -64,7 +64,7 @@ export default function ABoutCompany({
                                 </div>
                             
                         </div>  
-                        <div className="col-lg-6">
+                        <div className="col-lg-6 justify-about">
                             <div className="title-wrap margin-bottom-25">
                                 <div className="section-title">
                                     <span className="sub-title theme-color text-uppercase">{page.about.title}</span>

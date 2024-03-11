@@ -8,6 +8,12 @@ import { format } from "date-fns";
 import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
 import ImageSliderComponent from '@/app/components/imageSliderComponent/imageSliderComponent';
 import Loader from '@/app/components/Loader/Loader';
+import {
+    FacebookShareButton,
+    FacebookIcon,
+    TwitterIcon,
+    TwitterShareButton
+  } from 'next-share'
 
 interface NewsBodyProps {
     lang: Locale;
@@ -74,13 +80,26 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                     <i className="ti-time me-2"></i>
                                                     {format(item.createdDate, "yyyy-MM-dd")}
                                                 </div>
-                                                <div className="col-md-6 col-6">
+                                                
+                                                <div className="col-md-6">
                                                     <ul className="sermon-tool-list text-right">
                                                         <li>
-                                                            <a href="#" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>
+                                                            <FacebookShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/news/${item.id}`}
+                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            hashtag={'#erdenesmongol'}
+                                                            className="sermon-audio-link"
+                                                            >
+                                                            <FacebookIcon size={38} round />
+                                                            </FacebookShareButton>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sermon-pdf-link" title="PDF" download><i className="ti-twitter"></i></a>
+                                                        <TwitterShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            className="sermon-pdf-link"
+                                                            >
+                                                            <TwitterIcon size={38} round />
+                                                            </TwitterShareButton>
                                                         </li>
                                                     </ul>
                                                 </div>

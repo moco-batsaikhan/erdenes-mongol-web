@@ -1,3 +1,7 @@
+.justify-about{
+    text-align: justify;
+}
+
 .about-img-container {
     position: relative;
     overflow: hidden;

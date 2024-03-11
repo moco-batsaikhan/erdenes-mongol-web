@@ -24,6 +24,7 @@
     "jquery": "^3.7.1",
     "negotiator": "^0.6.3",
     "next": "14.0.4",
+    "next-share": "^0.27.0",
     "react": "^18",
     "react-countup": "^6.5.0",
     "react-dom": "^18",

@@ -5,6 +5,12 @@ import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 import axios from 'axios'
 import { format } from "date-fns";
 import Loader from '@/app/components/Loader/Loader';
+import {
+    FacebookShareButton,
+    FacebookIcon,
+    TwitterIcon,
+    TwitterShareButton
+  } from 'next-share'
 
 interface AdDetailBodyProps {
     lang: Locale;
@@ -63,10 +69,22 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                 <div className="col-md-6">
                                                     <ul className="sermon-tool-list text-right">
                                                         <li>
-                                                            <a href="#" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>
+                                                            <FacebookShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            hashtag={'#erdenesmongol'}
+                                                            className="sermon-audio-link"
+                                                            >
+                                                            <FacebookIcon size={38} round />
+                                                            </FacebookShareButton>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sermon-pdf-link" title="PDF" download><i className="ti-twitter"></i></a>
+                                                        <TwitterShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            className="sermon-pdf-link"
+                                                            >
+                                                            <TwitterIcon size={38} round />
+                                                            </TwitterShareButton>
                                                         </li>
                                                     </ul>
                                                 </div>
