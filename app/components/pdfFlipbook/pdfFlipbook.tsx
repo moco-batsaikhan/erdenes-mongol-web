@@ -23,7 +23,7 @@ const options = {
 
 const resizeObserverOptions = {};
 
-const maxWidth = 800;
+const maxWidth = 650;
 const maxHeight = 1100;
 const minHeight = 550;
 
@@ -85,88 +85,61 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
   const goToNextPage = () =>
     setPageNumber(pageNumber + 1 >= numPages ? numPages : pageNumber + 1);
   return (
-    <div className="Example">
+    <div className="mb-2 mt-2">
       <div className="Example__container">
         <div className="Example__container__document" ref={setContainerRef}>
+
+          <nav className="d-flex justify-content-center">
+            <ul className="pagination " style={{}}>
+              <li className="page-item">
+                <button className="page-link" onClick={goToPrevPage}>
+                  <i className="ti-angle-left"></i>
+                </button>
+              </li>
+              <li className="page-item px-3 pt-2">
+                <p>
+                  Page {pageNumber} of {numPages}
+                </p>
+              </li>
+              <li className="page-item">
+                <button className="page-link" onClick={goToNextPage}>
+                  <i className="ti-angle-right"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
           <Document
             file={file}
             onLoadSuccess={onDocumentLoadSuccess}
             options={options}
           >
-            {containerWidth > 426 ? (
-              <HTMLFlipBook
-                width={
-                  containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth
-                }
-                style={{ padding: 0, margin: 0 }}
-                height={getHeight(containerWidth)}
-                maxHeight={maxHeight}
-                minHeight={minHeight}
-                maxWidth={maxWidth}
-                className={""}
-                startPage={0}
-                size={"fixed"}
-                minWidth={0}
-                drawShadow={true}
-                flippingTime={600}
-                usePortrait={containerWidth < 769}
-                startZIndex={0}
-                autoSize={true}
-                maxShadowOpacity={1}
-                showCover={false}
-                mobileScrollSupport={false}
-                clickEventForward={true}
-                useMouseEvents={true}
-                swipeDistance={5}
-                showPageCorners={true}
-                disableFlipByClick={true}
-              >
-                {Array.from(new Array(numPages), (el, index) => (
-                  <Page
-                    key={`page_${index + 1}`}
-                    pageNumber={index + 1}
-                    height={getHeight(containerWidth)}
-                    width={
-                      containerWidth
-                        ? Math.min(containerWidth, maxWidth)
-                        : maxWidth
-                    }
-                  />
-                ))}
-              </HTMLFlipBook>
-            ) : (
-              <Page
-                pageNumber={pageNumber}
-                height={getHeight(containerWidth)}
-                width={
-                  containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth
-                }
-              />
-            )}
+            <Page
+              pageNumber={pageNumber}
+              height={getHeight(containerWidth)}
+              width={
+                containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth
+              }
+            />
           </Document>
-          {containerWidth < 426 ? (
-            <nav className="d-flex justify-content-center">
-              <ul className="pagination " style={{}}>
-                <li className="page-item">
-                  <button className="page-link" onClick={goToPrevPage}>
-                    <i className="ti-angle-left"></i>
-                  </button>
-                </li>
-                <li className="page-item px-3 pt-2">
-                  <p>
-                    Page {pageNumber} of {numPages}
-                  </p>
-                </li>
-                <li className="page-item">
-                  <button className="page-link" onClick={goToNextPage}>
-                    <i className="ti-angle-right"></i>
-                  </button>
-                </li>
-              </ul>
-            </nav>
-          ) : (
-            ""
-          )}
+          <nav className="d-flex justify-content-center">
+            <ul className="pagination " style={{}}>
+              <li className="page-item">
+                <button className="page-link" onClick={goToPrevPage}>
+                  <i className="ti-angle-left"></i>
+                </button>
+              </li>
+              <li className="page-item px-3 pt-2">
+                <p>
+                  Page {pageNumber} of {numPages}
+                </p>
+              </li>
+              <li className="page-item">
+                <button className="page-link" onClick={goToNextPage}>
+                  <i className="ti-angle-right"></i>
+                </button>
+              </li>
+            </ul>
+          </nav>
         </div>
       </div>
     </div>
