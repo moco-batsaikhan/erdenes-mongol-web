@@ -51,7 +51,7 @@ export default async function AboutEmployee(props:Props) {
                             data.map(
                               (item: any, index: Key | null | number|undefined) => (
                                 <tr key={index}>
-                                  <th scope="row">{parseInt(index+"")+1}</th>
+                                  <th scope="row">{item.priority}</th>
                                   <td>{item.department}</td>
                                   <td>{item.division}</td>
                                   <td>{item.name}</td>
