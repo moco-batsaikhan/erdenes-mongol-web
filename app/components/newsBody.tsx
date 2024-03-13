@@ -1,6 +1,7 @@
 'use client'
 import { Locale } from '@/i18n.config'
 import { Key, useEffect, useState } from "react";
+import Head from 'next/head';
 import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 import GraphRenderer from '@/app/components/graph-render/graphRender';
 import axios from 'axios'
@@ -8,6 +9,7 @@ import { format } from "date-fns";
 import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
 import ImageSliderComponent from '@/app/components/imageSliderComponent/imageSliderComponent';
 import Loader from '@/app/components/Loader/Loader';
+
 import {
     FacebookShareButton,
     FacebookIcon,
@@ -51,9 +53,18 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
 
     return (
         <>
+            <Head>
+            <title>My page title</title>
+                <meta property="og:url" content={`https://web.erdenesmongol.mn/mn/news/${item.id}`} />
+                <meta property="og:title" content={item.title} />
+                <meta property="og:description" content="Description of the shared link" />
+                <meta property="og:image" content={item.bodyImageUrl} />
+                <meta property="og:image:secure_url" content={item.bodyImageUrl} />
+                <meta property="og:image:alt" content="erdenes news image" />
+            </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
-                    <TitleBanner lang={lang} title={item.title}  page={page}/>
+                    <TitleBanner lang={lang} title={item.title}  page={page} baseURL={baseURL}/>
                 </div>
             </div>
             <div className="content-wrapper pad-none">
@@ -86,8 +97,8 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                         <li>
                                                             <FacebookShareButton
                                                             url={`https://web.erdenesmongol.mn/mn/news/${item.id}`}
-                                                            quote={'next-share is a social share buttons for your next React apps.'}
-                                                            hashtag={'#erdenesmongol'}
+                                                            quote={item.title}
+                                                            // hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >
                                                             <FacebookIcon size={38} round />
@@ -96,6 +107,7 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                         <li>
                                                         <TwitterShareButton
                                                             url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            title={item.title}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />

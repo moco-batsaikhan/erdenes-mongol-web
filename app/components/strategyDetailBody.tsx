@@ -45,7 +45,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
 
     return (
         <>
-            <TitleBanner title={item.title} lang={lang} page={page}/>
+            <TitleBanner title={item.title} lang={lang} page={page} baseURL={baseURL}/>
 
             <div className="content-wrapper pad-none">
                 <div className="content-inner">

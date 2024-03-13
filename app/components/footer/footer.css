@@ -179,6 +179,14 @@ footer .social-icons a.social-youtube {
     display: table-cell;
 }
 
+.social-youtube:hover{
+    color: #fff;
+}
+
+.social-fb:hover{
+    color: #fff;
+}
+
 .footer-list-posts .side-item-text a {
     margin-bottom: 5px;
     display: block;

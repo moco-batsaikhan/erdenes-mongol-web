@@ -20,7 +20,7 @@ export default async function ContactUs({
     <>
     <div className="page-wrapper">
         <div className="page-wrapper-inner">
-            <TitleBanner title={page.contact.title} lang={lang} page={page}/>
+            <TitleBanner title={page.contact.title} lang={lang} page={page} baseURL={process.env.BACKEND_URL}/>
 
             <div className="content-wrapper pad-none">
                 <div className="content-inner">

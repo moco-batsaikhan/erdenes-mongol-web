@@ -2,12 +2,7 @@
 import { Locale } from '@/i18n.config'
 import { getDictionary } from '@/lib/dictionary'
 import React, { Key } from 'react';
-import TitleBanner from '@/app/components/page-title-banner/titleBanner'
-import NewsBox from '@/app/components/news-box/newsBox'
-import axios from 'axios';
-import Loader from '@/app/components/Loader/Loader';
 import "./style.css"
-import Pagination from '@/app/components/pagination/pagination';
 import NewsSectionBody from '@/app/components/newsSectionBody';
 
 

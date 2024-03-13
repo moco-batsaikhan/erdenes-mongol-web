@@ -19,7 +19,7 @@ export default async function Structure(props: Props) {
   return (
     <div className="page-wrapper">
       <div className="page-wrapper-inner">
-        <TitleBanner lang={lang} title={page['about-structure'].title} page={page}/>
+        <TitleBanner lang={lang} title={page['about-structure'].title} page={page} baseURL={process.env.BACKEND_URL}/>
         <div className="content-wrapper pad-none">
           <div className="content-inner">
             <section id="section-sermon" className="sermon-section">

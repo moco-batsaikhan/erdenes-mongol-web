@@ -30,8 +30,7 @@ const AdBody: React.FC<AdBodyProps> = ({ lang, baseURL, page, currentPage, butto
             );
             setPageSize( Math.ceil(response.data.count / response.data.pagesize))
 
-            setData(response.data.data);
-            
+            setData(response.data);
         };
 
         fetchData();
@@ -50,9 +49,10 @@ const AdBody: React.FC<AdBodyProps> = ({ lang, baseURL, page, currentPage, butto
         )
     }
 
+
     return (
         <>
-        <TitleBanner lang={lang} title={page['job-ads'].title} page={page}/>
+        <TitleBanner lang={lang} title={page['job-ads'].title} page={page} baseURL={baseURL}/>
 
         <div className="content-wrapper pad-none">
             <div className="content-inner">
@@ -65,9 +65,9 @@ const AdBody: React.FC<AdBodyProps> = ({ lang, baseURL, page, currentPage, butto
                                         <div className="">
                                             <div className="">
                                                 <div className="">
-                                                    {data && data.length > 0 ? (
+                                                    {data.data && data.data.length > 0 ? (
                                                         <div className='row'>
-                                                            {data.map(
+                                                            {data.data.map(
                                                                 (item: any, index: Key | null | undefined) => (
                                                                     <div key={index} className='col-md-6'>
                                                                         <div className=" mx-2  media sermon-inner margin-bottom-40 pad-tb-none relative" key={index}>
@@ -105,7 +105,7 @@ const AdBody: React.FC<AdBodyProps> = ({ lang, baseURL, page, currentPage, butto
                                                             )}
                                                         </div>
                                                     ) :
-                                                        <Loader />
+                                                        <div className='row text-center'> <h3 className=''>Ажлын байрны зар олдсонгүй</h3></div>
                                                     }
                                                 </div>
                                             <Pagination currentPage={currentPage} totalPages={pageSize} buttons={buttons} />

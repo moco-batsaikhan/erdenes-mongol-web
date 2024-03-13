@@ -5,6 +5,12 @@ import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 import axios from 'axios'
 import Loader from '@/app/components/Loader/Loader';
 import { format } from "date-fns";
+import {
+    FacebookShareButton,
+    FacebookIcon,
+    TwitterIcon,
+    TwitterShareButton
+  } from 'next-share'
 
 interface ProjectBodyProps {
     lang: Locale;
@@ -22,7 +28,7 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
             const response = await axios.get(
                 `${baseURL}/api/map-data/${projectId}?lang=${lang}`
             );
-            setItem(response.data.data);
+            setItem(response.data);
         };
 
         fetchData();
@@ -41,11 +47,23 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
         )
     }
 
+    if (!item.data) {
+        return (
+            <div className="page-wrapper">
+                <div className="row">
+                    <div className="col-md-12">
+                        <h2>Төсөл хөтөлбөр олдсонгүй</h2>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
-                    <TitleBanner lang={lang} title={item.name} page={page}/>
+                    <TitleBanner lang={lang} title={item.data.name} page={page} baseURL={baseURL}/>
                 </div>
             </div>
             <div className="content-wrapper pad-none">
@@ -57,8 +75,8 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                                     <div className="col-md-12">
                                         <div className="zoom-gallery">
                                             <div className="sermons-thumb relative">
-                                                <a className="popup-img" target='_blank' href={item.imageUrl} title="Single Sermon">
-                                                    <img src={item.imageUrl} className="img-fluid single-sermon-img b-radius-10" width="100%" height="" alt="sermons-img" />
+                                                <a className="popup-img" target='_blank' href={item.data.imageUrl} title="Single Sermon">
+                                                    <img src={item.data.imageUrl} className="img-fluid single-sermon-img b-radius-10" width="100%" height="" alt="sermons-img" />
                                                 </a>
                                             </div>
                                         </div>
@@ -70,23 +88,36 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                                             <div className="row">
                                                 <div className="col-md-6 newsDate">
                                                     <i className="ti-time me-2"></i>
-                                                    {format(item.createdAt, "yyyy-MM-dd")}
+                                                    {format(item.data.createdAt, "yyyy-MM-dd")}
                                                 </div>
                                                 <div className="col-md-6">
                                                     <ul className="sermon-tool-list text-right">
-                                                        <li>
-                                                            <a href="#" className="sermon-audio-link" title="Audio" download><i className="ti-facebook"></i></a>
+                                                    <li>
+                                                            <FacebookShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/news/${item.data.id}`}
+                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            hashtag={'#erdenesmongol'}
+                                                            className="sermon-audio-link"
+                                                            >
+                                                            <FacebookIcon size={38} round />
+                                                            </FacebookShareButton>
                                                         </li>
                                                         <li>
-                                                            <a href="#" className="sermon-pdf-link" title="PDF" download><i className="ti-twitter"></i></a>
+                                                        <TwitterShareButton
+                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.data.id}`}
+                                                            className="sermon-pdf-link"
+                                                            >
+                                                            <TwitterIcon size={38} round />
+                                                            </TwitterShareButton>
                                                         </li>
+                                                        
                                                     </ul>
                                                 </div>
                                             </div>
                                         </div>
                                         <div className='col-md-12'>
                                             <div className='contentContainer' >
-                                                <div dangerouslySetInnerHTML={{ __html: item.body }} />
+                                                <div dangerouslySetInnerHTML={{ __html: item.data.body }} />
                                             </div>
                                         </div>
                                     </div>

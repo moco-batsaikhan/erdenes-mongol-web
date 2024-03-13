@@ -1,18 +1,35 @@
+"use client";
 import axios from "axios";
 import Link from "next/link";
 import { Locale } from "@/i18n.config";
-import { getDictionary } from "../../../lib/dictionary";
+import { useEffect, useState } from "react";
 
 
 export default function TitleBanner({
   title,
   lang,
-  page
+  page,
+  baseURL
 }: {
   title: string;
   lang: Locale;
   page: any;
+  baseURL: string | undefined
 }) {
+
+  const [data, setData] = useState<any | null>(null);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const response = await axios.get(
+        `${baseURL}/api/web-config`
+      );
+      setData(response.data.data);
+    };
+
+    fetchData();
+  }, []);
+
 
   function capitalizeFirstWord(input: string): string {
     if (!input) return ''; // Return empty string if input is empty
@@ -25,15 +42,15 @@ export default function TitleBanner({
   return (
     <>
       <div className="page-title-wrap typo-white">
-        <div className="page-title-wrap-inner ">
+        <div className="page-title-wrap-inner " style={data?.coverImage ? {backgroundImage: `url(${data?.coverImage})`} : {}}>
           <div className="container">
             <div className="row text-center">
               <div className="col-md-12">
                 <div className="page-title-inner">
-                  <div id="breadcrumb" className="breadcrumb text-uppercase">
+                  {/* <div id="breadcrumb" className="breadcrumb text-uppercase">
                     <Link href={`/${lang}`}>{page.home.navigation.home}</Link>
                     <span>{title}</span>
-                  </div>
+                  </div> */}
                   <h1 className="page-title mb-0">{capitalizeFirstWord(title)}</h1>
                 </div>
               </div>

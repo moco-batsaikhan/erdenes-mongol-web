@@ -14,7 +14,8 @@
     "more": "MORE",
     "signUp": "Sign Up",
     "next":"next",
-    "last":"last"
+    "last":"last",
+    "before": "before"
   },
   "footer":{
     "title":"About Us",
@@ -78,7 +79,7 @@
         "description": "\"The Law on State Savings and the Implementation of Related Legislation and Risk Management System\" approved by the Chairman of the Board of Erdenes Mongolia LLC.",
         "contact": {
           "title": "Contact Human Resources",
-          "address": "Mongolia, Ulaanbaatar City 14240 Sukhbaatar District 1st District, Genghis Avenue-15, Monnis Tower, 15th Floor",
+          "address": "Erdenes Mongolia LLC building, 1st district, Chingeltei district, Ulaanbaatar city 15160",
           "phone": "+976 75553399",
           "email": "info@erdenesmongol.mn"
         }
@@ -270,7 +271,8 @@
     },
     "about-team": {
       "title": "Executive Management",
-      "description": "This is the about page"
+      "description": "This is the about page",
+      "experience": "Work experience"
     },
     "about-structure": {
       "title": "Company structure"

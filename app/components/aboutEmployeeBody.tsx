@@ -45,6 +45,13 @@ const EmployeeBody: React.FC<EmployeeBodyProps> = ({ lang, baseURL, page, curren
         )
     }
 
+    console.log('page', pageSize)
+    console.log('page 2', currentPage)
+
+
+
+    const startIndex = (currentPage - 1) * 30;
+
     return (
         <>
         <section id="team-section" className="team-section pad-top-120 pad-bottom-70">
@@ -69,11 +76,13 @@ const EmployeeBody: React.FC<EmployeeBodyProps> = ({ lang, baseURL, page, curren
                         data.map(
                             (item: any, index: Key | null | number|undefined) => (
                             <tr key={index}>
-                                <th scope="row">{parseInt(index+"")+1}</th>
+                                <th scope="row">{startIndex + parseInt(index+'') + 1}</th>
                                 <td>{item.department}</td>
                                 <td>{item.division}</td>
-                                <td>{item.name}</td>
-                                <td>{item.email}</td>
+                                <td>{item.name} </td>
+                                <td> <a href={`mailto:${item.email}`}  >
+                                {item.email}
+                                </a></td>
                                 <td>{item.phone}</td>
                             </tr>
                             ))

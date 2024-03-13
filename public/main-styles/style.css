@@ -1345,6 +1345,7 @@ blockquote.blockquote-2 {
 .page-title-wrap-inner {
     background-image: url('../../public/img/cover.png');
     background-size: cover;
+    background-position: center center;
     padding: 64px 0 96px;
 }
 .page-title-wrap-inner .container >* {
@@ -1352,7 +1353,6 @@ blockquote.blockquote-2 {
     z-index: 1;
 }
 h1.page-title {
-    text-transform: capitalize;
     color: #fff;
     margin: 30px 0;
     font-weight: 700;
@@ -4385,6 +4385,7 @@ span.feature-count {
 }
 .contact-box-text{
     color: #000;
+    min-height: 60px;
 }
 /* Contact Info */
 .contact-widget-info.c-page {

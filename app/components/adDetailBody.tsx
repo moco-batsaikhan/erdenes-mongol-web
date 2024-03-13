@@ -50,7 +50,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
         <>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
-                    <TitleBanner lang={lang} title={item.title} page={page}/>
+                    <TitleBanner lang={lang} title={item.title} page={page} baseURL={baseURL}/>
                 </div>
             </div>
             <div className="content-wrapper pad-none">
