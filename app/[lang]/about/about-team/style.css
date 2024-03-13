@@ -48,6 +48,10 @@
     display: none;  
     }
 
+  .team-exp-text>ul{
+    list-style: inside;
+  }
+
 .team-image{
     object-fit: 50% 50%;
     height: 300px;

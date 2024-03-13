@@ -8260,4 +8260,8 @@ rs-slide .wpcf7 input[type=submit] {
     -webkit-transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
    transition: max-height 1s ease-in-out, padding-top 1s ease-in-out, padding-bottom 1s ease-in-out, border-top-width 1s ease-in-out, border-top-width 1s ease-in-out;
   }
+
+  .htmlRender>ul{
+    list-style: inside;
+  }
   

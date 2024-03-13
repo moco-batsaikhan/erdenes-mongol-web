@@ -117,7 +117,7 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                                         </div>
                                         <div className='col-md-12'>
                                             <div className='contentContainer' >
-                                                <div dangerouslySetInnerHTML={{ __html: item.data.body }} />
+                                                <div className='htmlRender' dangerouslySetInnerHTML={{ __html: item.data.body }} />
                                             </div>
                                         </div>
                                     </div>
