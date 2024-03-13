@@ -116,11 +116,11 @@ const News = ({
                             </Link>
                           </h4>
                         </div>
-                        <div className="post-desc mt-2">
+                        {/* <div className="post-desc mt-2">
                             <div className="blog-designation">
                                 <p className="mb-0">{item.headLine}</p>
                             </div>
-                        </div>
+                        </div> */}
                       </div>
                     </div>
                   </div>
