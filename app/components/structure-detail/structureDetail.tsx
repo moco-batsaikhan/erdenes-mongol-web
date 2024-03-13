@@ -48,7 +48,7 @@ const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) => {
             </div>
           </div>
           <div className="col-md-12">
-            <div dangerouslySetInnerHTML={{ __html: detail.body }} />
+            <div className='htmlRender' dangerouslySetInnerHTML={{ __html: detail.body }} />
           </div>
         </div>
       ) : (

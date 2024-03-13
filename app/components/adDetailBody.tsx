@@ -92,7 +92,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                         </div>
                                         <div className='col-md-12'>
                                             <div className='contentContainer' >
-                                                <div dangerouslySetInnerHTML={{ __html: item.body }} />
+                                                <div className='htmlRender' dangerouslySetInnerHTML={{ __html: item.body }} />
                                                 
                                             </div>
                                         </div>
