@@ -29,7 +29,7 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
             );
             setPageSize( Math.ceil(response.data.count / response.data.pagesize))
 
-            setData(response.data.data);
+            setData(response.data);
             
         };
 
@@ -49,9 +49,21 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
         )
     }
 
+    if (!data.data) {
+        return (
+            <div className="page-wrapper">
+                <div className="row">
+                    <div className="col-md-12">
+                        <h3>Мэдээ олдсонгүй</h3>
+                    </div>
+                </div>
+            </div>
+        )
+    }
+
     return (
         <>
-            <TitleBanner lang={lang} title={title} page={page}/>
+            <TitleBanner lang={lang} title={title} page={page} baseURL={baseURL}/>
             <div className="content-inner">
                 <div className="content-wrapper pad-none">
                 <div className="content-inner">
@@ -60,7 +72,7 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
                         <div className="blog-main-wrap blog-grid masonry-grid-default">
                         <div className="">
                             <div className="row">
-                            {data.map((item: any, index: Key | null | undefined) => (
+                            {data.data.map((item: any, index: Key | null | undefined) => (
                                 <div className="col-md-4" key={index}>
                                 <div className="isotope-grid zoom-gallery" data-gutter="30">
                                     <NewsBox item={{

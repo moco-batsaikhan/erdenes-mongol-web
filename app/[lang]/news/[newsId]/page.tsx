@@ -4,6 +4,7 @@ import './style.css'
 import React from 'react';
 import NewsBody from '@/app/components/newsBody';
 
+
 export default async function SectionNews({
     params: { lang, newsId }
 }: {

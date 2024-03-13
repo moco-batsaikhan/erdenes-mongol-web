@@ -27,7 +27,7 @@ const NewsBox: React.FC<NewsBoxProps> = ({ item, lang, buttons }) => {
                     <div className="blog-thumb relative">
 
                         <img
-                            className="img-fluid" width="1170" height="694" alt="blog-img"
+                            className="img-fluid squared"  alt="blog-img"
                             src={item.image}
                         />
                         <div className="top-meta">
@@ -42,7 +42,6 @@ const NewsBox: React.FC<NewsBoxProps> = ({ item, lang, buttons }) => {
                             <h5 className="margin-bottom-10">{item.mnTitle}</h5>
                         </div>
                         <div className="post-desc mt-2">
-
                             <div className="blog-designation">
                                 <p className="mb-0">{item.mnHeadline}</p>
                             </div>

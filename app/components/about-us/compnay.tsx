@@ -40,7 +40,7 @@ export default function ABoutCompany({
 
     return  (
     <>
-        <TitleBanner lang={lang}  title={page.about.title} page={page}/>
+        <TitleBanner lang={lang}  title={page.about.title} page={page} baseURL={baseURL}/>
 
         {data ? (
         <div className="content-inner">

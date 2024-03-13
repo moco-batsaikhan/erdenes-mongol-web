@@ -57,4 +57,9 @@ color: #051C2C;
         margin-bottom: 50px;
         display: block;
     }
+
+    .button-group>button {
+        font-size: 12px;
+        line-height: 18px;
+    }
   }

@@ -18,6 +18,12 @@ interface MapItem {
 }
 
 
+interface MapTypeItem {
+  id: number;
+  name: string;
+  active: boolean;
+}
+
 const Projects = ({
   page,
   baseURL,
@@ -28,6 +34,7 @@ const Projects = ({
   lang: Locale
 }) => {
   const [filter, setFilter] = useState<string>("ALL");
+  const [typeList, setTypeList] = useState<MapTypeItem[] | null>(null);
   const [data, setData] = useState<MapItem[] | null>(null);
   const [isMobile, setIsMobile] = useState<boolean>(false);
   const [activeButton, setActiveButton] = useState<string>("ALL");
@@ -39,8 +46,12 @@ const Projects = ({
         const response = await axios.get(
           `${baseURL}/api/map-data/all/${filter}?lang=${lang}`
         );
-        if (response.data && response.data.data) {
+        const res = await axios.get(
+          `${baseURL}/api/map-data/type/list?lang=${lang}`
+        );
+        if (res.data && res.data.data ) {
           setData(response.data.data);
+          setTypeList(res.data.data)
         } else {
           console.error("API response data is null");
         }
@@ -51,6 +62,8 @@ const Projects = ({
 
     fetchData();
   }, [filter, baseURL]);
+
+  
 
   useEffect(() => {
     const handleResize = () => {
@@ -88,10 +101,11 @@ const Projects = ({
                 </div>
               </div>
               <div className="button-group">
-                <button className={activeButton === "IRON" ? "activeButton" : ""} onClick={() => handleFilterClick("IRON")}>{page.home.projects.filterIron}</button>
-                <button className={activeButton === "ORE" ? "activeButton" : ""} onClick={() => handleFilterClick("ORE")}>{page.home.projects.filterOre}</button>
-                <button className={activeButton === "STEEL" ? "activeButton" : ""} onClick={() => handleFilterClick("STEEL")}>{page.home.projects.filterSteel}</button>
+                {typeList?.map((listData: any, index: number)=> (
+                  <button key={index} className={activeButton === `${listData.id}` ? "activeButton" : ""} onClick={() => handleFilterClick(`${listData.id}`)}>{listData.name}</button>
+                ))}
                 <button className={activeButton === "ALL" ? "activeButton" : ""} onClick={() => handleFilterClick("ALL")}>{page.home.projects.filterAll}</button>
+
               </div>
             </div>
 

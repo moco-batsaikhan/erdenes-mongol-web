@@ -14,7 +14,8 @@
     "more": "更",
     "signUp": "报名",
     "next":"下一个",
-    "last":"最后的"
+    "last":"最后的",
+    "before": "前"
   },
   "footer": {
     "title": "关于我们",
@@ -80,7 +81,7 @@
         "description": "《国家储蓄法及相关立法和风险管理制度的实施》经额尔登内斯蒙古有限责任公司董事会主席批准。",
         "contact": {
           "title": "联系人力资源",
-          "address": "蒙古国, 乌兰巴托市 14240 苏赫巴托尔区第一区, 成吉思汗大道 15 号, 莫尼斯大厦 15 楼",
+          "address": "额尔登内斯蒙古有限责任公司大楼，乌兰巴托市钦格尔泰区第一区，邮编：15160",
           "phone": "+976 75553399",
           "email": "info@erdenesmongol.mn"
         }
@@ -272,7 +273,8 @@
     },
     "about-team": {
       "title": "执行管理",
-      "description": "这是关于页面"
+      "description": "这是关于页面",
+      "experience": "工作经验"
     },
     "about-structure": {
       "title": "关于结构"

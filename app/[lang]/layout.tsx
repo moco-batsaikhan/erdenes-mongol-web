@@ -1,5 +1,6 @@
 import "@/public/main-styles/globals.css";
 import "bootstrap/dist/css/bootstrap.css";
+import Head from "next/head";
 import type { Metadata } from "next";
 import axios from "axios";
 import { Locale, i18n } from "@/i18n.config";
@@ -41,6 +42,10 @@ export default async function RootLayout({
   const { footer, buttons } = await getDictionary(params.lang);
   return (
     <html lang={params.lang}>
+      <Head>
+        <title>Layouts Example</title>
+        <meta property="og:description" content="Description of the shared link" />
+      </Head>
       <body className={roboto.className}>
         <Header lang={params.lang} baseURL={baseURl}/>
         <main>{children}</main>

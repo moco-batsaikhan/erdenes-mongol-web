@@ -44,10 +44,10 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
     return (
         <>
             <section id="contact-section" className="contact-section pad-bottom-none">
-                <div className="container">
-                    <div className="row margin-bottom-30">
-                        <div className="col-lg-4 mb-lg-0 mb-4">
-                            <div className="contact-box b-radius-24">
+                <div className="container t">
+                    <div className="row margin-bottom-30 table-contact">
+                        <div className="col-lg-4 mb-lg-0 mb-4 ">
+                            <div className=" b-radius-24 contact-box">
                                 <div className="f-box c-page text-center typo-white">
                                     <div className="feature-icon margin-bottom-10">
                                         <i className="ti-location-pin"></i>
@@ -61,8 +61,8 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
                                 </div>
                             </div>
                         </div>
-                        <div className="col-lg-4 mb-lg-0 mb-4">
-                            <div className="contact-box b-radius-24">
+                        <div className="col-lg-4 mb-lg-0 mb-4  ">
+                            <div className="b-radius-24 contact-box">
                                 <div className="f-box c-page text-center typo-white">
                                     <div className="feature-icon margin-bottom-10">
                                         <i className="ti-headphone-alt"></i>
@@ -71,13 +71,13 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
                                         <div className="feature-title">
                                             <h5 className="mb-2">{page.contact.phone}</h5>
                                         </div>
-                                        <a href="tel:(+55)654-545-5418">{data.phone}</a>
+                                        <p className="contact-box-text mb-0">{data.phone}</p>
                                     </div>											
                                 </div>
                             </div>
                         </div>
-                        <div className="col-lg-4">
-                            <div className="contact-box b-radius-24" >
+                        <div className="col-lg-4 ">
+                            <div className=" b-radius-24 contact-box" >
                                 <div className="f-box c-page text-center typo-white">
                                     <div className="feature-icon margin-bottom-10">
                                         <i className="ti-email"></i>
@@ -86,7 +86,7 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
                                         <div className="feature-title">
                                             <h5 className="mb-2">{page.contact.email}</h5>
                                         </div>
-                                        <a href="mailto:info@example.com">{data.email}</a>
+                                        <a href="mailto:info@example.com" ><p className="contact-box-text mb-0">{data.email}</p></a>
                                         
                                     </div>											
                                 </div>

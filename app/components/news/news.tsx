@@ -87,8 +87,6 @@ const News = ({
                     <div className="blog-inner">
                       <div className="blog-thumb relative">
                         <img
-                          width={360}
-                          height={240}
                           src={item.imageUrl}
                           className="img-fluid squared"
                           alt=""
@@ -117,6 +115,11 @@ const News = ({
                               {item.title}
                             </Link>
                           </h4>
+                        </div>
+                        <div className="post-desc mt-2">
+                            <div className="blog-designation">
+                                <p className="mb-0">{item.headLine}</p>
+                            </div>
                         </div>
                       </div>
                     </div>
