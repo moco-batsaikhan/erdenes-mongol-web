@@ -37,6 +37,7 @@ export async function generateStaticParams() {
 }
 
 const baseURl = process.env.BACKEND_URL;
+const gaId = process.env.GAID;
 
 export default async function RootLayout({
   children,
@@ -65,7 +66,7 @@ export default async function RootLayout({
           buttons={buttons}
         />
       </body>
-      <GoogleAnalytics gaId={process.env.GAID ? process.env.GAID : ""} />
+      <GoogleAnalytics gaId={gaId as string} />
     </html>
   );
 }
