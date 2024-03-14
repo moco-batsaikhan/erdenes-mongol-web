@@ -107,7 +107,6 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                             <FacebookShareButton
                                                             url={`https://web.erdenesmongol.mn/mn/news/${item.id}`}
                                                             quote={item.title}
-                                                            title='asjdkajs'
                                                             hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >

@@ -34,6 +34,8 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
         fetchData();
     }, [lang, baseURL, projectId]);
 
+    console.log()
+
 
     if (!item) {
         return (
@@ -94,8 +96,8 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                                                     <ul className="sermon-tool-list text-right">
                                                     <li>
                                                             <FacebookShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/news/${item.data.id}`}
-                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            url={`https://web.erdenesmongol.mn/mn/projects/${item.id}`}
+                                                            quote={item.title}
                                                             hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >
@@ -104,7 +106,8 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                                                         </li>
                                                         <li>
                                                         <TwitterShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.data.id}`}
+                                                            url={`https://erdenesmongol.mn/mn/projects/${item.id}`}
+                                                            title={item.title}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />
