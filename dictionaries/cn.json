@@ -4,11 +4,13 @@
   },
   "banner": {
     "title": "趋势新闻",
-    "oldNews": "旧闻",
+    "oldNews": "完成的",
     "minutsNews": "xxx 几分钟前",
     "hoursNews": "xxx 几小时前",
     "daysNews": "xxx 几天前",
-    "weekNews": "xxx 几周前"
+    "weekNews": "xxx 几周前",
+    "coming":"即将推出"
+
   },
   "buttons": {
     "more": "更",
@@ -288,14 +290,17 @@
     "job-ads": {
       "title": "发展历程"
     },
-"strategy": {
+    "not-found": {
+      "title": "没有找到相关信息"
+    },
+    "strategy": {
     "title": "战略",
     "purpose": "关于我们",
-      "vision": "关于我们",
-      "mission": "关于我们",
-      "slogan": "关于我们",
-      "value": "关于我们",
-            "strategy-purpose": "关于我们",
+    "vision": "关于我们",
+    "mission": "关于我们",
+    "slogan": "关于我们",
+    "value": "关于我们",
+    "strategy-purpose": "关于我们",
     "target": "关于我们",
     "result": "关于我们"
 }

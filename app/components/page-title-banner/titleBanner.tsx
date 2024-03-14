@@ -30,15 +30,6 @@ export default function TitleBanner({
     fetchData();
   }, []);
 
-
-  function capitalizeFirstWord(input: string): string {
-    if (!input) return ''; // Return empty string if input is empty
-    const words = input.split(' '); // Split the input into words
-    const firstWord = words[0]; // Get the first word
-    const capitalizedFirstWord = firstWord.charAt(0).toUpperCase() + firstWord.slice(1).toLowerCase(); // Capitalize first letter of first word and lowercase the rest
-    const restOfSentence = words.slice(1).map(word => word.toLowerCase()).join(' '); 
-    return capitalizedFirstWord + ' ' + restOfSentence; 
-  }
   return (
     <>
       <div className="page-title-wrap typo-white">
@@ -51,7 +42,7 @@ export default function TitleBanner({
                     <Link href={`/${lang}`}>{page.home.navigation.home}</Link>
                     <span>{title}</span>
                   </div> */}
-                  <h1 className="page-title mb-0">{capitalizeFirstWord(title)}</h1>
+                  <h1 className="page-title mb-0">{title}</h1>
                 </div>
               </div>
             </div>

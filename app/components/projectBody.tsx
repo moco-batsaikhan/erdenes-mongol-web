@@ -52,7 +52,7 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
             <div className="page-wrapper">
                 <div className="row">
                     <div className="col-md-12">
-                        <h2>Төсөл хөтөлбөр олдсонгүй</h2>
+                        <h2>{page['not-found'].title}</h2>
                     </div>
                 </div>
             </div>

@@ -62,6 +62,7 @@ export default function Header({
   const pathname = usePathname();
 
 
+
   return (
     <div>
       <header >
@@ -140,7 +141,7 @@ export default function Header({
                           }
                             href={
                               item.clickType == "LINK"
-                                ? `/${lang}${item.link}`
+                                ? item.link.includes("https") ? `${item.link}` : `/${lang}${item.link}`
                                 : item.clickType == "THUMBNAIL" &&
                                   item.newsTypeId !== undefined
                                 ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${encodeURIComponent(item.name)}`
