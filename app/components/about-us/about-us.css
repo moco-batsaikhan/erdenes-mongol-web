@@ -16,7 +16,7 @@
 
 .box-size{
     height: 110px;
-    overflow: scroll;
+    overflow-y: scroll;
     -ms-overflow-style: none;
     scrollbar-width: none;
     padding: 0;

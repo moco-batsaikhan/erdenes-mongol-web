@@ -30,7 +30,7 @@ export default function SubMenu({
       <a
         href={
           item.clickType == "LINK"
-            ? `/${lang}${item.link}`
+            ? item.link.includes("https") ? `${item.link}` : `/${lang}${item.link}`
             : item.clickType == "THUMBNAIL"
               ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${encodeURIComponent(item.name)}`
               : item.clickType == "REDIRECT"

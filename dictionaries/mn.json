@@ -4,11 +4,13 @@
     },
     "banner":{
         "title": "ОНЦЛОХ МЭДЭЭ",
-        "oldNews":"хуучин мэдээ",
+        "oldNews":"дууссан",
         "minutsNews":"xxx минутын өмнө",
         "hoursNews":"xxx цагын өмнө",
         "daysNews":"xxx өдрийн өмнө",
-        "weekNews":"xxx долоо хоног"
+        "weekNews":"xxx долоо хоног",
+        "coming":"тун удахгүй"
+
     },
     "buttons": {
         "more": "ДЭЛГЭРЭНГҮЙ",
@@ -282,6 +284,9 @@
         },
         "about-employees": {
             "title": "Албан хаагчид"
+        },
+        "not-found": {
+            "titie": "Холбоотой мэдээлэл олдсонгүй"
         },
         "job-ads": {
             "title": "Ажлын зар"

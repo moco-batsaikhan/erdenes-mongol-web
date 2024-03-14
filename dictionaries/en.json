@@ -4,11 +4,13 @@
   },
   "banner":{
       "title": "TREND NEWS",
-      "oldNews":"old news",
+      "oldNews":"finished",
       "minutsNews":"xxx minutes ago",
       "hoursNews":"xxx hours ago",
       "daysNews":"xxx days ago",
-      "weekNews":"xxx weeks ago"
+      "weekNews":"xxx weeks ago",
+      "coming":"coming soon"
+
   },
   "buttons": {
     "more": "MORE",
@@ -285,6 +287,9 @@
 },
 "job-ads": {
   "title": "Job ads"
+},
+"not-found": {
+  "title": "No related information found"
 },
 "strategy": {
     "title": "Strategy",

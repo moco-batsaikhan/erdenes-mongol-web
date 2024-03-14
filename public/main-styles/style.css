@@ -1960,7 +1960,7 @@ li.dropdown:hover > ul.dropdown-menu {
 	padding: 10px 20px;
     font-size: 14px;
     line-height: 22px;
-    font-weight: 600;
+    font-weight: 300;
     border-bottom-width: 1px;
     border-bottom-color: rgba(245,245,245,1);
     border-bottom-style: solid;

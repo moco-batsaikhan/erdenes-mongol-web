@@ -54,7 +54,7 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
             <div className="page-wrapper">
                 <div className="row">
                     <div className="col-md-12">
-                        <h3>Мэдээ олдсонгүй</h3>
+                        <h3>{page['not-found'].title}</h3>
                     </div>
                 </div>
             </div>
@@ -66,32 +66,32 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
             <TitleBanner lang={lang} title={title} page={page} baseURL={baseURL}/>
             <div className="content-inner">
                 <div className="content-wrapper pad-none">
-                <div className="content-inner">
-                    <section id="blog-section" className="blog-section pad-bottom-70">
-                    <div className="container">
-                        <div className="blog-main-wrap blog-grid masonry-grid-default">
-                        <div className="">
-                            <div className="row">
-                            {data.data.map((item: any, index: Key | null | undefined) => (
-                                <div className="col-md-4" key={index}>
-                                <div className="isotope-grid zoom-gallery" data-gutter="30">
-                                    <NewsBox item={{
-                                    createdAt: `${item.createdDate}`,
-                                    mnTitle: `${item.title}`,
-                                    id: `${item.id}`,
-                                    mnHeadline: `${item.headLine}`,
-                                    image: `${item.imageUrl}`
-                                    }} lang={lang} buttons={buttons} />
+                    <div className="content-inner">
+                        <section id="blog-section" className="blog-section pad-bottom-70">
+                        <div className="container">
+                            <div className="blog-main-wrap blog-grid masonry-grid-default">
+                            <div className="">
+                                <div className="row">
+                                {data.data.map((item: any, index: Key | null | undefined) => (
+                                    <div className="col-md-4" key={index}>
+                                    <div className="isotope-grid zoom-gallery" data-gutter="30">
+                                        <NewsBox item={{
+                                        createdAt: `${item.createdDate}`,
+                                        mnTitle: `${item.title}`,
+                                        id: `${item.id}`,
+                                        mnHeadline: `${item.headLine}`,
+                                        image: `${item.imageUrl}`
+                                        }} lang={lang} buttons={buttons} />
+                                    </div>
+                                    </div>
+                                ))}
                                 </div>
-                                </div>
-                            ))}
                             </div>
+                            </div>
+                            <Pagination currentPage={currentPage} totalPages={pageSize} buttons={buttons} />
                         </div>
-                        </div>
-                        <Pagination currentPage={currentPage} totalPages={pageSize} buttons={buttons} />
+                        </section>
                     </div>
-                    </section>
-                </div>
                 </div>
             </div>
         </>

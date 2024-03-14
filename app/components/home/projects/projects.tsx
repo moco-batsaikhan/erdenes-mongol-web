@@ -20,6 +20,8 @@ import { enUS, mn, zhCN } from "date-fns/locale";
 const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
   ssr: false,
 });
+const nowDate = new Date();
+
 
 interface newsItem {
   id: number;
@@ -128,7 +130,7 @@ const HomeProjects = ({
                               fontSize: "12px",
                             }}
                           >
-                            {formatDateDistanceNow(item.createdDate, banner)}
+                            {(format(item.createdDate, "yyyy-MM-dd") <= format(nowDate, "yyyy-MM-dd")) ? banner.oldNews : banner.coming}
                           </div>
                         </div>
                       </div>
