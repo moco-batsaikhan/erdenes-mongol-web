@@ -10,7 +10,7 @@ const ContactForm = ({
 }: {
   baseURL: string | undefined;
   lang: Locale;
-  page:any
+  page: any;
 }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -36,6 +36,7 @@ const ContactForm = ({
         headers: {
           "Content-Type": "application/json",
         },
+        withCredentials: true,
         data: JSON.stringify({
           name: formData.name,
           email: formData.email,
