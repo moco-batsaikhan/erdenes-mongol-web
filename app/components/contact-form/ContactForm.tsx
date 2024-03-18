@@ -32,8 +32,7 @@ const ContactForm = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await axios.get(`${baseURL}/api/feedback`, {
-        method: "POST",
+      const response = await axios.post(`${baseURL}/api/feedback`, {
         headers: {
           "Content-Type": "application/json",
         },
