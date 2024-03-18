@@ -28,6 +28,7 @@ export default function SubMenu({
   return data?.map((item: any, index: Key | null | undefined) => (
     <li key={index} className="">
       <a
+       target={item.clickType == "LINK" && item.link.includes("https") ? "_blank" : ""}
         href={
           item.clickType == "LINK"
             ? item.link.includes("https") ? `${item.link}` : `/${lang}${item.link}`

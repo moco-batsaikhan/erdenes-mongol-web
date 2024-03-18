@@ -41,7 +41,6 @@ export default function Header({
   const [bannerData, setBanner] = useState<any>(null);
   const [mainData, setmainData] = useState<MainData | null>(null);
 
-
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
@@ -52,20 +51,17 @@ export default function Header({
 
       setBanner(bannerData.data.data);
 
-      const res = await axios.get(`${baseURL}/api/web-config`)
-      setmainData(res.data.data)
-
+      const res = await axios.get(`${baseURL}/api/web-config`);
+      setmainData(res.data.data);
     };
-  
+
     fetchData();
   }, [lang, baseURL, usePathname()]);
   const pathname = usePathname();
 
-
-
   return (
     <div>
-      <header >
+      <header>
         <div className="header-inner  header-1 header-absolute">
           <div
             className="topbar"
@@ -83,38 +79,40 @@ export default function Header({
               </ul>
             </div>
           </div>
-          <div className="sticky-outer" style={
-                  whitePaths.includes(pathname)
-                    ? mainData?.backgroundColor
-                    ? {backgroundColor: `${mainData?.backgroundColor}`}
-                    : { backgroundColor: "none" }
-                    : { backgroundColor: "none" }
-                }> 
+          <div
+            className="sticky-outer"
+            style={
+              whitePaths.includes(pathname)
+                ? mainData?.backgroundColor
+                  ? { backgroundColor: `${mainData?.backgroundColor}` }
+                  : { backgroundColor: "none" }
+                : { backgroundColor: "none" }
+            }
+          >
             <div className="sticky-head">
               <nav className="navbar nav-shadow">
-                <div className="basic-container clearfix" 
-                > 
+                <div className="basic-container clearfix">
                   <div className="navbar-inner">
                     <ul className="nav navbar-items pull-left">
                       <li className="list-item">
                         <a href={`/${lang}`} className="logo-general">
-                          {bannerData?.icon ? 
-                          <img
-                          src={bannerData.icon}
-                          className="img-fluid"
-                          width={220}
-                          height={70}
-                          alt="Logo"
-                        />
-                          : 
-                          <Image
-                            src={logo}
-                            className="img-fluid"
-                            width={200}
-                            height={50}
-                            alt="Logo"
-                          />
-                          }
+                          {bannerData?.icon ? (
+                            <img
+                              src={bannerData.icon}
+                              className="img-fluid"
+                              width={220}
+                              height={70}
+                              alt="Logo"
+                            />
+                          ) : (
+                            <Image
+                              src={logo}
+                              className="img-fluid"
+                              width={200}
+                              height={50}
+                              alt="Logo"
+                            />
+                          )}
                         </a>
                       </li>
                     </ul>
@@ -132,24 +130,28 @@ export default function Header({
                           style={{}}
                         >
                           <Link
-                          style={
-                            whitePaths.includes(pathname)
-                              ? mainData?.textColor
-                              ? {color: `${mainData?.textColor}`}
-                              : { color: "white" }
-                              : { color: "black" }
-                          }
+                            style={
+                              whitePaths.includes(pathname)
+                                ? mainData?.textColor
+                                  ? { color: `${mainData?.textColor}` }
+                                  : { color: "white" }
+                                : { color: "black" }
+                            }
+                            target={item.clickType == "LINK" && item.link.includes("https") ? "_blank" : ""}
                             href={
                               item.clickType == "LINK"
-                                ? item.link.includes("https") ? `${item.link}` : `/${lang}${item.link}`
+                                ? item.link.includes("https")
+                                  ? `${item.link}`
+                                  : `/${lang}${item.link}`
                                 : item.clickType == "THUMBNAIL" &&
                                   item.newsTypeId !== undefined
-                                ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${encodeURIComponent(item.name)}`
+                                ? `/${lang}/news/section-sidebar/${
+                                    item.newsTypeId
+                                  }?title=${encodeURIComponent(item.name)}`
                                 : item.clickType == "REDIRECT"
                                 ? `/${lang}/news/${item.newsId}`
                                 : ""
                             }
-                            
                           >
                             {item.name}
                           </Link>
@@ -219,18 +221,23 @@ export default function Header({
                       style={{}}
                     >
                       <Link
+                        target={item.clickType == "LINK" && item.link.includes("https") ? "_blank" : ""}
                         href={
                           item.clickType == "LINK"
-                            ? `/${lang}${item.link}`
+                            ? item.link.includes("https")
+                              ? `${item.link}`
+                              : `/${lang}${item.link}`
                             : item.clickType == "THUMBNAIL" &&
                               item.newsTypeId !== undefined
-                            ? `/${lang}/news/section-sidebar/${item.newsTypeId}?title=${encodeURIComponent(item.name)}`
+                            ? `/${lang}/news/section-sidebar/${
+                                item.newsTypeId
+                              }?title=${encodeURIComponent(item.name)}`
                             : item.clickType == "REDIRECT"
                             ? `/${lang}/news/${item.newsId}`
                             : ""
                         }
                         onClick={() => {
-                          if (item.clickType!="DROPDOWN") {
+                          if (item.clickType != "DROPDOWN") {
                             setShowBar((oldVal) => !oldVal);
                           }
                         }}
