@@ -17,7 +17,7 @@ const Accordion = ({ data }: { data: any }) => {
     {data.map((item: any, index: any) => (
         <div className="accordion-item" key={index}>
             <h2 className="accordion-header">
-                <button
+                <a
                     className={`accordion-button ${activePanel === `panelsStayOpen-collapse-${index}` ? '' : 'collapsed'}`}
                     type="button"
                     onClick={() => togglePanel(`panelsStayOpen-collapse-${index}`)}
@@ -25,11 +25,10 @@ const Accordion = ({ data }: { data: any }) => {
                     aria-controls={`panelsStayOpen-collapse-${index}`}
                 >
                     {item.name}
-                </button>
+                </a>
             </h2>
             <div
                 id={`panelsStayOpen-collapse-${index}`}
-                
                 className={`accordion-collapse  ${activePanel === `panelsStayOpen-collapse-${index}` ? 'show ' : 'collapse'}`}
             >
                 <div className="accordion-body">

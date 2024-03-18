@@ -15,8 +15,6 @@ interface TabsComponentProps {
 const TabsComponent: React.FC<TabsComponentProps> = ({ lang, indx, baseURL }) => {
   const [data, setData] = useState<any>(null);
   const [selectedDetail, setSelectedDetail] = useState<any>(null);
-  // const [selectedDetail, setSelectedDetail] = useState<any>(data[indx]);
-
 
     useEffect(() => {
         const fetchData = async () => {

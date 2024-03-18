@@ -30,12 +30,12 @@ const StructureDetail: React.FC<StructureDetailProps> = ({ detail }) => {
                         <span className="company-locate">{detail.address}</span>
                       </div>
                       <div className="contacts mt-3">
-                        {/* <div className="contact-wrap">
+                        <div className="contact-wrap">
                           <p className="m-0">Веб сайт:</p>
                           <a href={detail.web} target="_blank">
                             {detail.web.split("://")[1]}
                           </a>
-                        </div> */}
+                        </div>
                         <div className="contact-wrap">
                           <p className="m-0">Утас:</p>
                           <span>{detail.phone}</span>
