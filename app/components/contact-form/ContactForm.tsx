@@ -6,9 +6,11 @@ import axios from "axios";
 const ContactForm = ({
   baseURL,
   lang,
+  page,
 }: {
   baseURL: string | undefined;
   lang: Locale;
+  page:any
 }) => {
   const [formData, setFormData] = useState({
     name: "",
@@ -30,7 +32,7 @@ const ContactForm = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await axios.get(`${baseURL}/feedback/create`, {
+      const response = await axios.get(`${baseURL}/api/feedback`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -102,7 +104,7 @@ const ContactForm = ({
               </div>
             </div>
             <button type="submit" id="contact-submit" className="theme-btn">
-              Send Now
+              {page.contact.button}
             </button>
           </div>
         </div>

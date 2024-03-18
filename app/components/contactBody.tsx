@@ -100,7 +100,7 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
             <div className="row">
               <div className="col-lg-8 pe-0">
                 <div className="contact-form-4 bg-white">
-                  <ContactForm baseURL={baseURL} lang={lang} />
+                  <ContactForm baseURL={baseURL} lang={lang} page={page} />
                 </div>
               </div>
               <div className="col-lg-4 pad-none">
