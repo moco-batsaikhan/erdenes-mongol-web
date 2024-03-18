@@ -1,48 +1,57 @@
 "use client";
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from "react";
 import { Locale } from "@/i18n.config";
+import axios from "axios";
 
-
-const ContactForm = ({baseURL, lang}:{baseURL: string | undefined; lang: Locale,}) => {
+const ContactForm = ({
+  baseURL,
+  lang,
+}: {
+  baseURL: string | undefined;
+  lang: Locale;
+}) => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
+    name: "",
+    email: "",
+    message: "",
   });
-  const [statusMsg, setStatusMsg] = useState('');
+  const [statusMsg, setStatusMsg] = useState("");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
-    setFormData(prevState => ({
+    setFormData((prevState) => ({
       ...prevState,
-      [name]: value
+      [name]: value,
     }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
-      const response = await fetch(`${baseURL}/feedback/create`, {
-        method: 'POST',
+      const response = await axios.get(`${baseURL}/feedback/create`, {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json'
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({
+        data: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          feedback: formData.message 
-        })
+          feedback: formData.message,
+        }),
       });
-      const data = await response.json();
-      console.log('data', data)
+
+      const data = response.data;
+      console.log("data", data);
       setStatusMsg(data.message);
       setFormData({
-        name: '',
-        email: '',
-        message: ''
+        name: "",
+        email: "",
+        message: "",
       });
     } catch (error) {
-      console.error('Error submitting form:', error);
+      console.error("Error submitting form:", error);
     }
   };
 
@@ -92,12 +101,14 @@ const ContactForm = ({baseURL, lang}:{baseURL: string | undefined; lang: Locale,
                 ></textarea>
               </div>
             </div>
-            <button type="submit" id="contact-submit" className="theme-btn">Send Now</button>
+            <button type="submit" id="contact-submit" className="theme-btn">
+              Send Now
+            </button>
           </div>
         </div>
         <span className="clearfix"></span>
       </form>
-      <p id="contact-status-msg" >{statusMsg}</p>
+      <p id="contact-status-msg">{statusMsg}</p>
     </div>
   );
 };
