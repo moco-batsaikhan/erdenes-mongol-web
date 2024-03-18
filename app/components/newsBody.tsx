@@ -86,7 +86,7 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                         <div className="zoom-gallery">
                                             <div className="sermons-thumb relative">
                                                 <a className="popup-img" target='_blank' href={item.bodyImageUrl} title="Single Sermon">
-                                                    <img src={item.bodyImageUrl} className="img-fluid single-sermon-img b-radius-10" width="100%" height="" />
+                                                    <img alt="" src={item.bodyImageUrl} className="img-fluid single-sermon-img b-radius-10" width="100%" height="" />
                                                 </a>
                                             </div>
                                         </div>
