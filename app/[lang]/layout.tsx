@@ -12,6 +12,8 @@ import "@/public/main-styles/themify-icons.css";
 import favicon from "@/public/favicon.ico";
 import { getDictionary } from "../../lib/dictionary";
 import dynamic from "next/dynamic";
+import { GoogleAnalytics } from '@next/third-parties/google'
+
 const roboto = Roboto({ weight: "400", subsets: ["latin"] });
 const Header = dynamic(
   () => import('../components/header'),
@@ -35,6 +37,7 @@ export async function generateStaticParams() {
 }
 
 const baseURl = process.env.BACKEND_URL;
+const gaId = process.env.GAID;
 
 export default async function RootLayout({
   children,
@@ -45,7 +48,7 @@ export default async function RootLayout({
 }) {
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config`);
-	const mainData: any = res.data.data;
+  const mainData: any = res.data.data;
   const { footer, buttons } = await getDictionary(params.lang);
   return (
     <html lang={params.lang}>
@@ -54,7 +57,7 @@ export default async function RootLayout({
         <meta property="og:description" content="Description of the shared link" />
       </Head>
       <body className={roboto.className}>
-        <Header lang={params.lang} baseURL={baseURl}/>
+        <Header lang={params.lang} baseURL={baseURl} />
         <main>{children}</main>
         <Footer
           lang={params.lang}
@@ -63,6 +66,7 @@ export default async function RootLayout({
           buttons={buttons}
         />
       </body>
+      <GoogleAnalytics gaId={gaId as string} />
     </html>
   );
 }

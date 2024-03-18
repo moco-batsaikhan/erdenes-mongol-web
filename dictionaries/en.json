@@ -2,36 +2,34 @@
   "navigation": {
     "home": "Home"
   },
-  "banner":{
-      "title": "TREND NEWS",
-      "oldNews":"finished",
-      "minutsNews":"xxx minutes ago",
-      "hoursNews":"xxx hours ago",
-      "daysNews":"xxx days ago",
-      "weekNews":"xxx weeks ago",
-      "coming":"coming soon"
-
+  "banner": {
+    "title": "TREND NEWS",
+    "oldNews": "finished",
+    "minutsNews": "xxx minutes ago",
+    "hoursNews": "xxx hours ago",
+    "daysNews": "xxx days ago",
+    "weekNews": "xxx weeks ago",
+    "coming": "coming soon"
   },
   "buttons": {
     "more": "MORE",
     "signUp": "Sign Up",
-    "next":"next",
-    "last":"last",
+    "next": "next",
+    "last": "last",
     "before": "before"
   },
-  "footer":{
-    "title":"About Us",
-    "links":"links",
-    "description":"\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
-    "emailTitle":"Register Email",
-    "emailDescription":"Sign up for our weekly newsletter to stay updated on all news and events at Zegen Church. Email updates on new product Announcements, Gift Ideas, Special Promotions and More.",
-    "emailPlaceholder":"Email Address",
-    "copyRight":"Copyrights © yyyy Erdenes Mongol LLC",
-    "privacy":"Privacy",
-    "contact":"Contact Us"
+  "footer": {
+    "title": "About Us",
+    "links": "links",
+    "description": "\"Erdenes Mongolia\" LLC was founded on February 22, 2007 to represent the state in relations related to the use of strategically important mineral deposits and strategic mineral resources.",
+    "emailTitle": "Register Email",
+    "emailDescription": "Sign up for our weekly newsletter to stay updated on all news and events at Zegen Church. Email updates on new product Announcements, Gift Ideas, Special Promotions and More.",
+    "emailPlaceholder": "Email Address",
+    "copyRight": "Copyrights © yyyy Erdenes Mongol LLC",
+    "privacy": "Privacy",
+    "contact": "Contact Us"
   },
   "page": {
-    
     "home": {
       "title": "Welcome to NextJs i18n",
       "description": "Internationalization in NextJs 13 App router",
@@ -51,7 +49,6 @@
           "title": "VISION",
           "description": "Manage assets and lead development."
         }
-        
       },
       "graphic": {
         "title": "ABOUT US",
@@ -110,14 +107,14 @@
       "mission": "Mission",
       "slogan": "Slogan",
       "value": "Value",
-        "strategyPurpose": "strategic goal",
-      "teamExperience":"Work experience:",
-      "employees":{
-          "department":"Department",
-          "division":"Division",
-          "names":"Lastname, Firstname",
-          "email":"Email",
-          "number":"Ext. number"
+      "strategyPurpose": "strategic goal",
+      "teamExperience": "Work experience:",
+      "employees": {
+        "department": "Department",
+        "division": "Division",
+        "names": "Lastname, Firstname",
+        "email": "Email",
+        "number": "Ext. number"
       }
     },
     "what": {
@@ -268,8 +265,9 @@
       "title": "About Us",
       "description": "This is the about page",
       "address": "Address",
-            "phone": "Phone",
-            "email": "Email"
+      "phone": "Phone",
+      "email": "Email",
+      "button": "Send"
     },
     "about-team": {
       "title": "Executive Management",
@@ -281,27 +279,26 @@
     },
     "development-history": {
       "title": "development history"
-  },
-  "about-employees": {
-    "title": "Employees"
-},
-"job-ads": {
-  "title": "Job ads"
-},
-"not-found": {
-  "title": "No related information found"
-},
-"strategy": {
-    "title": "Strategy",
-    "purpose": "Purpose",
+    },
+    "about-employees": {
+      "title": "Employees"
+    },
+    "job-ads": {
+      "title": "Job ads"
+    },
+    "not-found": {
+      "title": "No related information found"
+    },
+    "strategy": {
+      "title": "Strategy",
+      "purpose": "Purpose",
       "vision": "Vision",
       "mission": "Mission",
       "slogan": "Slogan",
       "value": "Value",
-            "strategy-purpose": "strategic goal",
-    "target": "Target",
-    "result": "Result"
-}
-
+      "strategy-purpose": "strategic goal",
+      "target": "Target",
+      "result": "Result"
+    }
   }
 }

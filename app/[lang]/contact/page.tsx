@@ -25,22 +25,6 @@ export default async function ContactUs({
             <div className="content-wrapper pad-none">
                 <div className="content-inner">
                     <ContactBody baseURL={process.env.BACKEND_URL} lang={lang} page={page}/>
-                    <section className="contact-form-section form-with-img">
-                        <div className="container">
-                            <div className="row">
-                                <div className="col-lg-8 pe-0">                                    
-                                    <div className="contact-form-4 bg-white">
-                                        <ContactForm baseURL={process.env.BACKEND_URL} lang={lang}/>
-                                    </div>
-                                </div>
-                                <div className="col-lg-4 pad-none">
-                                    <div className="contact-img">
-                                        <Image  src={banner} className="img-fluid" alt="Contact Map" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
                     <section className="contact-map pad-top-none">
 						<div className="container">
                             <div className="row">
