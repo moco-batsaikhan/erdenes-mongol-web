@@ -94,7 +94,7 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
 
 
     pin.tooltipHTML = `
-      <div style="padding: 10px 0; width: 600px; z-index: 10000; " >
+      <div style="padding: 10px 0; width: 600px; z-index: 10000; position: relative;" >
         <p style="color: #051C2C; margin-bottom: 10px; padding: 0 20px; font-size: 17px; font-weight: 700px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';">{name}</p>
         <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391'; color: #8C979E; text-wrap: wrap;">{description}</pre>
         <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';"> <u>${page.home.projects.detail}</u></a>
@@ -133,14 +133,12 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
 
   return (
     <>
-      <div className="container mt-5">
+      <div className="container mt-5" style={{zIndex: 10000000}}>
         <div
           id="chartdiv"
-          style={{ width: "100%", height: "600px", marginTop: "50px" }}
+          className="mapCont"
+          style={{ width: "100%", height: "600px", marginTop: "50px"}}
         />
-      </div>
-      <div className="tooltip-container">
-      <div className="tooltip"></div>
       </div>
     </>
   );

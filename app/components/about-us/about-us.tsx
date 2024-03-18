@@ -62,21 +62,6 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
           </div>
           <div className="row">
             <div className="col-md-6">
-              <div className="feature-box-wrap f-box-style-1 mb-md-0 mb-sm-4 relative">
-                <div className="feature-box-details">
-                  <div className="feature-icon margin-bottom-25">
-                    <span className="ti-flag b-radius-50 d-block about-icon"></span>
-                  </div>
-                  <div className="feature-content">
-                    <div className="feature-title relative margin-bottom-15">
-                      <h4>{page.home.about.mission.title}</h4>
-                    </div>
-                    <pre className="box-size mb-0">{data?.principles}</pre>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="col-md-6">
               <div className="feature-box-wrap f-box-style-1 relative">
                 <div className="feature-box-details">
                   <div className="feature-icon margin-bottom-25">
@@ -91,6 +76,22 @@ const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: a
                 </div>
               </div>
             </div>
+            <div className="col-md-6">
+              <div className="feature-box-wrap f-box-style-1 mb-md-0 mb-sm-4 relative">
+                <div className="feature-box-details">
+                  <div className="feature-icon margin-bottom-25">
+                    <span className="ti-flag b-radius-50 d-block about-icon"></span>
+                  </div>
+                  <div className="feature-content">
+                    <div className="feature-title relative margin-bottom-15">
+                      <h4>{page.home.about.mission.title}</h4>
+                    </div>
+                    <pre className="box-size mb-0">{data?.principles}</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
           </div>
           <div className="button-section margin-top-35">
             <a

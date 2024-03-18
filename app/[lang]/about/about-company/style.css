@@ -32,6 +32,11 @@
     .box-size{
         height: fit-content;
     }
+
+    .align-self-center{
+        text-align: center;
+        margin-bottom: 20px;
+    }
   }
 
 .about-img {

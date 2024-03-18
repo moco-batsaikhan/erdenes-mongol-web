@@ -8264,4 +8264,15 @@ rs-slide .wpcf7 input[type=submit] {
   .htmlRender>ul{
     list-style: inside;
   }
+
+  @media only screen and (max-width: 480px) {
+
+    .htmlRender{
+        overflow-x: scroll;
+        max-width: 100%;
+        -ms-overflow-style: none; 
+        scrollbar-width: none;
+    }
+
+}
   

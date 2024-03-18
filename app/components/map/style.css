@@ -21,3 +21,7 @@
 .tooltip-content {
   color: #000;
 }
+
+.mapCont>div{
+  overflow: visible;
+}

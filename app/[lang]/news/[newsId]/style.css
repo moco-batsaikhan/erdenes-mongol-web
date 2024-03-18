@@ -44,6 +44,8 @@
     background: #00b0b024;
 }
 
+
+
 @media only screen and (max-width: 480px) {
     .sermon-view-wrapper{
         margin: 20px 0 0 0;
@@ -52,6 +54,14 @@
         margin: 0;
         text-align: justify;
     }
+
+    .htmlRender{
+        overflow-x: scroll;
+        max-width: 100%;
+        -ms-overflow-style: none; 
+        scrollbar-width: none;
+    }
+
 }
 
 
