@@ -22,6 +22,7 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
     chart.maxZoomLevel = 1;
     chart.minZoomLevel = 1;
     chart.seriesContainer.events.disableType("doublehit");
+    chart.svgContainer? chart.svgContainer.hideOverflow = false : ''
 
     const polygonSeries = chart.series.push(new am4maps.MapPolygonSeries());
     polygonSeries.useGeodata = true;
