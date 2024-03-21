@@ -55,8 +55,7 @@ export default function Footer({
                   <h3 className="title typo-white">{footer.title}</h3>
                 </div>
                 <div className="widget-text margin-bottom-30">
-                  {/* <p>{config?.footerText ? config.footerText : ""}</p> */}
-                  <p>{footer.description}</p>
+                <div className="team-exp-text m-4" dangerouslySetInnerHTML={{ __html: config?.footerText }} />
                 </div>
                 <div className="social-icons">
                   <a

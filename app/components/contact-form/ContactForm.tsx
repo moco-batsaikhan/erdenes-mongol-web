@@ -28,38 +28,38 @@ const ContactForm = ({
       [name]: value,
     }));
   };
-
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    try {
-      const response = await axios.post(`${baseURL}/api/feedback`, {
-        headers: {
-          "Content-Type": "application/json",
-        },
-        withCredentials: true,
-        data: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          feedback: formData.message,
-        }),
-      });
-
-      const data = response.data;
-      console.log("data", data);
-      setStatusMsg(data.message);
-      setFormData({
-        name: "",
-        email: "",
-        message: "",
-      });
-    } catch (error) {
-      console.error("Error submitting form:", error);
-    }
+  const addFeedback = () => {
+    fetch(`/api/api/feedback`, {
+      method: "POST",
+      body: JSON.stringify({
+        name: formData.name,
+        email: formData.email,
+        feedback: formData.message,
+      }),
+      headers: {
+        "content-type": "application/json",
+      },
+    })
+      .then(async (response) => {
+        const resp = await response.json();
+        setStatusMsg(resp.message);
+        setFormData({ name: "", email: "", message: "" });
+      })
+      .catch((e) => console.log(e));
   };
-
   return (
     <div className="contact-form-wrap">
-      <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
+      <p className="alert alert-success" role="alert">
+        {statusMsg}
+      </p>
+      <form
+        id="contact-form"
+        className="contact-form"
+        onSubmit={(e) => {
+          e.preventDefault();
+          addFeedback();
+        }}
+      >
         <div className="row">
           <div className="col-md-12">
             <div className="form-group">
@@ -110,7 +110,6 @@ const ContactForm = ({
         </div>
         <span className="clearfix"></span>
       </form>
-      <p id="contact-status-msg">{statusMsg}</p>
     </div>
   );
 };

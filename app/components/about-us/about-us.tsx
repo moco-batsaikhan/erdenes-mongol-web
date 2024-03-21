@@ -13,7 +13,7 @@ interface data {
 
 }
 
-const AboutUs = async ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
+const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
 
   const [data, setData] = useState<data | null>(null);
 
