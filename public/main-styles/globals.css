@@ -61,3 +61,16 @@ body {
 .stf__parent{
   box-shadow: 0 0 100px rgba(0, 0, 0, .3);
 }
+
+@media (max-width: 930px) {
+  .box-size {
+    height: auto; /* Reset height */
+    max-height: none; /* Reset max-height */
+    overflow: visible; /* Prevent overflow */
+  }
+
+  .box-size::-webkit-scrollbar {
+    display: none; 
+  }
+  
+}

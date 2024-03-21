@@ -15,9 +15,10 @@
 }
 
 .box-size{
-    height: 110px;
+    max-height: 110px;
     overflow-y: scroll;
     -ms-overflow-style: none;
     scrollbar-width: none;
     padding: 0;
 }
+

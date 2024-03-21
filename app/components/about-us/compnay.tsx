@@ -24,6 +24,7 @@ export default function ABoutCompany({
 {
 
   const [data, setData] = useState<any | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -34,6 +35,20 @@ export default function ABoutCompany({
     };
 
     fetchData();
+  }, []);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+
+    handleResize();
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
 
@@ -96,7 +111,9 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.vision}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.vision}</pre>
+                                        {isMobile ? (<p className="mobileText">{data.vision}</p>)
+                                        :<pre className="mb-0 box-size">{data.vision}</pre> }
+                                        
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +128,8 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.mission}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.principles}</pre>
+                                        {isMobile ? (<p className="mobileText">{data.principles}</p>)
+                                        :<pre className="mb-0 box-size">{data.principles}</pre> }
                                     </div>
                                 </div>
                             </div>
@@ -128,7 +146,8 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.value}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.value}</pre>
+                                        {isMobile ? (<p className="mobileText">{data.value}</p>)
+                                        :<pre className="mb-0 box-size">{data.value}</pre> }
                                     </div>
                                 </div>
                             </div>
@@ -143,7 +162,8 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.strategyPurpose}</h4>
                                         </div>
-                                        <pre className="mb-0 box-size">{data.strategyPurpose}</pre>
+                                        {isMobile ? (<p className="mobileText">{data.strategyPurpose}</p>)
+                                        :<pre className="mb-0 box-size">{data.strategyPurpose}</pre> }
                                     </div>
                                 </div>
                             </div>
