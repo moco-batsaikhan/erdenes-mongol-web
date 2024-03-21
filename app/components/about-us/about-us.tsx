@@ -16,6 +16,8 @@ interface data {
 const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
 
   const [data, setData] = useState<data | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+
 
   useEffect(() => {
     const fetchData = async () => {
@@ -25,6 +27,20 @@ const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, bu
 
     fetchData();
 }, [baseURL]);
+
+useEffect(() => {
+  const handleResize = () => {
+    setIsMobile(window.innerWidth <= 768);
+  };
+
+  handleResize();
+
+  window.addEventListener("resize", handleResize);
+
+  return () => {
+    window.removeEventListener("resize", handleResize);
+  };
+}, []);
 
   return (
     <div className="mb-5 mt-2 container">
@@ -71,7 +87,8 @@ const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, bu
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.vision.title}</h4>
                     </div>
-                    <pre className="box-size mb-0">{data?.vision}</pre>
+                    {isMobile ? (<p className="mobileText">{data?.vision}</p>)
+                    :<pre className="mb-0 box-size">{data?.vision}</pre> }
                   </div>
                 </div>
               </div>
@@ -86,7 +103,8 @@ const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, bu
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    <pre className="box-size mb-0">{data?.principles}</pre>
+                    {isMobile ? (<p className="mobileText">{data?.principles}</p>)
+                    :<pre className="mb-0 box-size">{data?.principles}</pre> }
                   </div>
                 </div>
               </div>

@@ -182,6 +182,15 @@ pre {
     text-wrap: wrap;
     font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
+
+.mobileText{
+    margin-bottom: 1.6em;
+    max-width: 100%;
+    overflow: auto;
+    padding: 1.6em;
+    text-wrap: wrap;
+    font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
+}
 table {
     border: 1px solid #e1e1e1;
     padding: 5px 10px;
