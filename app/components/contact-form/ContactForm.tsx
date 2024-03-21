@@ -49,9 +49,13 @@ const ContactForm = ({
   };
   return (
     <div className="contact-form-wrap">
-      <p className="alert alert-success" role="alert">
-        {statusMsg}
-      </p>
+      {statusMsg ? (
+        <p className="alert alert-success" role="alert">
+          {statusMsg}
+        </p>
+      ) : (
+        ""
+      )}
       <form
         id="contact-form"
         className="contact-form"
