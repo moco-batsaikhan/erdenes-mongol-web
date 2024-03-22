@@ -92,8 +92,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                     <ul className="sermon-tool-list text-right">
                                                         <li>
                                                             <FacebookShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
-                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
                                                             hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >
@@ -102,7 +101,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                         </li>
                                                         <li>
                                                         <TwitterShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />
