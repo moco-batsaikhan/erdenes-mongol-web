@@ -96,6 +96,7 @@
 
   .img-modal{
     width: fit-content;
+    max-height: 400px;
   }
 
   .modalContent {

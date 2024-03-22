@@ -62,7 +62,8 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.vision}</h4>
                                                 </div>
-                                                <pre className="mb-0 strategy-box-p">{item.vision}</pre>
+                                                <p className="mb-0 strategy-box-p" dangerouslySetInnerHTML={{ __html: item.vision }}/> 
+
                                             </div>
                                         </div>
                                     </div>
@@ -77,7 +78,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.mission}</h4>
                                                 </div>
-                                                <pre className="mb-0 strategy-box-p">{item.mission}</pre>
+                                                <p className="mb-0 strategy-box-p" dangerouslySetInnerHTML={{ __html: item.mission }}/> 
                                             </div>
                                         </div>
                                     </div>
@@ -92,7 +93,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy.value}</h4>
                                                 </div>
-                                                <pre className="mb-0 strategy-box-p">{item.target}</pre>
+                                                <p className="mb-0 strategy-box-p" dangerouslySetInnerHTML={{ __html: item.target }}/> 
                                             </div>
                                         </div>
                                     </div>
@@ -107,7 +108,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
                                                 <div className="feature-title relative margin-bottom-10">
                                                     <h4>{page.strategy['strategy-purpose']}</h4>
                                                 </div>
-                                                <pre className="mb-0 strategy-box-p">{item.purpose}</pre>
+                                                <p className="mb-0 strategy-box-p" dangerouslySetInnerHTML={{ __html: item.purpose }}/> 
                                             </div>
                                         </div>
                                     </div>

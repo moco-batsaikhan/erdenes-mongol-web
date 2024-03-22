@@ -9,7 +9,6 @@ import { format } from "date-fns";
 import FlipBook from '@/app/components/pdfFlipbook/pdfFlipbook';
 import ImageSliderComponent from '@/app/components/imageSliderComponent/imageSliderComponent';
 import Loader from '@/app/components/Loader/Loader';
-import { Metadata } from 'next';
 
 import {
     FacebookShareButton,
@@ -28,18 +27,6 @@ interface NewsBodyProps {
 }
 
 
-//   export const metadata: Metadata = {
-//     title: "ЭРДЭНЭС МОНГОЛ ХХК",
-//     description: "Developed by Mongolcontent LLC",
-//     openGraph: {
-//       images: [{
-//         url: 'https://cms.erdenesmongol.mn/uploads/image/65f0230d78d99277963621.jpg',
-//         width: 800
-//       }],
-//       description: "tesdt"
-//     }
-//   };
-
 const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
 
     
@@ -51,6 +38,25 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                 `${baseURL}/api/newsDetail/${newsId}?lang=${lang}`
             );
             setItem(response.data.news);
+
+
+            if (response.data.news) {
+                const { title, bodyImageUrl } = response.data.news;
+                // document.title = title; 
+                const ogImageUrl = bodyImageUrl; 
+                const ogDescription = title; 
+        
+                const ogImageMeta = document.querySelector('meta[property="og:image"]');
+                if (ogImageMeta) {
+                  ogImageMeta.setAttribute("content", ogImageUrl);
+                }
+        
+                const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+                if (ogDescriptionMeta) {
+                  ogDescriptionMeta.setAttribute("content", ogDescription);
+                }
+            }
+
         };
 
         fetchData();
@@ -71,6 +77,10 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
 
     return (
         <>
+            <Head>
+                <meta property="og:title" content={item.title} />
+                <meta property="og:image" content={item.bodyImageUrl} />
+            </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
                     <TitleBanner lang={lang} title={item.title}  page={page} baseURL={baseURL}/>
@@ -116,7 +126,6 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                         <li>
                                                         <TwitterShareButton
                                                             url={`https://erdenesmongol.mn/mn/news/${item.id}`}
-                                                            title={item.title}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />

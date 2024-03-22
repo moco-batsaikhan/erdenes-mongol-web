@@ -11,6 +11,7 @@ import {
     TwitterIcon,
     TwitterShareButton
   } from 'next-share'
+import Head from 'next/head';
 
 interface AdDetailBodyProps {
     lang: Locale;
@@ -28,6 +29,23 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                 `${baseURL}/api/ads/${adId}`
             );
             setItem(response.data.data);
+
+            if (response.data) {
+                const { title, bodyImageUrl } = response.data.data;
+                // document.title = title; 
+                const ogImageUrl = bodyImageUrl; 
+                const ogDescription = title; 
+        
+                const ogImageMeta = document.querySelector('meta[property="og:image"]');
+                if (ogImageMeta) {
+                  ogImageMeta.setAttribute("content", ogImageUrl);
+                }
+        
+                const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+                if (ogDescriptionMeta) {
+                  ogDescriptionMeta.setAttribute("content", ogDescription);
+                }
+            }
         };
 
         fetchData();
@@ -48,6 +66,10 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
 
     return (
         <>
+            <Head>
+                <meta property="og:title" content={item.title} />
+                <meta property="og:image" content={item.bodyImageUrl} />
+            </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
                     <TitleBanner lang={lang} title={item.title} page={page} baseURL={baseURL}/>
@@ -70,8 +92,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                     <ul className="sermon-tool-list text-right">
                                                         <li>
                                                             <FacebookShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
-                                                            quote={'next-share is a social share buttons for your next React apps.'}
+                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
                                                             hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >
@@ -80,7 +101,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                         </li>
                                                         <li>
                                                         <TwitterShareButton
-                                                            url={`https://web.erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />

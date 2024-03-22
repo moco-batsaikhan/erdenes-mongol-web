@@ -23,13 +23,13 @@ export const metadata: Metadata = {
   icons: favicon.src,
   title: "ЭРДЭНЭС МОНГОЛ ХХК",
   description: "Developed by Mongolcontent LLC",
-  // openGraph: {
-  //   images: [{
-  //     url: 'https://cms.erdenesmongol.mn/uploads/image/65f0230d78d99277963621.jpg',
-  //     width: 800
-  //   }],
-  //   description: "tesdt"
-  // }
+  openGraph: {
+    images: [{
+      url: '',
+      width: 800
+    }],
+    description: ""
+  }
 };
 
 export async function generateStaticParams() {

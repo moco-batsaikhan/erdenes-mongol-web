@@ -8,7 +8,7 @@ import { Locale } from "@/i18n.config";
 interface data {
   imageUrl: string;
   description: string;
-  vision: string;
+  vision: any;
   principles: string;
 
 }
@@ -87,8 +87,7 @@ useEffect(() => {
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.vision.title}</h4>
                     </div>
-                    {isMobile ? (<p className="mobileText">{data?.vision}</p>)
-                    :<pre className="mb-0 box-size">{data?.vision}</pre> }
+                    <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data?.vision }}/> 
                   </div>
                 </div>
               </div>
@@ -103,8 +102,9 @@ useEffect(() => {
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    {isMobile ? (<p className="mobileText">{data?.principles}</p>)
-                    :<pre className="mb-0 box-size">{data?.principles}</pre> }
+                    <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data?.principles }}/> 
+                    {/* {isMobile ? (<p className="mobileText">{data?.principles}</p>)
+                    :<pre className="mb-0 box-size">{data?.principles}</pre> } */}
                   </div>
                 </div>
               </div>
