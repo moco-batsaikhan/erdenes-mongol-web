@@ -180,6 +180,8 @@ pre {
     overflow: auto;
     padding: 1.6em;
     text-wrap: wrap;
+    /* word-wrap: break-word; */
+    word-wrap: normal;
     font-family: '__Roboto_792391', '__Roboto_Fallback_792391';
 }
 

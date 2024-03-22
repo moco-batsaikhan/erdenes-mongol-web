@@ -3,6 +3,7 @@ import { Locale } from '@/i18n.config'
 import { Key, useEffect, useState } from "react";
 import TitleBanner from '@/app/components/page-title-banner/titleBanner';
 import axios from 'axios'
+
 import Loader from '@/app/components/Loader/Loader';
 import { format } from "date-fns";
 import {
@@ -11,6 +12,7 @@ import {
     TwitterIcon,
     TwitterShareButton
   } from 'next-share'
+import Head from 'next/head';
 
 interface ProjectBodyProps {
     lang: Locale;
@@ -29,6 +31,22 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
                 `${baseURL}/api/map-data/${projectId}?lang=${lang}`
             );
             setItem(response.data);
+
+            if (response.data.data) {
+                const { name, imageUrl } = response.data.data;
+                const ogImageUrl = imageUrl; 
+                const ogDescription = name; 
+        
+                const ogImageMeta = document.querySelector('meta[property="og:image"]');
+                if (ogImageMeta) {
+                  ogImageMeta.setAttribute("content", ogImageUrl);
+                }
+        
+                const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+                if (ogDescriptionMeta) {
+                  ogDescriptionMeta.setAttribute("content", ogDescription);
+                }
+            }
         };
 
         fetchData();
@@ -63,6 +81,10 @@ const ProjectBody: React.FC<ProjectBodyProps> = ({ lang, baseURL, page, projectI
 
     return (
         <>
+            <Head>
+                <meta property="og:title" content={item.name} />
+                <meta property="og:image" content={item.imageUrl} />
+            </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
                     <TitleBanner lang={lang} title={item.data.name} page={page} baseURL={baseURL}/>

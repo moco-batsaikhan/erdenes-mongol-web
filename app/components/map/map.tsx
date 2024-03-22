@@ -75,6 +75,7 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
     
     
     pinTooltip.show();
+    // pinTooltip.dx = 95;
     pinTooltip.background.strokeWidth = 1;
     pinTooltip.background.stroke = am4core.color("#8C979E");
     pinTooltip.background.fill = am4core.color("transparent"); 
@@ -95,7 +96,7 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
 
 
     pin.tooltipHTML = `
-      <div style="padding: 10px 0; width: 600px; z-index: 10000; position: relative;" >
+      <div style="padding: 10px 0; width: 600px; z-index: 10000; " >
         <p style="color: #051C2C; margin-bottom: 10px; padding: 0 20px; font-size: 17px; font-weight: 700px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';">{name}</p>
         <pre style="color: #8C979E; margin: 0px; padding: 0 25px; font-size: 14px; font-weight: 400; line-height: 24px; font-family: '__Roboto_792391', '__Roboto_Fallback_792391'; color: #8C979E; text-wrap: wrap;">{description}</pre>
         <a id="redirectButton" style="margin-top: 10px; padding: 0 25px; background: none; font-weight: 500; line-height: 16x; font-size: 15px; color: #00B0B0; border: none; cursor: pointer; text-wrap: wrap; font-family: '__Roboto_792391', '__Roboto_Fallback_792391';"> <u>${page.home.projects.detail}</u></a>
@@ -106,7 +107,7 @@ const MnMap = ({ data, lang, page }: { data: any, lang: Locale, page: any }) => 
       const dataItem = event.target.dataItem;
       if (dataItem) {
         const id = dataItem.dataContext.id;
-        window.location.href = `/${lang}/projects/${id}`; // Redirect using window.location.href
+        window.location.href = `/${lang}/projects/${id}`; 
       }
     });
 

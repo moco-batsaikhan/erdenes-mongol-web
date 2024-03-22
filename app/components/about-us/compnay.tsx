@@ -111,9 +111,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.vision}</h4>
                                         </div>
-                                        {isMobile ? (<p className="mobileText">{data.vision}</p>)
-                                        :<pre className="mb-0 box-size">{data.vision}</pre> }
-                                        
+                                        <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data.vision }}/> 
                                     </div>
                                 </div>
                             </div>
@@ -128,8 +126,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.mission}</h4>
                                         </div>
-                                        {isMobile ? (<p className="mobileText">{data.principles}</p>)
-                                        :<pre className="mb-0 box-size">{data.principles}</pre> }
+                                        <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data.principles }}/>  
                                     </div>
                                 </div>
                             </div>
@@ -146,8 +143,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.value}</h4>
                                         </div>
-                                        {isMobile ? (<p className="mobileText">{data.value}</p>)
-                                        :<pre className="mb-0 box-size">{data.value}</pre> }
+                                        <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data.value }}/> 
                                     </div>
                                 </div>
                             </div>
@@ -162,8 +158,7 @@ export default function ABoutCompany({
                                         <div className="feature-title relative margin-bottom-10">
                                             <h4>{page.about.strategyPurpose}</h4>
                                         </div>
-                                        {isMobile ? (<p className="mobileText">{data.strategyPurpose}</p>)
-                                        :<pre className="mb-0 box-size">{data.strategyPurpose}</pre> }
+                                        <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data.strategyPurpose }}/> 
                                     </div>
                                 </div>
                             </div>
