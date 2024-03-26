@@ -39,23 +39,23 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
             );
             setItem(response.data.news);
 
-            if (response.data.news) {
-                const { title, bodyImageUrl, headLine } = response.data.news;
-                document.title = title; 
-                const ogImageUrl = bodyImageUrl; 
-                console.log("image", ogImageUrl)
-                const ogDescription = headLine; 
+            // if (response.data.news) {
+            //     const { title, bodyImageUrl, headLine } = response.data.news;
+            //     document.title = title; 
+            //     const ogImageUrl = bodyImageUrl; 
+            //     console.log("image", ogImageUrl)
+            //     const ogDescription = headLine; 
         
-                const ogImageMeta = document.querySelector('meta[property="og:image"]');
-                if (ogImageMeta) {
-                  ogImageMeta.setAttribute("content", ogImageUrl);
-                }
+            //     const ogImageMeta = document.querySelector('meta[property="og:image"]');
+            //     if (ogImageMeta) {
+            //       ogImageMeta.setAttribute("content", ogImageUrl);
+            //     }
         
-                const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
-                if (ogDescriptionMeta) {
-                  ogDescriptionMeta.setAttribute("content", ogDescription);
-                }
-            }
+            //     const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
+            //     if (ogDescriptionMeta) {
+            //       ogDescriptionMeta.setAttribute("content", ogDescription);
+            //     }
+            // }
 
         };
 
@@ -75,11 +75,10 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
         )
     }
 
-    console.log("news head", item)
 
     return (
         <>
-            <Head>
+            {/* <Head>
                 <meta property="og:title" content={item.title} />
                 <meta property="og:image" content={item.bodyImageUrl} />
                 <meta property="og:url" content={`https://www.erdenesmongol.mn/mn/${item.id}`} />
@@ -87,7 +86,7 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                 <meta property="twitter:image" content={item.bodyImageUrl} />
                 <meta property="twitter:url" content={`https://www.erdenesmongol.mn/mn/${item.id}`} />
                 <meta property="twitter:description" content={item.headLine} />
-            </Head>
+            </Head> */}
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
                     <TitleBanner lang={lang} title={item.title}  page={page} baseURL={baseURL}/>

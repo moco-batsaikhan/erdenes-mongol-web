@@ -12,6 +12,7 @@ import "@/public/main-styles/themify-icons.css";
 import favicon from "@/public/favicon.ico";
 import { getDictionary } from "../../lib/dictionary";
 import dynamic from "next/dynamic";
+import Logo from "@/public/img/Logo.png"
 import { GoogleAnalytics } from '@next/third-parties/google'
 
 const roboto = Roboto({ weight: "400", subsets: ["latin"] });
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     images: [{
-      url: '/img/Logo.png',
+      url: Logo.src,
       width: 800
     }],
     description: "Developed by Mongolcontent LLC",
