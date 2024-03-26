@@ -23,12 +23,16 @@ export const metadata: Metadata = {
   icons: favicon.src,
   title: "ЭРДЭНЭС МОНГОЛ ХХК",
   description: "Developed by Mongolcontent LLC",
+
   openGraph: {
     images: [{
-      url: '',
+      url: '/img/Logo.png',
       width: 800
     }],
-    description: ""
+    description: "Developed by Mongolcontent LLC",
+    siteName: "https://www.erdenesmongol.mn/mn",
+    url: "https://www.erdenesmongol.mn/mn",
+    type: "article"
   }
 };
 
