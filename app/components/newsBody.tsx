@@ -39,12 +39,12 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
             );
             setItem(response.data.news);
 
-
             if (response.data.news) {
-                const { title, bodyImageUrl } = response.data.news;
-                // document.title = title; 
+                const { title, bodyImageUrl, headLine } = response.data.news;
+                document.title = title; 
                 const ogImageUrl = bodyImageUrl; 
-                const ogDescription = title; 
+                console.log("image", ogImageUrl)
+                const ogDescription = headLine; 
         
                 const ogImageMeta = document.querySelector('meta[property="og:image"]');
                 if (ogImageMeta) {
@@ -75,11 +75,18 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
         )
     }
 
+    console.log("news head", item)
+
     return (
         <>
             <Head>
                 <meta property="og:title" content={item.title} />
                 <meta property="og:image" content={item.bodyImageUrl} />
+                <meta property="og:url" content={`https://www.erdenesmongol.mn/mn/${item.id}`} />
+                <meta property="twitter:title" content={item.title} />
+                <meta property="twitter:image" content={item.bodyImageUrl} />
+                <meta property="twitter:url" content={`https://www.erdenesmongol.mn/mn/${item.id}`} />
+                <meta property="twitter:description" content={item.headLine} />
             </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
