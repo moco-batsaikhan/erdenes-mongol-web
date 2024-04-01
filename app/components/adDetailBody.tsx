@@ -11,7 +11,6 @@ import {
     TwitterIcon,
     TwitterShareButton
   } from 'next-share'
-import Head from 'next/head';
 
 interface AdDetailBodyProps {
     lang: Locale;
@@ -29,23 +28,6 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                 `${baseURL}/api/ads/${adId}`
             );
             setItem(response.data.data);
-
-            if (response.data) {
-                const { title, bodyImageUrl } = response.data.data;
-                // document.title = title; 
-                const ogImageUrl = bodyImageUrl; 
-                const ogDescription = title; 
-        
-                const ogImageMeta = document.querySelector('meta[property="og:image"]');
-                if (ogImageMeta) {
-                  ogImageMeta.setAttribute("content", ogImageUrl);
-                }
-        
-                const ogDescriptionMeta = document.querySelector('meta[property="og:description"]');
-                if (ogDescriptionMeta) {
-                  ogDescriptionMeta.setAttribute("content", ogDescription);
-                }
-            }
         };
 
         fetchData();
@@ -64,12 +46,9 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
         )
     }
 
+
     return (
         <>
-            <Head>
-                <meta property="og:title" content={item.title} />
-                <meta property="og:image" content={item.bodyImageUrl} />
-            </Head>
             <div className="page-wrapper">
                 <div className="page-wrapper-inner">
                     <TitleBanner lang={lang} title={item.title} page={page} baseURL={baseURL}/>
@@ -90,9 +69,24 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                 </div>
                                                 <div className="col-md-6">
                                                     <ul className="sermon-tool-list text-right">
+                                                        {/* <li >
+                                                            <a href={`https://www.facebook.com/sharer/sharer.php?u=${`https://www.erdenesmongol.mn/mn/news/112`}`}>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50" height="50" viewBox="0 0 48 48">
+                                                                    <path fill="#3F51B5" d="M42,37c0,2.762-2.238,5-5,5H11c-2.761,0-5-2.238-5-5V11c0-2.762,2.239-5,5-5h26c2.762,0,5,2.238,5,5V37z"></path><path fill="#FFF" d="M34.368,25H31v13h-5V25h-3v-4h3v-2.41c0.002-3.508,1.459-5.59,5.592-5.59H35v4h-2.287C31.104,17,31,17.6,31,18.723V21h4L34.368,25z"></path>
+                                                                </svg>
+                                                            </a>
+                                                        </li>
+                                                        <li >
+                                                            <a href={`https://twitter.com/intent/tweet?url=${`https://www.erdenesmongol.mn/mn/news/112`}`}>
+                                                                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="50" height="50" viewBox="0 0 56 48 ">
+                                                                    <path d="M 11 4 C 7.134 4 4 7.134 4 11 L 4 39 C 4 42.866 7.134 46 11 46 L 39 46 C 42.866 46 46 42.866 46 39 L 46 11 C 46 7.134 42.866 4 39 4 L 11 4 z M 13.085938 13 L 21.023438 13 L 26.660156 21.009766 L 33.5 13 L 36 13 L 27.789062 22.613281 L 37.914062 37 L 29.978516 37 L 23.4375 27.707031 L 15.5 37 L 13 37 L 22.308594 26.103516 L 13.085938 13 z M 16.914062 15 L 31.021484 35 L 34.085938 35 L 19.978516 15 L 16.914062 15 z"></path>
+                                                                </svg>
+                                                            </a>
+                                                        </li> */}
                                                         <li>
                                                             <FacebookShareButton
-                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            url={`https://web.erdenesmongol.mn/mn/news/${item.id}`}
+                                                            quote={item.title}
                                                             hashtag={'#erdenesmongol'}
                                                             className="sermon-audio-link"
                                                             >
@@ -101,12 +95,13 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
                                                         </li>
                                                         <li>
                                                         <TwitterShareButton
-                                                            url={`https://erdenesmongol.mn/mn/job-ads/${item.id}`}
+                                                            url={`https://erdenesmongol.mn/mn/news/${item.id}`}
                                                             className="sermon-pdf-link"
                                                             >
                                                             <TwitterIcon size={38} round />
                                                             </TwitterShareButton>
                                                         </li>
+                                                        
                                                     </ul>
                                                 </div>
                                             </div>
