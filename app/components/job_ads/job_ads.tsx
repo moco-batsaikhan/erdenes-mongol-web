@@ -16,7 +16,7 @@ const JobAds = ({ page, buttons, lang, baseURL }: { page: any; buttons: any, lan
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await axios.get(`${baseURL}/api/web-config`)
+      const res = await axios.get(`${baseURL}/api/web-config?lang=${lang}`)
       setmainData(res.data.data)
     };
 

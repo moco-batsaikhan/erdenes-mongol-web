@@ -35,7 +35,7 @@ function getSectionContainer(code: any, lang: Locale, page: any, buttons: any, b
         case "ABOUT_US":
             return <AboutUs page={page} lang={lang} buttons={buttons} baseURL={baseURL} />;
         case "SLOGAN":
-            return <Slogan page={page} baseURL={baseURL}/>;
+            return <Slogan lang={lang} page={page} baseURL={baseURL}/>;
         case "JOB_ADS":
             return <JobAds page={page} buttons={buttons} lang={lang} baseURL={baseURL}/>;
         case "VIDEO_NEWS":

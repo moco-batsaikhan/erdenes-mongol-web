@@ -21,6 +21,7 @@ const Header = dynamic(
   { ssr: false }
 )
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.erdenesmongol.mn/mn"),
   icons: favicon.src,
   title: "ЭРДЭНЭС МОНГОЛ ХХК",
   description: "Developed by Mongolcontent LLC",
@@ -52,7 +53,7 @@ export default async function RootLayout({
   params: { lang: Locale };
 }) {
 
-  const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config`);
+  const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config?lang=${params.lang}`);
   const mainData: any = res.data.data;
   const { footer, buttons } = await getDictionary(params.lang);
   return (
