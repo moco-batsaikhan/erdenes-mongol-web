@@ -284,7 +284,10 @@
       "title": "发展历程"
     },
     "job-ads": {
-      "title": "发展历程"
+      "title": "发展历程",
+      "deadlineDesc": "接收简历截止日期",
+      "expired": "expired",
+      "job": "profession"
     },
     "not-found": {
       "title": "没有找到相关信息"

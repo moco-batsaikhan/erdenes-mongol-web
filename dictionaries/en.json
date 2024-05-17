@@ -284,7 +284,10 @@
       "title": "Employees"
     },
     "job-ads": {
-      "title": "Job ads"
+      "title": "Job ads",
+      "deadlineDesc": "Deadline for receipt of resumes",
+      "expired": "expired",
+      "job": "profession"
     },
     "not-found": {
       "title": "No related information found"

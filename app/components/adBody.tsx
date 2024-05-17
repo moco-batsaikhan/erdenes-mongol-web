@@ -77,16 +77,16 @@ const AdBody: React.FC<AdBodyProps> = ({ lang, baseURL, page, currentPage, butto
                                                                                         <h4 className="margin-bottom-10"><a href="#" className="sermon-name">{item.title}</a></h4>
                                                                                     </div>
                                                                                     <div className="sermon-info mt-2 mb-3 pb-1">
-                                                                                        <span className='me-2'>Анкет хүлээн авах эцсийн хугацаа:</span>
+                                                                                        <span className='me-2'>{page['job-ads'].deadlineDesc}</span>
                                                                                         <a href="#">{format(item.applicationDeadline, "yyyy-MM-dd")}</a>
                                                                                         {new Date(item.applicationDeadline) < new Date(currentDate) ? 
-                                                                                        <div className='closed'>Хаагдсан</div> 
+                                                                                        <div className='closed'>{page['job-ads'].expired}</div> 
                                                                                         : ''}
                                                                                     </div>
                                                                                     <div className="sermon-excerpt margin-bottom-30 ">
                                                                                     <ul>
                                                                                             <li className='text-cont'>
-                                                                                                <span>Мэргэжил:</span>
+                                                                                                <span>{page['job-ads'].job}:</span>
                                                                                                 <p>{item.profession}</p>
                                                                                             </li>
                                                                                         </ul>
