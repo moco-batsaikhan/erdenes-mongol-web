@@ -25,7 +25,7 @@ const AdDetailBody: React.FC<AdDetailBodyProps> = ({ lang, adId, baseURL, page }
     useEffect(() => {
         const fetchData = async () => {
             const response = await axios.get(
-                `${baseURL}/api/ads/${adId}`
+                `${baseURL}/api/ads/${adId}?lang=${lang}`
             );
             setItem(response.data.data);
         };
