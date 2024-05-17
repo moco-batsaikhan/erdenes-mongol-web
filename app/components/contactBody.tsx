@@ -21,7 +21,7 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(`${baseURL}/api/contact?lang=${lang}`);
-      const config = await axios.get(`${baseURL}/api/web-config`);
+      const config = await axios.get(`${baseURL}/api/web-config?lang=${lang}`);
       setConfig(config.data.data);
       setData(response.data.contact);
     };
@@ -108,6 +108,7 @@ const ContactBody: React.FC<ContactBodyProps> = ({ lang, baseURL, page }) => {
                   <img
                     src={config?.contactImage ? config.contactImage : ""}
                     className="img-fluid"
+                    alt=""
                   />
                 </div>
               </div>

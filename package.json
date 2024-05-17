@@ -34,7 +34,8 @@
     "react-pageflip": "^2.0.3",
     "react-pdf": "^7.7.0",
     "react-router-dom": "^6.22.1",
-    "sharp": "^0.33.2"
+    "sharp": "^0.33.2",
+    "yet-another-react-lightbox": "^3.17.2"
   },
   "devDependencies": {
     "@types/negotiator": "^0.6.3",

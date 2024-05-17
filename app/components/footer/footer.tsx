@@ -36,7 +36,7 @@ export default function Footer({
         `${baseURL}/api/menu/footer?lang=${lang}`
       );
 
-      const config = await axios.get(`${baseURL}/api/web-config`);
+      const config = await axios.get(`${baseURL}/api/web-config?lang=${lang}`);
       setConfig(config.data.data);
       setData(response.data.data);
     };

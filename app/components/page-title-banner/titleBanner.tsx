@@ -22,7 +22,7 @@ export default function TitleBanner({
   useEffect(() => {
     const fetchData = async () => {
       const response = await axios.get(
-        `${baseURL}/api/web-config`
+        `${baseURL}/api/web-config?lang=${lang}`
       );
       setData(response.data.data);
     };

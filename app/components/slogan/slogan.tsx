@@ -2,18 +2,19 @@
 import { Key, useEffect, useState } from "react";
 import axios from "axios";
 import './slogan.css'
+import { Locale } from "../../../i18n.config";
 
 interface MainData {
   sloganImage: string;
   sloganText: string
 }
 
-const Slogan = ({ page, baseURL }: { page: any, baseURL: string | undefined}) => {
+const Slogan = ({ lang,page, baseURL }: { lang:Locale, page: any, baseURL: string | undefined}) => {
   const [mainData, setmainData] = useState<MainData | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
-      const res = await axios.get(`${baseURL}/api/web-config`)
+      const res = await axios.get(`${baseURL}/api/web-config?lang=${lang}`)
       setmainData(res.data.data)
     };
 

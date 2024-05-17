@@ -13,7 +13,7 @@ interface data {
 
 }
 
-const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons:any, baseURL: any }) => {
+const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, buttons: any, baseURL: any }) => {
 
   const [data, setData] = useState<data | null>(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -26,21 +26,21 @@ const AboutUs = ({ lang, page, buttons, baseURL }: { lang: Locale, page: any, bu
     };
 
     fetchData();
-}, [baseURL]);
+  }, [baseURL]);
 
-useEffect(() => {
-  const handleResize = () => {
-    setIsMobile(window.innerWidth <= 768);
-  };
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
 
-  handleResize();
+    handleResize();
 
-  window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize);
 
-  return () => {
-    window.removeEventListener("resize", handleResize);
-  };
-}, []);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <div className="mb-5 mt-2 container">
@@ -87,7 +87,7 @@ useEffect(() => {
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.vision.title}</h4>
                     </div>
-                    <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data?.vision }}/> 
+                    <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data?.vision }} />
                   </div>
                 </div>
               </div>
@@ -102,14 +102,17 @@ useEffect(() => {
                     <div className="feature-title relative margin-bottom-15">
                       <h4>{page.home.about.mission.title}</h4>
                     </div>
-                    <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data?.principles }}/> 
+                    {data ?
+                      <p className="mb-0 box-size" dangerouslySetInnerHTML={{ __html: data.principles }} />
+                      : ""}
+
                     {/* {isMobile ? (<p className="mobileText">{data?.principles}</p>)
                     :<pre className="mb-0 box-size">{data?.principles}</pre> } */}
                   </div>
                 </div>
               </div>
             </div>
-            
+
           </div>
           <div className="button-section margin-top-35">
             <a

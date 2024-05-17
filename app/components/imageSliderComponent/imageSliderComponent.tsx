@@ -1,46 +1,63 @@
 "use client";
 import React from "react";
 import "./imageSliderComponent.css";
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import "owl.carousel/dist/assets/owl.carousel.css";
-import "owl.carousel/dist/assets/owl.theme.default.css";
+import Inline from "yet-another-react-lightbox/plugins/inline";
+import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
+import "yet-another-react-lightbox/plugins/thumbnails.css";
 
-const OwlCarousel = dynamic(() => import("react-owl-carousel"), {
-  ssr: false,
-});
+import "yet-another-react-lightbox/styles.css";
+import Lightbox from "yet-another-react-lightbox";
+
 const ImageSliderComponent = (imageURLs: { imageURLs: string[] }) => {
+  const [open, setOpen] = React.useState(false);
+  const [index, setIndex] = React.useState(0);
+
+  const toggleOpen = (state: boolean) => () => setOpen(state);
+
+  const updateIndex = ({ index: current }: { index: number }) =>
+    setIndex(current);
+
+  const slides = imageURLs.imageURLs.map((item) => ({
+    src: item,
+  }));
   return (
     <div className="container mt-5">
       <div className="row">
         <div className="col-md-12">
-          <div className="">
-            <OwlCarousel
-              className="blog-main-wrapper blog-style-1"
-              responsive={{
-                0: { items: 1, nav: false },
-                600: { items: 2, nav: false },
-                1000: { items: 3, nav: false },
+          <div className="" style={{cursor:"pointer"}}>
+            <Lightbox
+              index={index}
+              slides={slides}
+              plugins={[Inline]}
+              on={{
+                view: updateIndex,
+                click: toggleOpen(true),
               }}
-            >
-              {imageURLs.imageURLs.map((item, index) => (
-                <div key={index} className="item ">
-                  <div className="blog-inner only-image">
-                    <div className="blog-thumb relative">
-                      <Image
-                        loader={() => item}
-                        unoptimized={true}
-                        src={item}
-                        className="img-fluid squared"
-                        width={360}
-                        height={240}
-                        alt="about-img"
-                      />
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </OwlCarousel>
+              carousel={{
+                padding: 0,
+                spacing: 0,
+                imageFit: "cover",
+              }}
+              inline={{
+                style: {
+                  width: "100%",
+                  maxWidth: "900px",
+                  aspectRatio: "3 / 2",
+                  margin: "0 auto",
+                },
+              }}
+            />
+
+            <Lightbox
+              open={open}
+              plugins={[Thumbnails]}
+              close={toggleOpen(false)}
+              index={index}
+              slides={slides}
+              on={{ view: updateIndex }}
+              animation={{ fade: 0 }}
+              controller={{ closeOnPullDown: true, closeOnBackdropClick: true }}
+            />
           </div>
         </div>
       </div>
