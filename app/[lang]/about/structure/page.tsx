@@ -6,6 +6,7 @@ import TabsComponent from "@/app/components/tabsComponent";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
 import Image from "next/image";
 import companies from "@/public/img/companies.png";
+import FlipBook from "@/app/components/pdfFlipbook/pdfFlipbook";
 
 type Props = {
   params: { lang: Locale };
@@ -19,6 +20,10 @@ export default async function Structure(props: Props) {
 
   const lang = props.params.lang;
   const { page } = await getDictionary(lang);
+  const pdfURL =
+    lang === "en"
+      ? "https://cms.erdenesmongol.mn/uploads/pdf/introEng.pdf"
+      : "https://cms.erdenesmongol.mn/uploads/pdf/introMgl.pdf";
   return (
     <div className="page-wrapper">
       <div className="page-wrapper-inner">
@@ -32,7 +37,7 @@ export default async function Structure(props: Props) {
           <div className="content-inner">
             <section id="section-sermon" className="sermon-section pt-4">
               <div className="container pb-4">
-                <Image src={companies} alt={""} className=""></Image>
+                <FlipBook pdfURL={pdfURL} height={500} />
               </div>
               <TabsComponent
                 baseURL={process.env.BACKEND_URL}

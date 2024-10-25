@@ -114,7 +114,7 @@ const StrategyDetailBody: React.FC<StrategyDetailBodyProps> = ({ lang, strategyI
                                     </div>
                                 </div>
                                 <div className='col-lg-12'>
-                                    <div className=''><FlipBook pdfURL={item.pddFileName} /></div>
+                                    <div className=''><FlipBook pdfURL={item.pddFileName} height={870}/></div>
                                 </div>
                             </div>
                         </div>

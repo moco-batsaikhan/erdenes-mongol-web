@@ -119,7 +119,7 @@ const NewsBody: React.FC<NewsBodyProps> = ({ lang, newsId, baseURL, page }) => {
                                                         {item.type == "CK_EDITOR"
                                                             ? <div className='htmlRender' style={{listStyle: 'initial'}} dangerouslySetInnerHTML={{ __html: item.body }} />
                                                             : item.type == "PDF"
-                                                                ? <div className=''><FlipBook pdfURL={item.pdfFileUrl} /></div>
+                                                                ? <div className=''><FlipBook pdfURL={item.pdfFileUrl} height={870}/></div>
                                                                 : item.type == "SLIDE"
                                                                     ? <ImageSliderComponent imageURLs={item.file} />
                                                                     : item.type == "JSON"

@@ -23,8 +23,7 @@ const options = {
 
 const resizeObserverOptions = {};
 
-const maxWidth = 650;
-const maxHeight = 850;
+const maxWidth = 600;
 const minHeight = 420;
 
 type PDFFile = string | File | null;
@@ -42,19 +41,19 @@ const Page = React.forwardRef(
   }
 );
 
-const getHeight = (currentWith: number) => {
-  var height = maxHeight;
+const getHeight = (currentWidth: number, height: number) => {
+  var calculatedHeight = height;
 
-  if (currentWith < 426) {
-    height = minHeight;
-  } else if (currentWith < 769 && currentWith > 426) {
-    height = 1000;
+  if (currentWidth < 426) {
+    calculatedHeight = minHeight;
+  } else if (currentWidth < 769 && currentWidth > 426) {
+    calculatedHeight = 1000;
   }
 
-  return height;
+  return calculatedHeight;
 };
 
-const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
+const FlipBook = ({ pdfURL, height }: { pdfURL: string, height: number }) => {
   const [file, setFile] = useState<PDFFile>(pdfURL);
   const [numPages, setNumPages] = useState<number>(0);
   const [pageNumber, setPageNumber] = useState<number>(1);
@@ -127,8 +126,8 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
                 containerWidth ? Math.min(containerWidth, maxWidth) : maxWidth
               }
               style={{ padding: 0, margin: 0 }}
-              height={getHeight(containerWidth)}
-              maxHeight={maxHeight}
+              height={getHeight(containerWidth, height)}
+              maxHeight={height}
               minHeight={minHeight}
               maxWidth={maxWidth}
               className={""}
@@ -155,7 +154,7 @@ const FlipBook = ({ pdfURL }: { pdfURL: string }) => {
                 <Page
                   key={`page_${index + 1}`}
                   pageNumber={index + 1}
-                  height={getHeight(containerWidth)}
+                  height={getHeight(containerWidth, height)}
                   width={
                     containerWidth
                       ? Math.min(containerWidth, maxWidth)
