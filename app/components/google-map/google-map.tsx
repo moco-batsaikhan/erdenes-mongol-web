@@ -11,13 +11,13 @@ export default function GoogleMap(){
     };
 
     const center = {
-        lat: 47.91445708918534,
-        lng: 106.91572311097356
+        lat: 47.919108156621135,
+        lng: 106.91374580046742
     };
 
     const markerPosition = {
-        lat: 47.91445708918534,
-        lng: 106.91572311097356
+        lat: 47.919108156621135,
+        lng: 106.91374580046742
     };
 
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false);

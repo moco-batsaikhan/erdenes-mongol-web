@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Locale } from "@/i18n.config";
 import { useEffect, useState } from "react";
 import Loader from "../Loader/Loader";
-import AboutImage from '@/public/img/about.png'
 import AboutImage2 from '@/public/img/about-2.png'
 import CounterSection from '@/app/components/counter-up/counterUp'
 import TitleBanner from "../page-title-banner/titleBanner";

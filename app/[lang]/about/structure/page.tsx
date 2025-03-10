@@ -4,9 +4,8 @@ import "./style.css";
 import React from "react";
 import TabsComponent from "@/app/components/tabsComponent";
 import TitleBanner from "@/app/components/page-title-banner/titleBanner";
-import Image from "next/image";
-import companies from "@/public/img/companies.png";
 import FlipBook from "@/app/components/pdfFlipbook/pdfFlipbook";
+import StructurePdf from "@/app/components/structurePdf";
 
 type Props = {
   params: { lang: Locale };
@@ -37,7 +36,7 @@ export default async function Structure(props: Props) {
           <div className="content-inner">
             <section id="section-sermon" className="sermon-section pt-4">
               <div className="container pb-4">
-                <FlipBook pdfURL={pdfURL} height={500} />
+                <StructurePdf pdfURl={pdfURL}/>
               </div>
               <TabsComponent
                 baseURL={process.env.BACKEND_URL}

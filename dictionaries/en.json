@@ -267,7 +267,9 @@
       "address": "Address",
       "phone": "Phone",
       "email": "Email",
-      "button": "Send"
+      "button": "Send",
+      "name": "Name",
+      "message": "Your message"
     },
     "about-team": {
       "title": "Executive Management",
@@ -278,7 +280,8 @@
       "title": "Union structure"
     },
     "development-history": {
-      "title": "development history"
+      "title": "development history",
+      "month": "month"
     },
     "about-employees": {
       "title": "Employees"

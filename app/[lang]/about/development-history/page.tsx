@@ -24,13 +24,8 @@ export default async function DevelopmentHistory({
               <section id="team-section" className="team-section pad-top-120 pad-bottom-70">
                 <h2 className="screen-reader-text">Team</h2>
                 <div className="container">
-                  <div className="row">
-                    <div className="col-md-12">
-                      <div className='center'>
-                        <History baseURL={baseURl}/>
-                      </div>
-                    </div>
-                  </div>
+                <History baseURL={baseURl} page={page} lang={lang}/>
+
                 </div>
               </section>
             </div>

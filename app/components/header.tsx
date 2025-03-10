@@ -9,6 +9,9 @@ import { Key, useEffect, useState } from "react";
 import SubMenu from "./subMenu";
 import { usePathname } from "next/navigation";
 import Loader from "./Loader/Loader";
+import isoBlueLogo from '@/public/img/ISO-blue.png';
+import isoWhiteLogo from '@/public/img/ISO-white.png';
+
 
 interface headerItem {
   id: number;
@@ -24,6 +27,8 @@ interface headerItem {
 interface MainData {
   backgroundColor: string;
   textColor: string;
+  topbarBackgroundColor: string;
+  langTextColor: string;
 }
 
 const whitePaths = ["/mn", "/cn", "/en"];
@@ -62,19 +67,20 @@ export default function Header({
   return (
     <div>
       <header>
-        <div className="header-inner  header-1 header-absolute">
+        <div className={`header-inner header-1 ${whitePaths.includes(pathname) ? 'header-absolute' : 'header-static'}`}>
           <div
             className="topbar"
             style={
               whitePaths.includes(pathname)
                 ? { display: "block" }
-                : { display: "none" }
+                : { backgroundColor: "none" }
             }
           >
             <div className="container clearfix">
               <ul className="nav topbar-items pull-right">
+                
                 <li>
-                  <LocaleSwitcher />
+                  <LocaleSwitcher langTextColor={mainData?.langTextColor}/>
                 </li>
               </ul>
             </div>
@@ -86,7 +92,7 @@ export default function Header({
                 ? mainData?.backgroundColor
                   ? { backgroundColor: `${mainData?.backgroundColor}` }
                   : { backgroundColor: "none" }
-                : { backgroundColor: "none" }
+                : mainData?.topbarBackgroundColor? { backgroundColor: `${mainData?.topbarBackgroundColor}` } : { backgroundColor: "none" }
             }
           >
             <div className="sticky-head">
@@ -114,6 +120,9 @@ export default function Header({
                             />
                           )}
                         </a>
+                      </li>
+                      <li className="list-item">
+                        <Image src={whitePaths.includes(pathname)? isoWhiteLogo: isoBlueLogo} alt="iso-logo" width={45} height={50}/>
                       </li>
                     </ul>
                     <ul
@@ -167,7 +176,7 @@ export default function Header({
                         </li>
                       ))}
                     </ul>
-                    <ul className="nav d-md-none navbar-items pull-right mx-5  text-white ">
+                    <ul className="nav d-md-none navbar-items pull-right mx-4  text-white ">
                       <li>
                         <a
                           href="#"

@@ -71,7 +71,7 @@ const ContactForm = ({
                 id="name"
                 className="form-control"
                 name="name"
-                placeholder="Name"
+                placeholder={page.contact.name}
                 value={formData.name}
                 onChange={handleChange}
                 required
@@ -85,7 +85,7 @@ const ContactForm = ({
                 id="email"
                 className="form-control"
                 name="email"
-                placeholder="Email"
+                placeholder={page.contact.email}
                 value={formData.email}
                 onChange={handleChange}
                 required
@@ -100,7 +100,7 @@ const ContactForm = ({
                   id="message"
                   className="form-control textarea"
                   name="message"
-                  placeholder="Your Message"
+                  placeholder={page.contact.message}
                   value={formData.message}
                   onChange={handleChange}
                   required

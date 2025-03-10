@@ -20,21 +20,21 @@ interface NewsSectionBodyProps {
 const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, currentPage, buttons, newsTypeId, title}) => {
     const [data, setData] = useState<any>(null);
     const [pageSize, setPageSize] = useState<any>(null);
+    const [search, setSearch] = useState("");
 
     
     useEffect(() => {
         const fetchData = async () => {
             const response = await axios.get(
-                `${baseURL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}`
+                `${baseURL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}&search=${search}`
             );
             setPageSize( Math.ceil(response.data.count / response.data.pagesize))
-
             setData(response.data);
             
         };
 
         fetchData();
-    }, [lang, baseURL, currentPage, newsTypeId]);
+    }, [lang, baseURL, currentPage, newsTypeId, search]);
 
 
     if (!data) {
@@ -69,24 +69,36 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
                     <div className="content-inner">
                         <section id="blog-section" className="blog-section pad-bottom-70">
                         <div className="container">
-                            <div className="blog-main-wrap blog-grid masonry-grid-default">
-                            <div className="">
-                                <div className="row">
-                                {data.data.map((item: any, index: Key | null | undefined) => (
-                                    <div className="col-md-4" key={index}>
-                                    <div className="isotope-grid zoom-gallery" data-gutter="30">
-                                        <NewsBox item={{
-                                        createdAt: `${item.createdDate}`,
-                                        mnTitle: `${item.title}`,
-                                        id: `${item.id}`,
-                                        mnHeadline: `${item.headLine}`,
-                                        image: `${item.imageUrl}`
-                                        }} lang={lang} buttons={buttons} />
-                                    </div>
-                                    </div>
-                                ))}
+                        <div className="search-container" style={{ marginBottom: '1.5rem' }}>
+                                    <form action="#" method="get">
+                                        <input
+                                            type="text"
+                                            value={search}
+                                            onChange={(e) => setSearch(e.target.value)}
+                                            placeholder="Хайх..."
+                                            className="search-input"
+                                        />
+                                    </form>
                                 </div>
-                            </div>
+
+                            <div className="blog-main-wrap blog-grid masonry-grid-default">
+                                <div className="">
+                                    <div className="row">
+                                    {data.data.map((item: any, index: Key | null | undefined) => (
+                                        <div className="col-md-4" key={index}>
+                                        <div className="isotope-grid zoom-gallery" data-gutter="30">
+                                            <NewsBox item={{
+                                            createdAt: `${item.createdDate}`,
+                                            mnTitle: `${item.title}`,
+                                            id: `${item.id}`,
+                                            mnHeadline: `${item.headLine}`,
+                                            image: `${item.imageUrl}`
+                                            }} lang={lang} buttons={buttons} />
+                                        </div>
+                                        </div>
+                                    ))}
+                                    </div>
+                                </div>
                             </div>
                             <Pagination currentPage={currentPage} totalPages={pageSize} buttons={buttons} />
                         </div>
