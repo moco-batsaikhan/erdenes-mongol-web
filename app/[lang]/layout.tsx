@@ -20,23 +20,27 @@ const Header = dynamic(
   () => import('../components/header'),
   { ssr: false }
 )
-export const metadata: Metadata = {
-  metadataBase: new URL("https://www.erdenesmongol.mn/mn"),
-  icons: favicon.src,
-  title: "ЭРДЭНЭС МОНГОЛ ХХК",
-  description: "Developed by Mongolcontent LLC",
 
-  openGraph: {
-    images: [{
-      url: Logo.src,
-      width: 800
-    }],
+export async function generateMetadata({ params: { lang } }: { params: { lang: Locale } }): Promise<Metadata> {
+  const { layout } = await getDictionary(lang);
+  
+  return {
+    metadataBase: new URL("https://www.erdenesmongol.mn/mn"),
+    icons: favicon.src,
+    title: layout.title,
     description: "Developed by Mongolcontent LLC",
-    siteName: "https://www.erdenesmongol.mn/mn",
-    url: "https://www.erdenesmongol.mn/mn",
-    type: "article"
-  }
-};
+    openGraph: {
+      images: [{
+        url: Logo.src,
+        width: 800
+      }],
+      description: "Developed by Mongolcontent LLC", 
+      siteName: "https://www.erdenesmongol.mn/mn",
+      url: "https://www.erdenesmongol.mn/mn",
+      type: "article"
+    }
+  };
+}
 
 export async function generateStaticParams() {
   return i18n.locales.map((locale) => ({ lang: locale }));
@@ -52,6 +56,7 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: { lang: Locale };
 }) {
+
 
   const res = await axios.get(`${process.env.BACKEND_URL}/api/web-config?lang=${params.lang}`);
   const mainData: any = res.data.data;

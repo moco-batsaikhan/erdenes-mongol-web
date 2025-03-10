@@ -103,6 +103,13 @@ export default function Footer({
                   >
                     <span className="ti-youtube"></span>
                   </a>
+                  <a
+                    href="https://www.linkedin.com/company/erdenes-mongol"
+                    className="social-linkedin"
+                    target="_blank"
+                  >
+                    <span className="ti-linkedin"></span>
+                  </a>
                 </div>
               </div>
               <div className="col-lg-5 text-widget">
