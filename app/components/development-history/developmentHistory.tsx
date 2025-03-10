@@ -46,18 +46,18 @@ export default function History({
       <div className="row">
         {/* Left sidebar with year tabs */}
         <div className="col-lg-3">
-          <div className="year-tabs">
-            {data.map((item: any) => (
-              <div
-                key={item.year}
-                className={`year-tab ${selectedYear === item.year ? 'active' : ''}`}
-                onClick={() => scrollToYear(item.year)}
-              >
-                {item.year}
-              </div>
-            ))}
-          </div>
+        <div className="year-tabs">
+          {[...data].sort((a, b) => b.year - a.year).map((item: any) => (
+            <div
+              key={item.year}
+              className={`year-tab ${selectedYear === item.year ? 'active' : ''}`}
+              onClick={() => scrollToYear(item.year)}
+            >
+              {item.year}
+            </div>
+          ))}
         </div>
+      </div>
 
         {/* Right side content */}
         <div className="col-lg-9">
