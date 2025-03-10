@@ -21,12 +21,13 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
     const [data, setData] = useState<any>(null);
     const [pageSize, setPageSize] = useState<any>(null);
     const [search, setSearch] = useState("");
+    const [debouncedSearch, setDebouncedSearch] = useState("");
 
     
     useEffect(() => {
         const fetchData = async () => {
             const response = await axios.get(
-                `${baseURL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}&search=${search}`
+                `${baseURL}/api/news/${newsTypeId}?lang=${lang}&page=${currentPage}&search=${debouncedSearch}`
             );
             setPageSize( Math.ceil(response.data.count / response.data.pagesize))
             setData(response.data);
@@ -34,7 +35,15 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
         };
 
         fetchData();
-    }, [lang, baseURL, currentPage, newsTypeId, search]);
+    }, [lang, baseURL, currentPage, newsTypeId, debouncedSearch]);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setDebouncedSearch(search);
+        }, 500); // Wait 500ms after last change before triggering search
+
+        return () => clearTimeout(timer);
+    }, [search]);
 
 
     if (!data) {
@@ -75,7 +84,7 @@ const NewsSectionBody: React.FC<NewsSectionBodyProps> = ({ lang, baseURL, page, 
                                             type="text"
                                             value={search}
                                             onChange={(e) => setSearch(e.target.value)}
-                                            placeholder="Хайх..."
+                                            placeholder={lang === 'mn' ? "Хайх..." : "Search..."}
                                             className="search-input"
                                         />
                                     </form>
