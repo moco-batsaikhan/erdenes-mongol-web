@@ -122,7 +122,7 @@ export default function Header({
                         </a>
                       </li>
                       <li className="list-item">
-                        <Image src={whitePaths.includes(pathname)? isoWhiteLogo: isoBlueLogo} alt="iso-logo" width={45} height={50}/>
+                        <Image src={whitePaths.includes(pathname)? isoWhiteLogo: isoBlueLogo} alt="iso-logo" width={65} height={65}/>
                       </li>
                     </ul>
                     <ul

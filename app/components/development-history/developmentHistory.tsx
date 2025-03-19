@@ -44,49 +44,81 @@ export default function History({
   return (
     <div className="container">
       <div className="row">
-        {/* Left sidebar with year tabs */}
+          {/* Left sidebar with year tabs */}
         <div className="col-lg-3">
-        <div className="year-tabs">
-          {[...data].sort((a, b) => b.year - a.year).map((item: any) => (
-            <div
-              key={item.year}
-              className={`year-tab ${selectedYear === item.year ? 'active' : ''}`}
-              onClick={() => scrollToYear(item.year)}
-            >
-              {item.year}
-            </div>
-          ))}
-        </div>
-      </div>
-
-        {/* Right side content */}
-        <div className="col-lg-9">
-          <div className="timeline">
-            <div className="timeline-line"></div>
-            {data.map((item: any) => (
-              <div 
-                className="timeline-item" 
-                key={item.id}
-                ref={el => timelineRefs.current[item.year] = el}
+          <div className="year-tabs">
+            {[...data].sort((a, b) => b.year - a.year).map((item: any) => (
+              <div
+                key={item.year}
+                className={`year-tab ${selectedYear === item.year ? 'active' : ''}`}
+                onClick={() => scrollToYear(item.year)}
               >
-                <div className="pin">
-                  <div className="hole"></div>
-                </div>
-                <div className="timeline-content">
-                  <div className="timeline-year">{item.year}</div>
-                  {Object.values(item.data).map((data: any, index: number) => (
-                    <div className="mt-3" key={index}>
-                      <div className="timeline-month">
-                        {data.Month} {page['development-history'].month}
-                      </div>
-                      <div className="timeline-description">{data.description}.</div>
-                    </div>
-                  ))}
-                </div>
+                {item.year}
               </div>
             ))}
           </div>
         </div>
+
+        <div className="col-lg-9">
+          <div className="timeline-wrapper">
+            <div className="timeline">
+              <div className="timeline-line"></div>
+              {data.map((item: any) => (
+                <div 
+                  className="timeline-item" 
+                  key={item.id}
+                  ref={el => timelineRefs.current[item.year] = el}
+                >
+                  <div className="pin-wrapper">
+                    <div className="pin">
+                      <div className="hole"></div>
+                    </div>
+                  </div>
+                  <div className="timeline-content">
+                    <div className="timeline-year">{item.year}</div>
+                    {Object.values(item.data).map((data: any, index: number) => (
+                      <div className="mt-3" key={index}>
+                        <div className="timeline-month">
+                          {data.Month} {page['development-history'].month}
+                        </div>
+                        <div className="timeline-description">{data.description}.</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Right side content */}
+        {/* <div className="col-lg-9">
+          <div className="timeline">
+            <div className="timeline-line"></div>
+              {data.map((item: any) => (
+                <div 
+                  className="timeline-item" 
+                  key={item.id}
+                  ref={el => timelineRefs.current[item.year] = el}
+                >
+                  <div className="pin">
+                    <div className="hole"></div>
+                  </div>
+                  <div className="timeline-content">
+                    <div className="timeline-year">{item.year}</div>
+                    {Object.values(item.data).map((data: any, index: number) => (
+                      <div className="mt-3" key={index}>
+                        <div className="timeline-month">
+                          {data.Month} {page['development-history'].month}
+                        </div>
+                        <div className="timeline-description">{data.description}.</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+          </div>
+        </div> */}
       </div>
     </div>
   );

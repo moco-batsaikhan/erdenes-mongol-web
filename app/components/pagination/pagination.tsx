@@ -9,66 +9,96 @@ interface PaginationProps {
 }
 
 const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, buttons }) => {
-
   const generatePageNumbers = () => {
-    if (totalPages <= 5) {
-      return Array.from({ length: totalPages }, (_, index) => index + 1);
-    } else if(currentPage == 1){
-      return [ currentPage, parseInt(currentPage + '') + 1, '...' ,totalPages];
-    } else if(currentPage == totalPages){
-      return [ 1, '...' , parseInt(currentPage + '') - 1, currentPage];
-    } else if(currentPage == totalPages - 1){
-      return [ 1, '...', currentPage - 1 , currentPage, totalPages];
-    }else if(currentPage == 2){
-      return [ 1, currentPage, currentPage + 1 , '...' , totalPages];
-    }else {
-      return [1, '...', currentPage - 1, currentPage, parseInt(currentPage + '') + 1, '...' ,totalPages];
+    const pages = [];
+    
+    if (totalPages <= 7) {
+      // Show all pages if total is 7 or less
+      for (let i = 1; i <= totalPages; i++) {
+        pages.push(i);
+      }
+    } else {
+      // Always add first page
+      pages.push(1);
+      
+      if (currentPage > 3) {
+        pages.push('...');
+      }
+      
+      // Add pages around current page
+      for (let i = Math.max(2, currentPage - 1); i <= Math.min(currentPage + 1, totalPages - 1); i++) {
+        pages.push(i);
+      }
+      
+      if (currentPage < totalPages - 2) {
+        pages.push('...');
+      }
+      
+      // Always add last page
+      if (totalPages > 1) {
+        pages.push(totalPages);
+      }
     }
+    
+    return pages;
   };
-
-
-  const nextPage = Number(currentPage) + 1;
-  const beforePage = Number(currentPage) -1;
 
   return (
     <div className="col-lg-12">
-      <div className="post-pagination-wrap margin-top-30" style={totalPages<1?{display:"none"}:{display:"block"}}>
-        <ul className="nav d-flex pagination post-pagination justify-content-center test-pagination" >
-          <li className="nav-item">
-            <Link href={`?page=${beforePage}`} style={currentPage == 1 ? {display: "none"} : {}} className={"next-page"} title="Next">
-              {buttons.before}
-            </Link>
-          </li>
-          {/* {pages.map((page) => (
-            <li key={page} className={currentPage == page ? 'nav-item active' : 'nav-item'}>
-              <Link href={`?page=${page}`}>
-                {page}
+      <div className="post-pagination-wrap margin-top-30" 
+           style={{ display: totalPages > 1 ? "block" : "none" }}>
+        <ul className="nav d-flex pagination post-pagination justify-content-center">
+          {/* First Page */}
+          {currentPage > 1 && (
+            <li className="nav-item">
+              <Link href={`?page=1`} className="first-page">
+                {buttons.first}
               </Link>
             </li>
-          ))} */}
-
+          )}
+          
+          {/* Previous Page */}
+          {currentPage > 1 && (
+            <li className="nav-item">
+              <Link href={`?page=${currentPage - 1}`} className="prev-page">
+                {buttons.before}
+              </Link>
+            </li>
+          )}
+          
+          {/* Page Numbers */}
           {generatePageNumbers().map((page, index) => (
             <li key={index} className="nav-item">
               {page === '...' ? (
                 <span className="page-dots">...</span>
               ) : (
-                <Link href={`?page=${page}`} className={currentPage === page ? 'active' : ''}>
+                <Link 
+                  href={`?page=${page}`} 
+                  className={currentPage === page ? 'active' : ''}
+                >
                   {page}
                 </Link>
               )}
             </li>
           ))}
-
-          <li className="nav-item">
-            <Link href={`?page=${nextPage}`} style={totalPages == currentPage ?{ display: "none" }: {}} className={"next-page"} title="Next">
-              {buttons.next}
-            </Link>
-          </li>
-          <li className="nav-item">
-            <Link href={`?page=${totalPages}`} style={totalPages == currentPage ?{ display: "none" }: {}}  className="last-page" title="Last">
-              {buttons.last}
-            </Link>
-          </li>
+          
+          {/* Next Page */}
+          {currentPage < totalPages && (
+            <li className="nav-item">
+              <Link href={`?page=${currentPage + 1}`} className="next-page">
+                {buttons.next}
+              </Link>
+            </li>
+          )}
+          
+          {/* Last Page */}
+          {currentPage < totalPages && (
+            <li className="nav-item">
+              <Link href={`?page=${totalPages}`} className="last-page">
+                {buttons.last}
+              </Link>
+            </li>
+          )}
         </ul>
       </div>
     </div>
