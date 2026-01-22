@@ -2,6 +2,17 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Getting Started
 
+Төслийг локал орчинд ажиллуулахын тулд дараах шаардлагууд хангагдсан байх ёстой.
+
+- **Node.js** >= 20.x
+- **npm** (эсвэл yarn / pnpm / bun)
+
+Шалгах команд:
+
+````bash
+node -v
+npm -v
+
 First, run the development server:
 
 ```bash
@@ -12,7 +23,10 @@ yarn dev
 pnpm dev
 # or
 bun dev
-```
+````
+
+.env.local файл дотор backend API-ийн URL-ийг тохируулна:
+BACKEND_URL=https://api.example.com
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
